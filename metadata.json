@@ -1,0 +1,6 @@
+{
+  "name": "WixPack",
+  "description": "An immersive WIXOSS TCG booster pack opening simulator with 3D holographic card foils, binder tracking, box stats, and deck building.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

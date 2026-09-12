@@ -1,0 +1,1551 @@
+import React, { useState, useMemo } from 'react';
+import { WixossCard, BoosterEra } from '../types/wixoss';
+import { WIXOSS_BOOSTER_SETS, BOOSTER_ERAS } from '../data/wixossSets';
+import { HoloCard } from './HoloCard';
+import { playSound } from '../utils/audio';
+import {
+  BookOpen,
+  Search,
+  Filter,
+  Lock,
+  X,
+  LayoutGrid,
+  List,
+  ExternalLink,
+  Package,
+  Sparkles,
+  Check,
+  SlidersHorizontal,
+  RotateCcw,
+  Trash2,
+  AlertTriangle,
+  PieChart as PieIcon
+} from 'lucide-react';
+
+interface CollectionProps {
+  collection: Record<string, number>;
+  onOpenCardDetails: (card: WixossCard) => void;
+  onUpdateQuantity?: (cardId: string, count: number) => void;
+  onNavigateToSimulator?: () => void;
+  globalRarityCounts?: Record<string, number>;
+  totalLifetimePacks?: number;
+  onOpenProbabilityTracker?: () => void;
+  onResetCollection?: (options?: { resetStats?: boolean; setId?: string }) => void;
+}
+
+interface RarityOption {
+  id: string;
+  label: string;
+  fullName: string;
+  group: 'hit' | 'base' | 'special';
+  badgeStyle: string;
+  activeStyle: string;
+}
+
+const RARITY_FILTER_OPTIONS: RarityOption[] = [
+  {
+    id: 'C',
+    label: 'C',
+    fullName: 'Common',
+    group: 'base',
+    badgeStyle: 'border-slate-500/30 text-slate-300 hover:border-slate-400/50 hover:bg-slate-800/40',
+    activeStyle: 'bg-slate-700/90 border-slate-300 text-white shadow-md shadow-slate-900/50 font-bold ring-1 ring-slate-400/50'
+  },
+  {
+    id: 'R',
+    label: 'R',
+    fullName: 'Rare',
+    group: 'base',
+    badgeStyle: 'border-blue-500/30 text-blue-300 hover:border-blue-400/50 hover:bg-blue-900/30',
+    activeStyle: 'bg-blue-600/90 border-blue-300 text-white shadow-md shadow-blue-900/50 font-bold ring-1 ring-blue-400/50'
+  },
+  {
+    id: 'LC',
+    label: 'LC',
+    fullName: 'LRIG Common',
+    group: 'base',
+    badgeStyle: 'border-indigo-500/30 text-indigo-300 hover:border-indigo-400/50 hover:bg-indigo-900/30',
+    activeStyle: 'bg-indigo-600/90 border-indigo-300 text-white shadow-md shadow-indigo-900/50 font-bold ring-1 ring-indigo-400/50'
+  },
+  {
+    id: 'SR',
+    label: 'SR',
+    fullName: 'Super Rare',
+    group: 'hit',
+    badgeStyle: 'border-amber-500/40 text-amber-300 hover:border-amber-400/60 hover:bg-amber-900/30',
+    activeStyle: 'bg-gradient-to-r from-amber-600 to-yellow-500 border-amber-300 text-white shadow-lg shadow-amber-950/60 font-bold ring-1 ring-amber-400/60'
+  },
+  {
+    id: 'LR',
+    label: 'LR',
+    fullName: 'LRIG Rare',
+    group: 'hit',
+    badgeStyle: 'border-purple-500/40 text-purple-300 hover:border-purple-400/60 hover:bg-purple-900/30',
+    activeStyle: 'bg-gradient-to-r from-purple-600 to-fuchsia-600 border-purple-300 text-white shadow-lg shadow-purple-950/60 font-bold ring-1 ring-purple-400/60'
+  },
+  {
+    id: 'PI',
+    label: 'PI',
+    fullName: 'Piece Rare',
+    group: 'hit',
+    badgeStyle: 'border-teal-500/40 text-teal-300 hover:border-teal-400/60 hover:bg-teal-900/30',
+    activeStyle: 'bg-gradient-to-r from-teal-600 to-emerald-600 border-teal-300 text-white shadow-lg shadow-teal-950/60 font-bold ring-1 ring-teal-400/60'
+  },
+  {
+    id: 'SLR',
+    label: 'SLR',
+    fullName: 'Super LRIG Rare',
+    group: 'hit',
+    badgeStyle: 'border-fuchsia-500/40 text-fuchsia-300 hover:border-fuchsia-400/60 hover:bg-fuchsia-900/30',
+    activeStyle: 'bg-gradient-to-r from-fuchsia-600 to-rose-600 border-fuchsia-300 text-white shadow-lg shadow-fuchsia-950/60 font-bold ring-1 ring-fuchsia-400/60'
+  },
+  {
+    id: 'FAR',
+    label: 'FAR',
+    fullName: 'Frame Rare / Full Art Rare',
+    group: 'hit',
+    badgeStyle: 'border-rose-400/40 text-rose-300 hover:border-rose-300 hover:bg-rose-900/30',
+    activeStyle: 'bg-gradient-to-r from-rose-600 to-pink-500 border-rose-300 text-white shadow-lg shadow-rose-950/60 font-bold ring-1 ring-rose-400/60'
+  },
+  {
+    id: 'DiR',
+    label: 'DiR',
+    fullName: 'Diva Rare',
+    group: 'hit',
+    badgeStyle: 'border-rose-500/40 text-rose-300 hover:border-rose-400/60 hover:bg-rose-900/30',
+    activeStyle: 'bg-gradient-to-r from-pink-600 to-rose-600 border-pink-300 text-white shadow-lg shadow-rose-950/60 font-bold ring-1 ring-pink-400/60'
+  },
+  {
+    id: 'LRe',
+    label: 'LRe',
+    fullName: 'LRIG Rare Extra / Encore',
+    group: 'hit',
+    badgeStyle: 'border-sky-500/40 text-sky-300 hover:border-sky-400/60 hover:bg-sky-900/30',
+    activeStyle: 'bg-gradient-to-r from-cyan-600 to-blue-600 border-cyan-300 text-white shadow-lg shadow-cyan-950/60 font-bold ring-1 ring-cyan-400/60'
+  },
+  {
+    id: 'UAR',
+    label: 'UAR',
+    fullName: 'Ultra Art Rare',
+    group: 'hit',
+    badgeStyle: 'border-violet-400/40 text-violet-200 hover:border-violet-300 hover:bg-violet-900/30',
+    activeStyle: 'bg-gradient-to-r from-violet-600 via-fuchsia-600 to-amber-500 border-violet-200 text-white shadow-lg shadow-violet-950/60 font-bold ring-1 ring-violet-300/60'
+  },
+  {
+    id: 'UR',
+    label: 'UR',
+    fullName: 'Ultra Rare (10th Anniversary Gold)',
+    group: 'hit',
+    badgeStyle: 'border-yellow-400/50 text-yellow-300 hover:border-yellow-300 hover:bg-yellow-950/40',
+    activeStyle: 'bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-600 border-yellow-200 text-slate-950 shadow-xl shadow-yellow-500/40 font-black ring-2 ring-yellow-400'
+  },
+  {
+    id: 'SCR',
+    label: 'SCR / SEC',
+    fullName: 'Secret Rare',
+    group: 'hit',
+    badgeStyle: 'border-fuchsia-400/50 text-fuchsia-200 hover:border-fuchsia-300 hover:bg-fuchsia-950/40',
+    activeStyle: 'bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 border-fuchsia-200 text-white shadow-xl shadow-fuchsia-500/40 font-black ring-2 ring-fuchsia-400'
+  },
+  {
+    id: 'LRP',
+    label: 'LRP',
+    fullName: 'LR Parallel',
+    group: 'special',
+    badgeStyle: 'border-purple-400/40 text-purple-200 hover:border-purple-300 hover:bg-purple-900/30',
+    activeStyle: 'bg-gradient-to-r from-purple-600 to-indigo-600 border-purple-200 text-white font-bold ring-1 ring-purple-300'
+  },
+  {
+    id: 'SRP',
+    label: 'SRP',
+    fullName: 'SR Parallel',
+    group: 'special',
+    badgeStyle: 'border-amber-400/40 text-amber-200 hover:border-amber-300 hover:bg-amber-900/30',
+    activeStyle: 'bg-gradient-to-r from-amber-600 to-orange-600 border-amber-200 text-white font-bold ring-1 ring-amber-300'
+  },
+  {
+    id: 'TK',
+    label: 'TK',
+    fullName: 'Token / Coin / Craft',
+    group: 'base',
+    badgeStyle: 'border-zinc-600/40 text-zinc-400 hover:border-zinc-500 hover:bg-zinc-800/40',
+    activeStyle: 'bg-zinc-700 border-zinc-300 text-white font-bold ring-1 ring-zinc-400'
+  }
+];
+
+export const Collection: React.FC<CollectionProps> = ({
+  collection,
+  onOpenCardDetails,
+  onUpdateQuantity,
+  onNavigateToSimulator,
+  globalRarityCounts,
+  totalLifetimePacks,
+  onOpenProbabilityTracker,
+  onResetCollection
+}) => {
+  // Reset Collection States
+  const [isResetModalOpen, setIsResetModalOpen] = useState(false);
+  const [resetScope, setResetScope] = useState<'all' | 'set'>('all');
+  const [resetStatsToo, setResetStatsToo] = useState(false);
+  const [resetNotification, setResetNotification] = useState<string | null>(null);
+
+  // View & Filter States
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedSetId, setSelectedSetId] = useState<string>('wxdi-p01');
+  const [selectedEraFilter, setSelectedEraFilter] = useState<string>('all');
+  const [ownershipFilter, setOwnershipFilter] = useState<'all' | 'owned' | 'unowned'>('all');
+  const [selectedRarities, setSelectedRarities] = useState<string[]>([]);
+  const [selectedColor, setSelectedColor] = useState<string>('all');
+  const [selectedType, setSelectedType] = useState<string>('all');
+  const [selectedLrigType, setSelectedLrigType] = useState<string>('all');
+  const [selectedClass, setSelectedClass] = useState<string>('all');
+  const [sortBy, setSortBy] = useState<'number' | 'name' | 'qty-desc' | 'rarity'>('number');
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
+
+  // All Master Cards in the entire database (deduplicated by card.id)
+  const allCards = useMemo(() => {
+    const cardMap = new Map<string, WixossCard>();
+    for (const set of WIXOSS_BOOSTER_SETS) {
+      for (const card of set.cards) {
+        if (!cardMap.has(card.id)) {
+          cardMap.set(card.id, card);
+        }
+      }
+    }
+    return Array.from(cardMap.values());
+  }, []);
+
+  // Currently selected set metadata
+  const currentSet = useMemo(() => {
+    return WIXOSS_BOOSTER_SETS.find(s => s.id === selectedSetId);
+  }, [selectedSetId]);
+
+  // Set-specific statistics per booster set (deduplicated by card.id)
+  const setStatsMap = useMemo(() => {
+    const map: Record<string, { total: number; owned: number; percentage: number; isCompleted: boolean }> = {};
+    for (const set of WIXOSS_BOOSTER_SETS) {
+      const uniqueCardIds = new Set(set.cards.map(c => c.id));
+      const total = uniqueCardIds.size;
+      let owned = 0;
+      uniqueCardIds.forEach(id => {
+        if ((collection[id] || 0) > 0) {
+          owned++;
+        }
+      });
+      const percentage = total > 0 ? (owned / total) * 100 : 0;
+      map[set.id] = {
+        total,
+        owned,
+        percentage,
+        isCompleted: total > 0 && owned === total
+      };
+    }
+    return map;
+  }, [collection]);
+
+  // Unique cards for active selection (current set or all sets)
+  const activeSetUniqueCards = useMemo(() => {
+    if (!currentSet) {
+      return allCards;
+    }
+    const map = new Map<string, WixossCard>();
+    for (const card of currentSet.cards) {
+      if (!map.has(card.id)) {
+        map.set(card.id, card);
+      }
+    }
+    return Array.from(map.values());
+  }, [currentSet, allCards]);
+
+  const activeSetTotalCount = activeSetUniqueCards.length;
+  const activeSetOwnedCount = useMemo(() => {
+    return activeSetUniqueCards.filter(c => (collection[c.id] || 0) > 0).length;
+  }, [activeSetUniqueCards, collection]);
+
+  const activeSetPercentage = activeSetTotalCount > 0
+    ? (activeSetOwnedCount / activeSetTotalCount) * 100
+    : 0;
+
+  const activeSetMissingCount = Math.max(0, activeSetTotalCount - activeSetOwnedCount);
+  const isActiveSetCompleted = activeSetTotalCount > 0 && activeSetOwnedCount === activeSetTotalCount;
+
+  // Global Collection Stats Calculation
+  const totalUniqueInDb = allCards.length;
+  const uniqueOwnedCount = allCards.filter(c => (collection[c.id] || 0) > 0).length;
+  const totalCardsOwned = Object.values(collection).reduce<number>((sum, qty) => sum + (Number(qty) || 0), 0);
+  const masterCompletionPercentage = totalUniqueInDb > 0 ? (uniqueOwnedCount / totalUniqueInDb) * 100 : 0;
+
+  // Available LRIG Types across all cards
+  const availableLrigTypes = useMemo(() => {
+    const types = new Set<string>();
+    for (const card of allCards) {
+      if (card.lrigType && card.lrigType.trim()) {
+        types.add(card.lrigType.trim());
+      }
+    }
+    return Array.from(types).sort((a, b) => a.localeCompare(b));
+  }, [allCards]);
+
+  // Available SIGNI Classes across all cards
+  const availableSigniClasses = useMemo(() => {
+    const classes = new Set<string>();
+    for (const card of allCards) {
+      if (card.signiClass && card.signiClass.trim()) {
+        classes.add(card.signiClass.trim());
+      }
+    }
+    return Array.from(classes).sort((a, b) => a.localeCompare(b));
+  }, [allCards]);
+
+  // Base cards before rarity filter (for accurate dynamic badge counts per rarity)
+  const baseMatchingCards = useMemo(() => {
+    return allCards.filter(card => {
+      // Search
+      if (searchQuery.trim()) {
+        const rawQuery = searchQuery.toLowerCase().trim();
+        const isClassPrefix = rawQuery.startsWith('class:');
+        const isLrigPrefix = rawQuery.startsWith('lrig:') || rawQuery.startsWith('lrigtype:');
+        const isRarityPrefix = rawQuery.startsWith('rarity:');
+
+        if (isClassPrefix) {
+          const classQuery = rawQuery.replace('class:', '').trim().replace(/[<>]/g, '');
+          if (!card.signiClass || !card.signiClass.toLowerCase().includes(classQuery)) {
+            return false;
+          }
+        } else if (isLrigPrefix) {
+          const lrigQuery = rawQuery.replace(/^lrig(type)?:/, '').trim();
+          if (!card.lrigType || !card.lrigType.toLowerCase().includes(lrigQuery)) {
+            return false;
+          }
+        } else if (isRarityPrefix) {
+          const rarityQuery = rawQuery.replace('rarity:', '').trim();
+          const cardRarityLower = card.rarity.toLowerCase();
+          const matchesRarity = cardRarityLower === rarityQuery || cardRarityLower.includes(rarityQuery);
+          const rarityOpt = RARITY_FILTER_OPTIONS.find(
+            o => o.id.toLowerCase() === cardRarityLower || (cardRarityLower === 'sec' && o.id === 'SCR')
+          );
+          const matchesRarityFullName = rarityOpt ? rarityOpt.fullName.toLowerCase().includes(rarityQuery) : false;
+          if (!matchesRarity && !matchesRarityFullName) {
+            return false;
+          }
+        } else {
+          // General search matching name, code, ability, japanese, lrigType, class, team, rarity
+          const cleanQuery = rawQuery.replace(/[<>]/g, '');
+          const matchesName = card.name.toLowerCase().includes(rawQuery);
+          const matchesCode = card.code.toLowerCase().includes(rawQuery);
+          const matchesAbility = card.ability ? card.ability.toLowerCase().includes(rawQuery) : false;
+          const matchesJapanese = card.japaneseName ? card.japaneseName.toLowerCase().includes(rawQuery) : false;
+          const matchesLrig = card.lrigType ? card.lrigType.toLowerCase().includes(cleanQuery) : false;
+          const matchesClass = card.signiClass ? card.signiClass.toLowerCase().includes(cleanQuery) : false;
+          const matchesTeam = card.team ? card.team.toLowerCase().includes(rawQuery) : false;
+          
+          // Rarity matching
+          const cardRarityLower = card.rarity.toLowerCase();
+          const matchesRarity = cardRarityLower === rawQuery || cardRarityLower.includes(rawQuery);
+          const rarityOpt = RARITY_FILTER_OPTIONS.find(
+            o => o.id.toLowerCase() === cardRarityLower || (cardRarityLower === 'sec' && o.id === 'SCR')
+          );
+          const matchesRarityFullName = rarityOpt ? rarityOpt.fullName.toLowerCase().includes(rawQuery) : false;
+
+          if (
+            !matchesName &&
+            !matchesCode &&
+            !matchesAbility &&
+            !matchesJapanese &&
+            !matchesLrig &&
+            !matchesClass &&
+            !matchesTeam &&
+            !matchesRarity &&
+            !matchesRarityFullName
+          ) {
+            return false;
+          }
+        }
+      }
+
+      // Set filter
+      if (selectedSetId !== 'all') {
+        const set = WIXOSS_BOOSTER_SETS.find(s => s.id === selectedSetId);
+        if (set && !set.cards.some(c => c.id === card.id)) return false;
+      }
+
+      // Ownership filter
+      const qty = collection[card.id] || 0;
+      if (ownershipFilter === 'owned' && qty === 0) return false;
+      if (ownershipFilter === 'unowned' && qty > 0) return false;
+
+      // Color filter
+      if (selectedColor !== 'all' && card.color !== selectedColor && !card.color.includes(selectedColor)) return false;
+
+      // Type filter
+      if (selectedType !== 'all' && card.type !== selectedType) return false;
+
+      // LRIG Type filter
+      if (selectedLrigType !== 'all') {
+        if (!card.lrigType || card.lrigType !== selectedLrigType) return false;
+      }
+
+      // SIGNI Class filter
+      if (selectedClass !== 'all') {
+        if (!card.signiClass || (!card.signiClass.includes(selectedClass) && card.signiClass !== selectedClass)) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [allCards, searchQuery, selectedSetId, ownershipFilter, selectedColor, selectedType, selectedLrigType, selectedClass, collection]);
+
+  // Compute live count of cards for each rarity in the active view
+  const rarityCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const card of baseMatchingCards) {
+      counts[card.rarity] = (counts[card.rarity] || 0) + 1;
+      if (card.rarity === 'SEC') {
+        counts['SCR'] = (counts['SCR'] || 0) + 1;
+      }
+    }
+    return counts;
+  }, [baseMatchingCards]);
+
+  // Toggle single or multiple rarities
+  const handleToggleRarity = (rarityId: string) => {
+    playSound.click();
+    setSelectedRarities(prev => {
+      // If currently all/empty, clicking one isolates that specific rarity
+      if (prev.length === 0) {
+        return [rarityId];
+      }
+      if (prev.includes(rarityId)) {
+        const next = prev.filter(r => r !== rarityId);
+        return next; // empty array means show all
+      } else {
+        return [...prev, rarityId];
+      }
+    });
+  };
+
+  const handleSelectAllRarities = () => {
+    playSound.click();
+    setSelectedRarities([]);
+  };
+
+  const handleSelectHitsOnly = () => {
+    playSound.click();
+    setSelectedRarities(['SR', 'LR', 'PI', 'DiR', 'LRe', 'UAR', 'UR', 'SCR', 'SEC', 'LRP', 'SRP']);
+  };
+
+  const handleSelectBaseOnly = () => {
+    playSound.click();
+    setSelectedRarities(['C', 'R', 'LC', 'TK']);
+  };
+
+  // Filter & Sort Logic
+  const filteredCards = useMemo(() => {
+    return baseMatchingCards.filter(card => {
+      // Rarity Multi-Toggle Filter
+      if (selectedRarities.length > 0) {
+        const matchesSelected = selectedRarities.some(r => {
+          if (r === 'SCR' || r === 'SEC') {
+            return card.rarity === 'SCR' || card.rarity === 'SEC';
+          }
+          return card.rarity === r;
+        });
+        if (!matchesSelected) return false;
+      }
+
+      return true;
+    }).sort((a, b) => {
+      if (sortBy === 'name') {
+        return a.name.localeCompare(b.name);
+      }
+      if (sortBy === 'qty-desc') {
+        const qtyA = collection[a.id] || 0;
+        const qtyB = collection[b.id] || 0;
+        return qtyB - qtyA;
+      }
+      if (sortBy === 'rarity') {
+        const rarityRank: Record<string, number> = {
+          UR: 11, UAR: 10, SEC: 9, SCR: 9, DiR: 8, LRP: 8, SLR: 7.5, FAR: 7.5, LRe: 7, SSR: 6.5, SRP: 6, LR: 5, PI: 4.5, SR: 4, LC: 3, R: 2, C: 1
+        };
+        return (rarityRank[b.rarity] || 0) - (rarityRank[a.rarity] || 0);
+      }
+      // default: card code number
+      return a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: 'base' });
+    });
+  }, [baseMatchingCards, selectedRarities, sortBy, collection]);
+
+  const resetFilters = () => {
+    playSound.click();
+    setSearchQuery('');
+    setSelectedSetId('all');
+    setSelectedEraFilter('all');
+    setOwnershipFilter('all');
+    setSelectedRarities([]);
+    setSelectedColor('all');
+    setSelectedType('all');
+    setSelectedLrigType('all');
+    setSelectedClass('all');
+    setSortBy('number');
+  };
+
+  const hasActiveFilters = searchQuery !== '' || selectedSetId !== 'all' || selectedEraFilter !== 'all' || ownershipFilter !== 'all' || selectedRarities.length > 0 || selectedColor !== 'all' || selectedType !== 'all' || selectedLrigType !== 'all' || selectedClass !== 'all' || sortBy !== 'number';
+
+  return (
+    <div className="w-full max-w-7xl mx-auto p-4 sm:p-6 space-y-5 animate-fade-in text-slate-100">
+      
+      {/* 1. TOP HEADER & HIGH-LEVEL STATS */}
+      <div className="bg-[#131318] p-4 sm:p-5 rounded-2xl border border-white/[0.08] shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <div>
+              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span>Card Binder & Collection</span>
+              </h1>
+              <p className="text-xs text-white/50">
+                WIXOSS Official Card Database, Binder Tracker & Pack Opener
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* COMPACT STAT BADGES & PACK SIMULATOR BUTTON */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center space-x-3 bg-[#0D0D11] px-3.5 py-1.5 rounded-xl border border-white/[0.08]">
+            <div>
+              <span className="text-[9px] uppercase font-bold text-white/40 block">Master Binder</span>
+              <div className="flex items-baseline space-x-1">
+                <span className="text-xs font-mono font-bold text-indigo-300">{masterCompletionPercentage.toFixed(0)}%</span>
+                <span className="text-[10px] font-mono text-white/40">({uniqueOwnedCount}/{totalUniqueInDb})</span>
+              </div>
+            </div>
+            <div className="h-5 w-px bg-white/10" />
+            <div>
+              <span className="text-[9px] uppercase font-bold text-white/40 block">Total Owned</span>
+              <span className="text-xs font-mono font-bold text-white">{totalCardsOwned.toLocaleString()} <span className="text-[10px] text-white/40 font-normal">cards</span></span>
+            </div>
+          </div>
+
+          {onOpenProbabilityTracker && (
+            <button
+              onClick={onOpenProbabilityTracker}
+              className="px-3.5 py-2 rounded-xl bg-[#1A1A22] hover:bg-[#22222E] border border-fuchsia-500/30 text-fuchsia-300 hover:text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 shadow-sm transition-all active:scale-95 shrink-0"
+              title="View Pull Probability & Rates Distribution Tracker"
+            >
+              <PieIcon className="w-3.5 h-3.5 text-fuchsia-400" />
+              <span>Rates Tracker</span>
+            </button>
+          )}
+
+          {onNavigateToSimulator && (
+            <button
+              onClick={onNavigateToSimulator}
+              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 shadow-sm transition-transform active:scale-95 shrink-0"
+            >
+              <Package className="w-3.5 h-3.5" />
+              <span>Open Packs</span>
+            </button>
+          )}
+
+          <button
+            id="reset-card-collection-btn"
+            onClick={() => {
+              setResetScope(selectedSetId !== 'all' && currentSet ? 'set' : 'all');
+              setIsResetModalOpen(true);
+              playSound.click();
+            }}
+            className="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 hover:border-red-500/50 text-red-300 hover:text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 shadow-sm transition-all active:scale-95 shrink-0"
+            title="Reset your card collection"
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-red-400" />
+            <span>Reset Collection</span>
+          </button>
+        </div>
+      </div>
+
+      {/* RESET NOTIFICATION BANNER */}
+      {resetNotification && (
+        <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center justify-between shadow-lg animate-in fade-in slide-in-from-top-2">
+          <div className="flex items-center gap-2">
+            <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>{resetNotification}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setResetNotification(null)}
+            className="p-1 rounded-md hover:bg-emerald-500/20 text-emerald-400"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
+      {/* 2. BOOSTER SET SELECTOR & ERA TABS */}
+      <div className="space-y-2">
+        {/* ERA FILTER TABS */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          <button
+            onClick={() => {
+              setSelectedEraFilter('all');
+              playSound.click();
+            }}
+            className={`px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
+              selectedEraFilter === 'all'
+                ? 'bg-fuchsia-600 text-white shadow-sm'
+                : 'bg-white/[0.04] text-white/50 hover:text-white hover:bg-white/[0.08]'
+            }`}
+          >
+            All Format ({WIXOSS_BOOSTER_SETS.length})
+          </button>
+          {BOOSTER_ERAS.map(era => {
+            const count = WIXOSS_BOOSTER_SETS.filter(s => s.era === era).length;
+            return (
+              <button
+                key={era}
+                onClick={() => {
+                  setSelectedEraFilter(era);
+                  playSound.click();
+                }}
+                className={`px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
+                  selectedEraFilter === era
+                    ? 'bg-fuchsia-600 text-white shadow-sm'
+                    : 'bg-white/[0.04] text-white/50 hover:text-white hover:bg-white/[0.08]'
+                }`}
+              >
+                {era} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        {/* SET CARDS GRID */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          {selectedEraFilter === 'all' && (
+            <button
+              onClick={() => { setSelectedSetId('all'); playSound.click(); }}
+              className={`px-3 py-2 rounded-xl border text-xs font-bold transition-all text-left flex flex-col justify-between relative overflow-hidden ${
+                selectedSetId === 'all'
+                  ? 'bg-fuchsia-950/30 border-fuchsia-500/60 text-white shadow-sm ring-1 ring-fuchsia-500/40'
+                  : 'bg-[#131318] border-white/[0.06] text-white/60 hover:text-white hover:border-white/20'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-bold uppercase tracking-wider text-[11px]">All Sets</span>
+                <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-black/40">
+                  {masterCompletionPercentage.toFixed(0)}%
+                </span>
+              </div>
+              <span className="text-[10px] font-normal opacity-70 mt-1 font-mono">
+                {uniqueOwnedCount}/{totalUniqueInDb} Unique
+              </span>
+              <div className="w-full bg-white/10 h-0.5 absolute bottom-0 left-0">
+                <div
+                  className="h-full bg-cyan-400 transition-all duration-500"
+                  style={{ width: `${masterCompletionPercentage}%` }}
+                />
+              </div>
+            </button>
+          )}
+
+          {WIXOSS_BOOSTER_SETS
+            .filter(set => selectedEraFilter === 'all' || set.era === selectedEraFilter)
+            .map(set => {
+            const isSelected = selectedSetId === set.id;
+            const stats = setStatsMap[set.id] || { total: set.cards.length, owned: 0, percentage: 0, isCompleted: false };
+
+            return (
+              <button
+                key={set.id}
+                onClick={() => { setSelectedSetId(set.id); playSound.click(); }}
+                className={`px-3 py-2 rounded-xl border text-left transition-all relative overflow-hidden flex flex-col justify-between ${
+                  isSelected
+                    ? 'bg-fuchsia-950/30 border-fuchsia-500/60 shadow-sm text-white ring-1 ring-fuchsia-500/40'
+                    : 'bg-[#131318] border-white/[0.06] text-white/60 hover:text-white hover:border-white/20'
+                }`}
+              >
+                {set.era && (
+                  <div className="text-[8px] font-mono uppercase tracking-wider text-fuchsia-400 font-semibold mb-0.5 truncate">
+                    {set.era}
+                  </div>
+                )}
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-mono font-bold text-white">{set.code}</span>
+                    <span className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded ${
+                      stats.isCompleted
+                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                        : isSelected
+                        ? 'bg-fuchsia-500/20 text-fuchsia-300'
+                        : 'bg-white/5 text-white/50'
+                    }`}>
+                      {stats.percentage.toFixed(0)}%
+                    </span>
+                  </div>
+                  <div className="text-[11px] font-semibold truncate mt-0.5">{set.name}</div>
+                </div>
+
+                <div className="flex items-center justify-between text-[9px] text-white/40 mt-1 font-mono">
+                  <span>{stats.owned}/{stats.total} unique</span>
+                  {stats.isCompleted && <span className="text-emerald-400 font-bold">100%</span>}
+                </div>
+
+                <div className="w-full bg-white/5 h-0.5 absolute bottom-0 left-0 overflow-hidden">
+                  <div
+                    className={`h-full transition-all duration-500 ${
+                      stats.isCompleted
+                        ? 'bg-emerald-400'
+                        : isSelected
+                        ? 'bg-gradient-to-r from-indigo-500 to-fuchsia-500'
+                        : 'bg-white/20'
+                    }`}
+                    style={{ width: `${stats.percentage}%` }}
+                  />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 3. COMPACT SET INFO & QUICK LINKS */}
+      {currentSet && (
+        <div className="bg-[#131318] p-3.5 sm:p-4 rounded-xl border border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2 py-0.5 rounded bg-fuchsia-500/10 border border-fuchsia-500/25 text-xs font-mono font-bold text-fuchsia-300">
+                {currentSet.code}
+              </span>
+              <h2 className="text-sm sm:text-base font-bold text-white truncate">{currentSet.name}</h2>
+              <span className="text-xs text-white/50 hidden sm:inline">— {currentSet.subName}</span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            {/* PROGRESS PILL */}
+            <div className="text-right">
+              <div className="text-xs font-mono font-bold text-white">
+                {activeSetOwnedCount} <span className="text-white/40 font-normal">/ {activeSetTotalCount}</span>
+              </div>
+              <div className="text-[10px] font-mono text-fuchsia-300">
+                {activeSetPercentage.toFixed(1)}% complete
+              </div>
+            </div>
+
+            {/* WIKI & TAKARA TOMY LINKS */}
+            <div className="flex items-center gap-1.5 border-l border-white/10 pl-3">
+              <a
+                href={
+                  currentSet.code === 'WX26-P1'
+                    ? 'https://wixoss.fandom.com/wiki/WX26-P1_LOSTORAGE_SELECTOR'
+                    : currentSet.code === 'WX24-P1'
+                    ? 'https://wixoss.fandom.com/wiki/WX24-P1_RECOLLECT_SELECTOR'
+                    : currentSet.code === 'WXDi-P01'
+                    ? 'https://wixoss.fandom.com/wiki/WXDi-P01_GLOWING_DIVA'
+                    : 'https://wixoss.fandom.com/wiki/WXDi-P08_SPREAD_DIVA'
+                }
+                target="_blank"
+                rel="noreferrer"
+                className="px-2.5 py-1 rounded-lg bg-fuchsia-500/10 hover:bg-fuchsia-500/20 border border-fuchsia-500/25 text-[11px] font-medium text-fuchsia-200 transition-colors flex items-center space-x-1"
+                title="WIXOSS English Wiki Page"
+              >
+                <span>Wiki</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+              <a
+                href={`https://www.takaratomy.co.jp/products/wixoss/card/card_list.php?product_no=${currentSet.code}`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-[11px] font-medium text-amber-200 transition-colors flex items-center space-x-1"
+                title="Takara Tomy Official Card Database"
+              >
+                <span>Official</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 4. CLEAN SEARCH & COMPREHENSIVE FILTER CONTROL PANEL */}
+      <div className="bg-[#131318] p-4 rounded-2xl border border-white/[0.08] shadow-lg space-y-3">
+        
+        {/* ROW 1: SEARCH + OWNERSHIP SEGMENTED TOGGLE + ADVANCED TOGGLE */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          {/* SEARCH */}
+          <div className="relative flex-1">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+            <input
+              id="collection-card-search-input"
+              type="text"
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              placeholder="Search cards by name, rarity (e.g. SR), LRIG type (e.g. Tama), class (e.g. Armed), ability, code..."
+              className="w-full bg-[#0D0D11] border border-white/[0.08] rounded-xl pl-9 pr-8 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-fuchsia-500 focus:ring-1 focus:ring-fuchsia-500/50 transition-all"
+            />
+            {searchQuery && (
+              <button
+                id="collection-clear-search-btn"
+                onClick={() => {
+                  setSearchQuery('');
+                  playSound.click();
+                }}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* OWNERSHIP SEGMENTED BUTTONS */}
+          <div className="flex items-center bg-[#0D0D11] p-1 rounded-xl border border-white/[0.08] shrink-0">
+            <button
+              onClick={() => { setOwnershipFilter('all'); playSound.click(); }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all ${
+                ownershipFilter === 'all'
+                  ? 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-sm font-bold'
+                  : 'text-white/50 hover:text-white'
+              }`}
+            >
+              All ({activeSetTotalCount})
+            </button>
+            <button
+              onClick={() => { setOwnershipFilter('owned'); playSound.click(); }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all ${
+                ownershipFilter === 'owned'
+                  ? 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-sm font-bold'
+                  : 'text-white/50 hover:text-white'
+              }`}
+            >
+              Owned ({activeSetOwnedCount})
+            </button>
+            <button
+              onClick={() => { setOwnershipFilter('unowned'); playSound.click(); }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all ${
+                ownershipFilter === 'unowned'
+                  ? 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-sm font-bold'
+                  : 'text-white/50 hover:text-white'
+              }`}
+            >
+              Missing ({activeSetMissingCount})
+            </button>
+          </div>
+
+          {/* MORE FILTERS TOGGLE */}
+          <button
+            id="collection-toggle-advanced-filters-btn"
+            onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold border flex items-center space-x-1.5 transition-all ${
+              showAdvancedFilters || selectedColor !== 'all' || selectedType !== 'all' || selectedLrigType !== 'all' || selectedClass !== 'all' || sortBy !== 'number'
+                ? 'bg-fuchsia-500/15 border-fuchsia-500/30 text-fuchsia-300'
+                : 'bg-[#0D0D11] border-white/[0.08] text-white/60 hover:text-white'
+            }`}
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Filters & Sort</span>
+            {(selectedColor !== 'all' || selectedType !== 'all' || selectedLrigType !== 'all' || selectedClass !== 'all' || sortBy !== 'number') && (
+              <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400" />
+            )}
+          </button>
+        </div>
+
+        {/* ROW 2: CLEAN RARITY FILTER BAR */}
+        <div className="pt-2.5 border-t border-white/[0.06] space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center space-x-2">
+              <span className="text-[11px] uppercase font-bold tracking-wider text-white/70 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <span>Rarity:</span>
+              </span>
+              {selectedRarities.length > 0 ? (
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-mono font-bold border border-amber-500/25">
+                  {selectedRarities.length} selected
+                </span>
+              ) : (
+                <span className="text-[10px] text-white/40">Showing all</span>
+              )}
+            </div>
+
+            {/* QUICK PRESETS */}
+            <div className="flex items-center space-x-1 text-[10px]">
+              <button
+                onClick={handleSelectAllRarities}
+                className={`px-2 py-0.5 rounded-md font-semibold transition-all ${
+                  selectedRarities.length === 0
+                    ? 'bg-white/15 text-white font-bold'
+                    : 'text-white/40 hover:text-white'
+                }`}
+              >
+                All
+              </button>
+              <span className="text-white/20">|</span>
+              <button
+                onClick={handleSelectHitsOnly}
+                className={`px-2 py-0.5 rounded-md font-semibold transition-all ${
+                  selectedRarities.length > 0 && selectedRarities.includes('SR') && selectedRarities.includes('UR') && !selectedRarities.includes('C')
+                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold'
+                    : 'text-amber-300/70 hover:text-amber-300'
+                }`}
+              >
+                Hits (SR+)
+              </button>
+              <span className="text-white/20">|</span>
+              <button
+                onClick={handleSelectBaseOnly}
+                className={`px-2 py-0.5 rounded-md font-semibold transition-all ${
+                  selectedRarities.length > 0 && selectedRarities.includes('C') && !selectedRarities.includes('SR')
+                    ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30 font-bold'
+                    : 'text-blue-300/70 hover:text-blue-300'
+                }`}
+              >
+                Base (C / R / LC)
+              </button>
+              {hasActiveFilters && (
+                <>
+                  <span className="text-white/20">|</span>
+                  <button
+                    onClick={resetFilters}
+                    className="px-2 py-0.5 rounded-md text-white/40 hover:text-rose-400 font-semibold transition-colors flex items-center space-x-0.5"
+                    title="Reset all filters"
+                  >
+                    <RotateCcw className="w-2.5 h-2.5" />
+                    <span>Reset</span>
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* RARITY TOGGLE CHIPS */}
+          <div className="flex flex-wrap gap-1.5">
+            {RARITY_FILTER_OPTIONS.map(option => {
+              const count = rarityCounts[option.id] || 0;
+              const isSelected = selectedRarities.length === 0 || selectedRarities.includes(option.id) || (option.id === 'SCR' && selectedRarities.includes('SEC'));
+              const isSpecificallyFiltered = selectedRarities.length > 0 && isSelected;
+              const isDimmed = selectedRarities.length > 0 && !isSelected;
+
+              return (
+                <button
+                  key={option.id}
+                  onClick={() => handleToggleRarity(option.id)}
+                  title={`${option.fullName} — ${count} cards. Click to filter.`}
+                  className={`px-2.5 py-1 rounded-lg text-xs border transition-all duration-150 flex items-center space-x-1.5 select-none active:scale-95 ${
+                    isSpecificallyFiltered
+                      ? `${option.activeStyle} scale-[1.02]`
+                      : isDimmed
+                      ? 'opacity-30 border-white/5 bg-[#0D0D11] text-white/30 hover:opacity-60'
+                      : `bg-[#0D0D11] ${option.badgeStyle}`
+                  }`}
+                >
+                  {isSpecificallyFiltered && (
+                    <Check className="w-3 h-3 text-white shrink-0 -ml-0.5" />
+                  )}
+                  <span className="font-mono font-bold">{option.label}</span>
+                  <span
+                    className={`text-[10px] font-mono px-1 py-0.2 rounded ${
+                      isSpecificallyFiltered
+                        ? 'bg-black/30 text-white font-bold'
+                        : 'bg-white/5 text-white/40'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ROW 3: EXPANDABLE ADVANCED FILTERS (LRIG TYPE, SIGNI CLASS, COLOR, TYPE, SORT) */}
+        {showAdvancedFilters && (
+          <div className="pt-3 border-t border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 animate-fade-in text-xs">
+            {/* LRIG TYPE */}
+            <div>
+              <label className="text-[10px] uppercase font-bold text-white/40 block mb-1">LRIG Type</label>
+              <select
+                id="collection-filter-lrig-type-select"
+                value={selectedLrigType}
+                onChange={e => {
+                  setSelectedLrigType(e.target.value);
+                  playSound.click();
+                }}
+                className="w-full bg-[#0D0D11] border border-white/[0.08] rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-fuchsia-500"
+              >
+                <option value="all">All LRIG Types ({availableLrigTypes.length})</option>
+                {availableLrigTypes.map(lrig => (
+                  <option key={lrig} value={lrig}>{lrig}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* SIGNI CLASS */}
+            <div>
+              <label className="text-[10px] uppercase font-bold text-white/40 block mb-1">SIGNI Class</label>
+              <select
+                id="collection-filter-class-select"
+                value={selectedClass}
+                onChange={e => {
+                  setSelectedClass(e.target.value);
+                  playSound.click();
+                }}
+                className="w-full bg-[#0D0D11] border border-white/[0.08] rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-fuchsia-500"
+              >
+                <option value="all">All Classes ({availableSigniClasses.length})</option>
+                {availableSigniClasses.map(cls => (
+                  <option key={cls} value={cls}>{cls}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* CARD TYPE */}
+            <div>
+              <label className="text-[10px] uppercase font-bold text-white/40 block mb-1">Card Type</label>
+              <select
+                id="collection-filter-card-type-select"
+                value={selectedType}
+                onChange={e => {
+                  setSelectedType(e.target.value);
+                  playSound.click();
+                }}
+                className="w-full bg-[#0D0D11] border border-white/[0.08] rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-fuchsia-500"
+              >
+                <option value="all">All Types</option>
+                <option value="LRIG">LRIG</option>
+                <option value="SIGNI">SIGNI</option>
+                <option value="SPELL">SPELL</option>
+                <option value="PIECE">PIECE</option>
+                <option value="ARTS">ARTS</option>
+                <option value="COIN">COIN</option>
+                <option value="TOKEN">TOKEN</option>
+              </select>
+            </div>
+
+            {/* COLOR */}
+            <div>
+              <label className="text-[10px] uppercase font-bold text-white/40 block mb-1">Color</label>
+              <select
+                id="collection-filter-color-select"
+                value={selectedColor}
+                onChange={e => {
+                  setSelectedColor(e.target.value);
+                  playSound.click();
+                }}
+                className="w-full bg-[#0D0D11] border border-white/[0.08] rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-fuchsia-500"
+              >
+                <option value="all">All Colors</option>
+                <option value="White">White</option>
+                <option value="Red">Red</option>
+                <option value="White/Red">White/Red</option>
+                <option value="Blue">Blue</option>
+                <option value="White/Blue">White/Blue</option>
+                <option value="Green">Green</option>
+                <option value="White/Green">White/Green</option>
+                <option value="Black">Black</option>
+                <option value="Blue/Black">Blue/Black</option>
+                <option value="Green/Black">Green/Black</option>
+                <option value="Colorless">Colorless</option>
+              </select>
+            </div>
+
+            {/* SORT */}
+            <div>
+              <label className="text-[10px] uppercase font-bold text-white/40 block mb-1">Sort By</label>
+              <select
+                id="collection-filter-sort-select"
+                value={sortBy}
+                onChange={e => {
+                  setSortBy(e.target.value as any);
+                  playSound.click();
+                }}
+                className="w-full bg-[#0D0D11] border border-white/[0.08] rounded-lg px-2.5 py-1.5 text-white focus:outline-none focus:border-fuchsia-500"
+              >
+                <option value="number">Card Code Number</option>
+                <option value="name">Card Name (A → Z)</option>
+                <option value="qty-desc">Quantity Owned (High → Low)</option>
+                <option value="rarity">Rarity Rank</option>
+              </select>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 5. VIEW CONTROLS & RESULT COUNT */}
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-white/60 px-1">
+        <div className="flex items-center space-x-2">
+          <span>
+            Showing <strong className="text-white font-mono font-bold">{filteredCards.length}</strong> cards
+          </span>
+          {hasActiveFilters && (
+            <button
+              onClick={resetFilters}
+              className="text-[10px] text-fuchsia-300 hover:text-fuchsia-200 underline cursor-pointer"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+
+        {/* GRID / LIST VIEW TOGGLE */}
+        <div className="flex items-center bg-[#131318] border border-white/[0.08] rounded-lg p-0.5">
+          <button
+            onClick={() => { setViewMode('grid'); playSound.click(); }}
+            className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+              viewMode === 'grid'
+                ? 'bg-fuchsia-600 text-white shadow-sm font-bold'
+                : 'text-white/50 hover:text-white'
+            }`}
+            title="Grid Binder View"
+          >
+            <LayoutGrid className="w-3.5 h-3.5" />
+            <span>Grid</span>
+          </button>
+          <button
+            onClick={() => { setViewMode('list'); playSound.click(); }}
+            className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+              viewMode === 'list'
+                ? 'bg-fuchsia-600 text-white shadow-sm font-bold'
+                : 'text-white/50 hover:text-white'
+            }`}
+            title="Table List View"
+          >
+            <List className="w-3.5 h-3.5" />
+            <span>Table</span>
+          </button>
+        </div>
+      </div>
+
+      {/* 6. CARD DISPLAY (GRID / LIST / EMPTY) */}
+      {filteredCards.length === 0 ? (
+        <div className="bg-[#131318] border border-white/[0.08] rounded-2xl p-12 text-center space-y-3">
+          <div className="w-12 h-12 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center mx-auto text-white/40">
+            <Filter className="w-5 h-5" />
+          </div>
+          <h3 className="text-sm font-bold uppercase tracking-wider text-white">No Matching Cards</h3>
+          <p className="text-xs text-white/50 max-w-sm mx-auto">
+            Try adjusting your search query, booster set, or rarity filters.
+          </p>
+          <button
+            onClick={resetFilters}
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white font-bold text-xs uppercase tracking-wider shadow-md"
+          >
+            Reset Filters
+          </button>
+        </div>
+      ) : viewMode === 'grid' ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4 justify-items-center">
+          {filteredCards.map(card => {
+            const qty = collection[card.id] || 0;
+            const isOwned = qty > 0;
+
+            return (
+              <div
+                key={card.id}
+                className="relative group flex flex-col items-center transition-transform hover:scale-105"
+              >
+                <div className={`relative ${!isOwned ? 'opacity-35 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300' : ''}`}>
+                  <HoloCard
+                    card={card}
+                    isFlipped={true}
+                    showQuantity={qty}
+                    onClick={() => {
+                      playSound.click();
+                      onOpenCardDetails(card);
+                    }}
+                    size="sm"
+                  />
+
+                  {!isOwned && (
+                    <div className="absolute top-2 left-2 z-30 px-1.5 py-0.5 rounded bg-slate-950/80 backdrop-blur border border-white/20 text-[9px] font-bold text-white/60 flex items-center space-x-1">
+                      <Lock className="w-2.5 h-2.5" />
+                      <span>Unowned</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-1.5 text-center w-full max-w-[130px]">
+                  <div className="flex items-center justify-center space-x-1">
+                    <span className="text-[10px] font-mono font-bold text-indigo-300 truncate">
+                      {card.code}
+                    </span>
+                    {isOwned && (
+                      <span className="text-[9px] font-mono font-bold text-emerald-400">
+                        x{qty}
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[9px] text-white/60 block truncate">
+                    {card.name}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        /* TABLE LIST VIEW */
+        <div className="bg-[#131318] border border-white/[0.08] rounded-2xl overflow-hidden shadow-lg">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs text-white/80">
+              <thead className="bg-[#0D0D11] text-[10px] uppercase font-mono tracking-wider text-white/50 border-b border-white/[0.08]">
+                <tr>
+                  <th className="py-3 px-3">Card Code</th>
+                  <th className="py-3 px-3">Name & Japanese</th>
+                  <th className="py-3 px-2">Type</th>
+                  <th className="py-3 px-2">Color</th>
+                  <th className="py-3 px-2">Rarity</th>
+                  <th className="py-3 px-2">Lvl / Power</th>
+                  <th className="py-3 px-3">Ability & Timing</th>
+                  <th className="py-3 px-3 text-right">Copies</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/5 font-sans">
+                {filteredCards.map(card => {
+                  const qty = collection[card.id] || 0;
+                  const isOwned = qty > 0;
+
+                  return (
+                    <tr
+                      key={card.id}
+                      onClick={() => {
+                        playSound.click();
+                        onOpenCardDetails(card);
+                      }}
+                      className={`hover:bg-white/5 cursor-pointer transition-colors ${
+                        !isOwned ? 'opacity-50' : 'bg-fuchsia-950/5'
+                      }`}
+                    >
+                      {/* CODE */}
+                      <td className="py-2.5 px-3 font-mono font-bold text-fuchsia-400 whitespace-nowrap">
+                        {card.code}
+                      </td>
+
+                      {/* NAME */}
+                      <td className="py-2.5 px-3">
+                        <div className="font-bold text-white group-hover:text-fuchsia-300">
+                          {card.name}
+                        </div>
+                        {card.japaneseName && (
+                          <div className="text-[10px] text-white/40 font-mono">
+                            {card.japaneseName}
+                          </div>
+                        )}
+                      </td>
+
+                      {/* TYPE */}
+                      <td className="py-2.5 px-2 whitespace-nowrap">
+                        <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-bold">
+                          {card.type}
+                        </span>
+                      </td>
+
+                      {/* COLOR */}
+                      <td className="py-2.5 px-2 whitespace-nowrap">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            card.color === 'Red'
+                              ? 'bg-red-500/20 text-red-300 border border-red-500/30'
+                              : card.color === 'Blue'
+                              ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                              : card.color === 'Green'
+                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                              : card.color === 'White'
+                              ? 'bg-amber-100/20 text-amber-200 border border-amber-100/30'
+                              : card.color === 'Black'
+                              ? 'bg-purple-900/40 text-purple-300 border border-purple-700/30'
+                              : 'bg-slate-500/20 text-slate-300 border border-slate-500/30'
+                          }`}
+                        >
+                          {card.color}
+                        </span>
+                      </td>
+
+                      {/* RARITY */}
+                      <td className="py-2.5 px-2 whitespace-nowrap">
+                        <span
+                          className={`px-2 py-0.5 rounded font-mono text-[10px] font-extrabold ${
+                            card.rarity === 'UR'
+                              ? 'bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 shadow-sm'
+                              : card.rarity === 'SEC' || card.rarity === 'SCR'
+                              ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
+                              : card.rarity === 'SLR'
+                              ? 'bg-gradient-to-r from-fuchsia-600 to-rose-600 text-white shadow-sm'
+                              : card.rarity === 'FAR'
+                              ? 'bg-gradient-to-r from-rose-600 to-pink-500 text-white shadow-sm'
+                              : card.rarity === 'P-ST'
+                              ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black shadow-sm'
+                              : card.rarity === 'LRP'
+                              ? 'bg-gradient-to-r from-indigo-500 to-cyan-400 text-white'
+                              : card.rarity === 'LR'
+                              ? 'bg-indigo-600 text-white'
+                              : card.rarity === 'SR'
+                              ? 'bg-amber-600/40 text-amber-300 border border-amber-500/40'
+                              : card.rarity === 'R'
+                              ? 'bg-blue-600/30 text-blue-300 border border-blue-500/30'
+                              : 'bg-white/5 text-white/50'
+                          }`}
+                        >
+                          {card.rarity}
+                        </span>
+                      </td>
+
+                      {/* LEVEL / POWER */}
+                      <td className="py-2.5 px-2 font-mono text-[11px] whitespace-nowrap">
+                        {!['SPELL', 'ARTS', 'PIECE', 'COIN'].includes(card.type) && card.level !== undefined && (
+                          <span className="text-white font-bold">Lv.{card.level}</span>
+                        )}
+                        {card.power !== undefined && (
+                          <span className="text-white/50 block text-[10px]">
+                            {card.power.toLocaleString()} PWR
+                          </span>
+                        )}
+                        {card.signiClass && (
+                          <span className="text-[9px] text-fuchsia-300/80 block">
+                            [{card.signiClass}]
+                          </span>
+                        )}
+                      </td>
+
+                      {/* ABILITY */}
+                      <td className="py-2.5 px-3 max-w-xs sm:max-w-md">
+                        <p className="text-[11px] text-white/80 line-clamp-2">
+                          {card.ability}
+                        </p>
+                        {card.lifeBurst && (
+                          <span className="text-[9px] font-bold text-amber-400 block mt-0.5 truncate">
+                            {card.lifeBurst}
+                          </span>
+                        )}
+                      </td>
+
+                      {/* STATUS & QUANTITY */}
+                      <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                        <div className="flex items-center justify-end space-x-1.5" onClick={e => e.stopPropagation()}>
+                          {onUpdateQuantity && (
+                            <div className="flex items-center space-x-1 bg-black/40 border border-white/10 rounded p-0.5 mr-1">
+                              <button
+                                type="button"
+                                onClick={() => onUpdateQuantity(card.id, Math.max(0, qty - 1))}
+                                className="w-5 h-5 rounded bg-white/5 hover:bg-white/15 text-white/70 hover:text-white flex items-center justify-center font-mono text-[10px]"
+                                title="Decrease quantity"
+                              >
+                                -
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onUpdateQuantity(card.id, qty + 1)}
+                                className="w-5 h-5 rounded bg-white/5 hover:bg-white/15 text-white/70 hover:text-white flex items-center justify-center font-mono text-[10px]"
+                                title="Increase quantity"
+                              >
+                                +
+                              </button>
+                            </div>
+                          )}
+                          {isOwned ? (
+                            <span className="px-2 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold font-mono text-[10px]">
+                              x{qty} Owned
+                            </span>
+                          ) : (
+                            <span className="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-white/40 text-[10px]">
+                              0 Owned
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* RESET CARD COLLECTION MODAL */}
+      {isResetModalOpen && (
+        <div
+          id="reset-collection-modal-backdrop"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in"
+          onClick={() => setIsResetModalOpen(false)}
+        >
+          <div
+            id="reset-collection-modal"
+            className="relative w-full max-w-md bg-[#13131A] border border-red-500/30 rounded-2xl shadow-2xl overflow-hidden text-white flex flex-col"
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="p-4 sm:p-5 bg-gradient-to-r from-red-950/60 via-red-900/30 to-black/60 border-b border-red-500/20 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-red-500/20 border border-red-500/40 text-red-400 flex items-center justify-center shrink-0">
+                  <Trash2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-white">Reset Card Collection</h3>
+                  <p className="text-xs text-white/50">Clear cards from your binder</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                id="close-reset-modal-btn"
+                onClick={() => {
+                  playSound.click();
+                  setIsResetModalOpen(false);
+                }}
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/60 hover:text-white transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-5 space-y-4">
+              {totalCardsOwned === 0 ? (
+                <div className="text-center py-6 space-y-2">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/40">
+                    <BookOpen className="w-6 h-6" />
+                  </div>
+                  <p className="text-sm font-semibold text-white/70">Your collection is already empty</p>
+                  <p className="text-xs text-white/40 max-w-xs mx-auto">
+                    You currently have 0 cards in your binder. Open booster packs in the simulator to add cards!
+                  </p>
+                </div>
+              ) : (
+                <>
+                  {/* Warning Callout */}
+                  <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/25 flex items-start gap-3">
+                    <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                    <div className="text-xs text-red-200">
+                      <p className="font-bold text-red-300">Are you sure you want to reset?</p>
+                      <p className="mt-0.5 text-red-200/80 leading-relaxed">
+                        This action will remove owned cards from your binder and cannot be undone.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Current Collection Stats */}
+                  <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs">
+                    <div>
+                      <span className="text-white/40 text-[10px] uppercase font-bold block">Total Cards Owned</span>
+                      <span className="font-mono font-bold text-white text-sm">{totalCardsOwned.toLocaleString()}</span>
+                    </div>
+                    <div>
+                      <span className="text-white/40 text-[10px] uppercase font-bold block">Unique Binder Cards</span>
+                      <span className="font-mono font-bold text-indigo-300 text-sm">{uniqueOwnedCount} / {totalUniqueInDb}</span>
+                    </div>
+                  </div>
+
+                  {/* Reset Scope Selector */}
+                  {selectedSetId !== 'all' && currentSet && (
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold uppercase tracking-wider text-white/60">Reset Scope</label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          id="reset-scope-all-btn"
+                          onClick={() => {
+                            playSound.click();
+                            setResetScope('all');
+                          }}
+                          className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
+                            resetScope === 'all'
+                              ? 'bg-red-500/20 border-red-500/60 text-white font-bold ring-1 ring-red-500/40'
+                              : 'bg-white/[0.03] border-white/10 text-white/60 hover:text-white'
+                          }`}
+                        >
+                          <div className="font-bold">All Sets</div>
+                          <div className="text-[10px] text-white/50">{totalCardsOwned.toLocaleString()} cards in binder</div>
+                        </button>
+
+                        <button
+                          type="button"
+                          id="reset-scope-set-btn"
+                          onClick={() => {
+                            playSound.click();
+                            setResetScope('set');
+                          }}
+                          className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
+                            resetScope === 'set'
+                              ? 'bg-red-500/20 border-red-500/60 text-white font-bold ring-1 ring-red-500/40'
+                              : 'bg-white/[0.03] border-white/10 text-white/60 hover:text-white'
+                          }`}
+                        >
+                          <div className="font-bold truncate">{currentSet.code} Only</div>
+                          <div className="text-[10px] text-white/50">{setStatsMap[currentSet.id]?.owned || 0} unique in set</div>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Reset Stats Option */}
+                  <label className="flex items-start gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] cursor-pointer hover:bg-white/[0.04] transition-colors">
+                    <input
+                      type="checkbox"
+                      id="reset-stats-checkbox"
+                      checked={resetStatsToo}
+                      onChange={e => setResetStatsToo(e.target.checked)}
+                      className="mt-0.5 rounded border-white/20 bg-black/40 text-red-500 focus:ring-red-500 focus:ring-offset-0"
+                    />
+                    <div className="text-xs">
+                      <span className="font-semibold text-white">Also reset pack opening statistics</span>
+                      <p className="text-[11px] text-white/40 mt-0.5">
+                        Resets total packs opened, money spent, and secret rare drop rates to zero.
+                      </p>
+                    </div>
+                  </label>
+                </>
+              )}
+            </div>
+
+            {/* Modal Actions */}
+            <div className="p-4 bg-[#0F0F14] border-t border-white/[0.06] flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                id="cancel-reset-modal-btn"
+                onClick={() => {
+                  playSound.click();
+                  setIsResetModalOpen(false);
+                }}
+                className="px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white/70 hover:text-white text-xs font-semibold transition-colors"
+              >
+                {totalCardsOwned === 0 ? 'Close' : 'Cancel'}
+              </button>
+
+              {totalCardsOwned > 0 && (
+                <button
+                  type="button"
+                  id="confirm-reset-collection-btn"
+                  onClick={() => {
+                    playSound.click();
+                    if (onResetCollection) {
+                      onResetCollection({
+                        resetStats: resetStatsToo,
+                        setId: resetScope === 'set' && selectedSetId !== 'all' ? selectedSetId : undefined
+                      });
+                    }
+                    setIsResetModalOpen(false);
+                    const msg = resetScope === 'set' && selectedSetId !== 'all' && currentSet
+                      ? `Cards for set ${currentSet.code} have been reset.`
+                      : 'Entire card collection has been reset to 0.';
+                    setResetNotification(msg);
+                    setTimeout(() => setResetNotification(null), 5000);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-red-950/50 transition-all active:scale-95"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>
+                    {resetScope === 'set' && selectedSetId !== 'all' && currentSet
+                      ? `Reset ${currentSet.code} Cards`
+                      : 'Confirm Reset Collection'}
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
