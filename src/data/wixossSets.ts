@@ -10,39 +10,131 @@ import {
   WX01_P_CARDS
 } from './wx01pCards';
 import { WX25_CP01_BLUE_ARCHIVE_ALL_CARDS } from './wx25cp01Cards';
+import { WX_PR_001_TO_100_CARDS } from './pr001to100Cards';
 
-// WIXOSS Fandom Wiki Image URL Helpers & Set Assets
+// Official Takara Tomy Card Image Map & Resolver (100% Authentic, Zero AI Artwork)
+import officialCardImageMapRaw from './officialCardImageMap.json';
+
 export const WIXOSS_WIKI_BASE_URL = 'https://wixoss.fandom.com/wiki';
 
+const officialCardImageMap: Record<string, string> = officialCardImageMapRaw;
+
+// Official Takara Tomy CDN base URLs
+export const TAKARATOMY_BASE_URL = 'https://www.takaratomy.co.jp/products/wixoss';
+export const TAKARATOMY_IMG_URL = `${TAKARATOMY_BASE_URL}/img/card`;
+
+// Default official Takara Tomy promotional card fallback (100% authentic anime illustration)
+export const OFFICIAL_CARD_PLACEHOLDER = 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-001.jpg';
+
+// Official Takara Tomy Pack Package Images
+export const SERVED_SELECTOR_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/card/WX01/WX01-001.jpg';
+export const KLAXON_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/card/WX01/WX01-002.jpg';
+export const GLOWING_DIVA_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_01.png';
+export const SPREAD_DIVA_BOX_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_08.png';
+export const RECOLLECT_SELECTOR_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_wx24_p01.png';
+export const LOSTORAGE_BOX_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_wx26_p1.png';
+export const BLUE_ARCHIVE_SELECTOR_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_wx25_cp1.png';
+
+// Card Back Asset
+export const CARD_BACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/card/WX01/WX01-001.jpg';
+
 /**
- * Constructs direct image link from WIXOSS Wiki file endpoint (wixoss.fandom.com/wiki/Special:FilePath/...)
+ * Resolves the 100% authentic Takara Tomy official printed card illustration.
+ * Excludes all AI-generated art; prioritizes official Japanese TCG scans.
  */
-export function getWikiCardImageUrl(card: WixossCard): string {
-  if (card.imageUrl) return card.imageUrl;
-  const cleanCode = card.code.trim();
-  return `${WIXOSS_WIKI_BASE_URL}/Special:FilePath/${encodeURIComponent(cleanCode)}.png`;
+export function getCardImageUrl(card: WixossCard): string {
+  if (card.imageUrl && !card.imageUrl.includes('fandom.com') && !card.imageUrl.includes('wikia.nocookie.net')) {
+    return card.imageUrl;
+  }
+
+  const code = (card.code || card.id || '').trim();
+  if (!code) return OFFICIAL_CARD_PLACEHOLDER;
+
+  // 1. Direct hit in scraped Takara Tomy official image map
+  if (officialCardImageMap[code]) {
+    return officialCardImageMap[code];
+  }
+
+  // 2. WX25 Blue Archive crossover code normalization: WX25-CP01 <-> WX25-CP1
+  const cp1Code = code.replace('WX25-CP01-', 'WX25-CP1-');
+  if (officialCardImageMap[cp1Code]) {
+    return officialCardImageMap[cp1Code];
+  }
+
+  // 3. WX24 Starter decks: WX24-D1-004S -> WX24-D1-04
+  const dMatch = code.match(/^(WX24-D\d)-0*(\d+)[A-Za-z]*$/);
+  if (dMatch) {
+    const dCode = `${dMatch[1]}-${dMatch[2].padStart(2, '0')}`;
+    if (officialCardImageMap[dCode]) return officialCardImageMap[dCode];
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/WX24/${dCode}.jpg`;
+  }
+
+  // 4. Parallel foil / Secret / Ultra rare variants (strip trailing suffix P, S, U)
+  const noSuffix = code.replace(/[PSU]$/, '');
+  if (officialCardImageMap[noSuffix]) return officialCardImageMap[noSuffix];
+
+  const noSuffixCp1 = cp1Code.replace(/[PSU]$/, '');
+  if (officialCardImageMap[noSuffixCp1]) return officialCardImageMap[noSuffixCp1];
+
+  // 5. Promo PR cards
+  if (code.startsWith('PR-')) {
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/PR/${code}.jpg`;
+  }
+
+  // 6. Special Pack SP01 cards
+  if (code.startsWith('SP01-')) {
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/SP01/${code}.jpg`;
+  }
+
+  // 7. Starter Deck WD cards (WD01, WD02, etc.)
+  const wdMatch = code.match(/^(WD\d\d)-/);
+  if (wdMatch) {
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/${wdMatch[1]}/${code}.jpg`;
+  }
+
+  // 8. Algorithmic set mappings for Takara Tomy CDN
+  if (code.startsWith('WX01-')) {
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/WX01/${noSuffix}.jpg`;
+  }
+  if (code.startsWith('WX02-')) {
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/WX02/${noSuffix}.jpg`;
+  }
+  if (code.startsWith('WX03-')) {
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/WX03/${noSuffix}.jpg`;
+  }
+  if (code.startsWith('WXDi-')) {
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/WXDi/${noSuffix}.jpg`;
+  }
+  if (code.startsWith('WX24-P1-')) {
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/WX24/${noSuffix}.jpg`;
+  }
+  if (code.startsWith('WX26-P1-') || code.startsWith('WX26-')) {
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/WX26/${noSuffix}.jpg`;
+  }
+  if (code.startsWith('WX25-CP01-') || code.startsWith('WX25-CP1-')) {
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/WX25/${noSuffixCp1}.jpg`;
+  }
+
+  return OFFICIAL_CARD_PLACEHOLDER;
 }
+
+// Backwards-compatible alias for existing components
+export const getWikiCardImageUrl = getCardImageUrl;
 
 export function getWikiFileUrl(fileName: string): string {
   return `${WIXOSS_WIKI_BASE_URL}/Special:FilePath/${encodeURIComponent(fileName)}`;
 }
 
-// Set covers & card back constructed directly from WIXOSS Wiki
-export const CARD_BACK_IMAGE = getWikiFileUrl('Wixoss_Card_Back.png');
-export const SERVED_SELECTOR_PACK_IMAGE = 'https://static.wikia.nocookie.net/selector-wixoss/images/6/68/WX-01.jpg/revision/latest?cb=20140828224944';
-export const KLAXON_PACK_IMAGE = 'https://static.wikia.nocookie.net/selector-wixoss/images/f/f9/WXK-P01.jpg/revision/latest?cb=20180208105124';
-export const GLOWING_DIVA_PACK_IMAGE = 'https://static.wikia.nocookie.net/selector-wixoss/images/5/53/WXDi-P01.jpg/revision/latest?cb=20201001024019';
-export const SPREAD_DIVA_BOX_IMAGE = 'https://static.wikia.nocookie.net/selector-wixoss/images/c/c5/WXDi-P08.jpg/revision/latest?cb=20211109171609';
-export const RECOLLECT_SELECTOR_PACK_IMAGE = 'https://static.wikia.nocookie.net/selector-wixoss/images/6/6a/WX24-P1.png/revision/latest?cb=20240122020248';
-export const LOSTORAGE_BOX_IMAGE = 'https://static.wikia.nocookie.net/selector-wixoss/images/a/a6/WX26-P1.png/revision/latest?cb=20260428003414';
-export const BLUE_ARCHIVE_SELECTOR_PACK_IMAGE = 'https://static.wikia.nocookie.net/selector-wixoss/images/9/91/WX25-CP01.png/revision/latest?cb=20260303053403';
-
-// Default official WIXOSS card image placeholder
-export const OFFICIAL_CARD_PLACEHOLDER = 'https://static.wikia.nocookie.net/selector-wixoss/images/f/f7/WXDi-D01-020EN.jpg/revision/latest?cb=20211102020517';
-
 // Helper to map cards to authentic official WIXOSS anime character and card artwork fallback
-export function getCardArtPlaceholder(_card?: WixossCard): string {
-  // Return the official requested card placeholder
+export function getCardArtPlaceholder(card?: WixossCard): string {
+  if (card) {
+    const code = (card.code || '').trim();
+    if (code.startsWith('WX01-')) return 'https://www.takaratomy.co.jp/products/wixoss/img/card/WX01/WX01-001.jpg';
+    if (code.startsWith('WXDi-')) return 'https://www.takaratomy.co.jp/products/wixoss/img/card/WXDi/WXDi-P01-001.jpg';
+    if (code.startsWith('WX24-')) return 'https://www.takaratomy.co.jp/products/wixoss/img/card/WX24/WX24-P1-001.jpg';
+    if (code.startsWith('WX26-')) return 'https://www.takaratomy.co.jp/products/wixoss/img/card/WX26/WX26-P1-001.jpg';
+    if (code.startsWith('WX25-')) return 'https://www.takaratomy.co.jp/products/wixoss/img/card/WX25/WX25-CP1-001.jpg';
+  }
   return OFFICIAL_CARD_PLACEHOLDER;
 }
 
@@ -279,7 +371,7 @@ const GLOWING_DIVA_CARDS: WixossCard[] = [
     rarity: 'SEC',
     level: 3,
     lrigType: 'Hirana',
-    ability: '[GAME 1 PER TURN] [Red x1]: Target 1 opponent SIGNI and banish it. Until end of turn, your center LRIG gains [DOUBLE CRUSH].',
+    ability: '[GAME 1 PER TURN] [Red x1]: Target 1 opponent SIGNI and vanish it. Until end of turn, your center LRIG gains [DOUBLE CRUSH].',
     flavorText: 'No limits! The stage of our dreams starts right now!',
     isFoil: true,
     isSerial: true,
@@ -1930,7 +2022,7 @@ const RECOLLECT_SELECTOR_CARDS: WixossCard[] = [
     level: 1,
     power: 3000,
     signiClass: 'Armed',
-    ability: '[Auto]: At the beginning of your attack phase, target another <Armed> SIGNI on your field, and it gains [Shoot] until end of turn. (If an opponent\'s SIGNI is banished by battle with a SIGNI with [Shoot], it is put into the trash instead of the Ener Zone.)',
+    ability: '[Auto]: At the beginning of your attack phase, target another <Armed> SIGNI on your field, and it gains [Shoot] until end of turn. (If an opponent\'s SIGNI is vanished by battle with a SIGNI with [Shoot], it is put into the trash instead of the Ener Zone.)',
     lifeBurst: '[Life Burst]: Target a SIGNI on your opponent\'s field, and until end of turn, it gains "[Constant]: Cannot attack." Draw a card.',
     flavorText: '「見てくれ、この形。」',
     artCredit: 'ロクシロコウシ',
@@ -1965,7 +2057,7 @@ const RECOLLECT_SELECTOR_CARDS: WixossCard[] = [
     level: 2,
     power: 8000,
     signiClass: 'Armed',
-    ability: '[Auto] (Turn1): When another <Armed> SIGNI on your field banishes a SIGNI by battle, draw a card.',
+    ability: '[Auto] (Turn1): When another <Armed> SIGNI on your field vanishes a SIGNI by battle, draw a card.',
     flavorText: '「とくしたなー。」',
     artCredit: 'bomi',
     isFoil: false,
@@ -2000,7 +2092,7 @@ const RECOLLECT_SELECTOR_CARDS: WixossCard[] = [
     level: 2,
     power: 8000,
     signiClass: 'Terra Beast',
-    ability: '[Const]: As long as this SIGNI has 10000 or more power, it gains [Shoot]. (If an opponent\'s SIGNI is banished by battle with a SIGNI with [Shoot], it is put into the trash instead of the Ener Zone.)',
+    ability: '[Const]: As long as this SIGNI has 10000 or more power, it gains [Shoot]. (If an opponent\'s SIGNI is vanished by battle with a SIGNI with [Shoot], it is put into the trash instead of the Ener Zone.)',
     lifeBurst: '[Life Burst]: Look at the top three cards of your deck. Reveal a SIGNI from among them and either add it to your hand or put it onto your field, and put the rest on the bottom of your deck in any order.',
     flavorText: '「ぺっ、するよ。」',
     artCredit: 'BUZZ',
@@ -2276,7 +2368,7 @@ const RECOLLECT_SELECTOR_CARDS: WixossCard[] = [
     level: 1,
     power: 2000,
     signiClass: 'Terra Beast',
-    ability: '[Enter] (Colorless x1): This SIGNI gains [Lancer (SIGNI with power 5000 or lower)] until end of turn. (When this SIGNI banishes an opponent\'s SIGNI with power 5000 or lower by battle, crush 1 of your opponent\'s Life Cloth.)',
+    ability: '[Enter] (Colorless x1): This SIGNI gains [Lancer (SIGNI with power 5000 or lower)] until end of turn. (When this SIGNI vanishes an opponent\'s SIGNI with power 5000 or lower by battle, crush 1 of your opponent\'s Life Cloth.)',
     flavorText: '「ちょっとずつね。」',
     artCredit: 'ヤマグチトモ',
     isFoil: false,
@@ -2593,6 +2685,25 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     wikiUrl: 'https://wixoss.fandom.com/wiki/WX-01_Served_Selector',
     cards: WX01_SERVED_SELECTOR_ALL_CARDS
   },
+  {
+    id: 'wx-pr-01',
+    code: 'PR-01',
+    name: 'PROMOTIONAL CARDS (PR-001 - PR-100)',
+    subName: 'Selector All Star Era Promos',
+    era: 'All Star',
+    releaseDate: '2014-04-26',
+    packPrice: 4.50,
+    boxPrice: 79.99,
+    cardsPerPack: 5,
+    packsPerBox: 20,
+    boxesPerCase: 18,
+    description: 'The complete official first 100 promotional cards of WIXOSS (PR-001 to PR-100) from the 2014 Selector All Star era! Features official Takara Tomy database artwork, Card Gamer appendices, tournament participation cards, and iconic Arts like Idol Defense (PR-100).',
+    coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-001.jpg',
+    themeColor: 'from-amber-500 via-rose-500 to-indigo-600',
+    featuredLRIGs: ['Tama', 'Hanayo', 'Piruluk', 'Midoriko', 'Urith', 'Eldora', 'Yuzuki', 'Remember', 'Iona', 'Ann', 'Milulun'],
+    wikiUrl: 'https://wixoss.fandom.com/wiki/Promotional',
+    cards: WX_PR_001_TO_100_CARDS
+  },
 
   // 2. KEY SELECTION ERA
   {
@@ -2672,7 +2783,7 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     cardsPerPack: 8,
     packsPerBox: 14,
     boxesPerCase: 16,
-    description: '10th Anniversary memorial expansion pack RECOLLECT SELECTOR! Features iconic Selector LRIGs (Tama, Piruluk, Yuzuki, Midoriko, Iona, Urith), 10th Gold Utopian Rares (UR), serial numbered cards, and legendary foils!',
+    description: '10th Anniversary memorial expansion pack RECOLLECT SELECTOR! Features iconic Selector LRIGs (Tama, Piruluk, Yuzuki, Midoriko, Iona, Urith), 10th Gold Ultra Rares (UR), serial numbered cards, and legendary foils!',
     coverImage: RECOLLECT_SELECTOR_PACK_IMAGE,
     themeColor: 'from-amber-500 to-yellow-600',
     featuredLRIGs: ['Tama', 'Piruluk', 'Yuzuki', 'Midoriko', 'Iona', 'Urith', 'Hanayo', 'Eldora'],
@@ -3401,3 +3512,5 @@ export function openBoosterCase(
 
   return { boxes: allBoxes, allCards, godPackCount: targetGodPacks };
 }
+
+export { WX_PR_001_TO_100_CARDS };

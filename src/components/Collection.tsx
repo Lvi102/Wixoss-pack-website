@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { WixossCard, BoosterEra } from '../types/wixoss';
-import { WIXOSS_BOOSTER_SETS, BOOSTER_ERAS } from '../data/wixossSets';
+import { WIXOSS_BOOSTER_SETS, BOOSTER_ERAS, getWikiCardImageUrl, getCardArtPlaceholder } from '../data/wixossSets';
 import { HoloCard } from './HoloCard';
 import { playSound } from '../utils/audio';
 import {
@@ -19,7 +19,11 @@ import {
   RotateCcw,
   Trash2,
   AlertTriangle,
-  PieChart as PieIcon
+  PieChart as PieIcon,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight
 } from 'lucide-react';
 
 interface CollectionProps {
@@ -170,6 +174,14 @@ const RARITY_FILTER_OPTIONS: RarityOption[] = [
     group: 'base',
     badgeStyle: 'border-zinc-600/40 text-zinc-400 hover:border-zinc-500 hover:bg-zinc-800/40',
     activeStyle: 'bg-zinc-700 border-zinc-300 text-white font-bold ring-1 ring-zinc-400'
+  },
+  {
+    id: 'PR',
+    label: 'PR',
+    fullName: 'Promotional Card',
+    group: 'special',
+    badgeStyle: 'border-rose-400/40 text-rose-300 hover:border-rose-300 hover:bg-rose-950/40',
+    activeStyle: 'bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 border-rose-200 text-white shadow-xl shadow-rose-500/40 font-black ring-2 ring-rose-400'
   }
 ];
 
@@ -202,6 +214,26 @@ export const Collection: React.FC<CollectionProps> = ({
   const [selectedClass, setSelectedClass] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'number' | 'name' | 'qty-desc' | 'rarity'>('number');
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
+
+  // Pagination States (Default: 100 card slots per page)
+  const [pageSize, setPageSize] = useState<number | 'all'>(100);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+
+  // Reset to page 1 whenever any filter changes
+  React.useEffect(() => {
+    setCurrentPage(1);
+  }, [
+    searchQuery,
+    selectedSetId,
+    selectedEraFilter,
+    ownershipFilter,
+    selectedRarities,
+    selectedColor,
+    selectedType,
+    selectedLrigType,
+    selectedClass,
+    sortBy
+  ]);
 
   // All Master Cards in the entire database (deduplicated by card.id)
   const allCards = useMemo(() => {
@@ -467,7 +499,7 @@ export const Collection: React.FC<CollectionProps> = ({
       }
       if (sortBy === 'rarity') {
         const rarityRank: Record<string, number> = {
-          UR: 11, UAR: 10, SEC: 9, SCR: 9, DiR: 8, LRP: 8, SLR: 7.5, FAR: 7.5, LRe: 7, SSR: 6.5, SRP: 6, LR: 5, PI: 4.5, SR: 4, LC: 3, R: 2, C: 1
+          UR: 11, UAR: 10, SEC: 9, SCR: 9, DiR: 8, LRP: 8, SLR: 7.5, FAR: 7.5, LRe: 7, SSR: 6.5, SRP: 6, PR: 5.5, LR: 5, PI: 4.5, SR: 4, LC: 3, R: 2, C: 1
         };
         return (rarityRank[b.rarity] || 0) - (rarityRank[a.rarity] || 0);
       }
@@ -491,6 +523,56 @@ export const Collection: React.FC<CollectionProps> = ({
   };
 
   const hasActiveFilters = searchQuery !== '' || selectedSetId !== 'all' || selectedEraFilter !== 'all' || ownershipFilter !== 'all' || selectedRarities.length > 0 || selectedColor !== 'all' || selectedType !== 'all' || selectedLrigType !== 'all' || selectedClass !== 'all' || sortBy !== 'number';
+
+  // -------------------------------------------------------------------------
+  // PAGINATION COMPUTATION (Default 100 card slots per page)
+  // -------------------------------------------------------------------------
+  const totalCards = filteredCards.length;
+  const effectivePageSize = pageSize === 'all' ? (totalCards > 0 ? totalCards : 1) : pageSize;
+  const totalPages = pageSize === 'all' ? 1 : Math.max(1, Math.ceil(totalCards / effectivePageSize));
+
+  // Clamped valid current page
+  const validCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+  const startCardIndex = totalCards === 0 ? 0 : (validCurrentPage - 1) * effectivePageSize + 1;
+  const endCardIndex = totalCards === 0 ? 0 : Math.min(validCurrentPage * effectivePageSize, totalCards);
+
+  const paginatedCards = useMemo(() => {
+    if (pageSize === 'all') return filteredCards;
+    const startIndex = (validCurrentPage - 1) * effectivePageSize;
+    return filteredCards.slice(startIndex, startIndex + effectivePageSize);
+  }, [filteredCards, validCurrentPage, effectivePageSize, pageSize]);
+
+  const handlePageChange = (newPage: number) => {
+    const clamped = Math.min(Math.max(1, newPage), totalPages);
+    if (clamped !== validCurrentPage) {
+      playSound.click();
+      setCurrentPage(clamped);
+      const el = document.getElementById('collection-card-display');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
+  const handlePageSizeChange = (newSize: number | 'all') => {
+    playSound.click();
+    setPageSize(newSize);
+    setCurrentPage(1);
+  };
+
+  const getPageNumbers = () => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    if (validCurrentPage <= 4) {
+      return [1, 2, 3, 4, 5, '...', totalPages];
+    }
+    if (validCurrentPage >= totalPages - 3) {
+      return [1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+    }
+    return [1, '...', validCurrentPage - 1, validCurrentPage, validCurrentPage + 1, '...', totalPages];
+  };
 
   return (
     <div className="w-full max-w-7xl mx-auto p-4 sm:p-6 space-y-5 animate-fade-in text-slate-100">
@@ -1077,7 +1159,14 @@ export const Collection: React.FC<CollectionProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-white/60 px-1">
         <div className="flex items-center space-x-2">
           <span>
-            Showing <strong className="text-white font-mono font-bold">{filteredCards.length}</strong> cards
+            Showing <strong className="text-white font-mono font-bold">{startCardIndex}–{endCardIndex}</strong> of{' '}
+            <strong className="text-white font-mono font-bold">{totalCards}</strong> cards
+            {pageSize !== 'all' && totalPages > 1 && (
+              <span className="text-white/40 ml-1.5 hidden sm:inline">
+                • Page <strong className="text-white font-mono">{validCurrentPage}</strong> of{' '}
+                <strong className="text-white font-mono">{totalPages}</strong>
+              </span>
+            )}
           </span>
           {hasActiveFilters && (
             <button
@@ -1089,32 +1178,59 @@ export const Collection: React.FC<CollectionProps> = ({
           )}
         </div>
 
-        {/* GRID / LIST VIEW TOGGLE */}
-        <div className="flex items-center bg-[#131318] border border-white/[0.08] rounded-lg p-0.5">
-          <button
-            onClick={() => { setViewMode('grid'); playSound.click(); }}
-            className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center space-x-1.5 transition-all ${
-              viewMode === 'grid'
-                ? 'bg-fuchsia-600 text-white shadow-sm font-bold'
-                : 'text-white/50 hover:text-white'
-            }`}
-            title="Grid Binder View"
-          >
-            <LayoutGrid className="w-3.5 h-3.5" />
-            <span>Grid</span>
-          </button>
-          <button
-            onClick={() => { setViewMode('list'); playSound.click(); }}
-            className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center space-x-1.5 transition-all ${
-              viewMode === 'list'
-                ? 'bg-fuchsia-600 text-white shadow-sm font-bold'
-                : 'text-white/50 hover:text-white'
-            }`}
-            title="Table List View"
-          >
-            <List className="w-3.5 h-3.5" />
-            <span>Table</span>
-          </button>
+        <div className="flex items-center flex-wrap gap-2.5">
+          {/* SLOTS PER PAGE SELECTOR */}
+          <div className="flex items-center bg-[#131318] border border-white/[0.08] rounded-lg p-0.5 text-xs">
+            <span className="text-white/40 text-[10px] uppercase font-mono px-2 hidden sm:inline">Slots / Page:</span>
+            {([
+              { label: '50', value: 50 },
+              { label: '100', value: 100 },
+              { label: '200', value: 200 },
+              { label: 'All', value: 'all' as const },
+            ] as const).map(option => (
+              <button
+                key={option.label}
+                type="button"
+                onClick={() => handlePageSizeChange(option.value)}
+                className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold transition-all ${
+                  pageSize === option.value
+                    ? 'bg-fuchsia-600 text-white shadow-sm'
+                    : 'text-white/50 hover:text-white'
+                }`}
+                title={option.value === 'all' ? 'Show all cards on one page' : `Show ${option.value} card slots per page`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+
+          {/* GRID / LIST VIEW TOGGLE */}
+          <div className="flex items-center bg-[#131318] border border-white/[0.08] rounded-lg p-0.5">
+            <button
+              onClick={() => { setViewMode('grid'); playSound.click(); }}
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+                viewMode === 'grid'
+                  ? 'bg-fuchsia-600 text-white shadow-sm font-bold'
+                  : 'text-white/50 hover:text-white'
+              }`}
+              title="Grid Binder View"
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>Grid</span>
+            </button>
+            <button
+              onClick={() => { setViewMode('list'); playSound.click(); }}
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+                viewMode === 'list'
+                  ? 'bg-fuchsia-600 text-white shadow-sm font-bold'
+                  : 'text-white/50 hover:text-white'
+              }`}
+              title="Table List View"
+            >
+              <List className="w-3.5 h-3.5" />
+              <span>Table</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1136,8 +1252,9 @@ export const Collection: React.FC<CollectionProps> = ({
           </button>
         </div>
       ) : viewMode === 'grid' ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4 justify-items-center">
-          {filteredCards.map(card => {
+        <div id="collection-card-display" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4 justify-items-center">
+          {paginatedCards.map((card, idx) => {
+            const slotNumber = (validCurrentPage - 1) * (pageSize === 'all' ? 0 : pageSize) + idx + 1;
             const qty = collection[card.id] || 0;
             const isOwned = qty > 0;
 
@@ -1146,6 +1263,16 @@ export const Collection: React.FC<CollectionProps> = ({
                 key={card.id}
                 className="relative group flex flex-col items-center transition-transform hover:scale-105"
               >
+                {/* SLOT NUMBER & RARITY TAG */}
+                <div className="w-full flex items-center justify-between px-1 mb-1 text-[9px] font-mono text-white/40">
+                  <span className="bg-white/5 border border-white/10 px-1.5 py-0.5 rounded text-[9px] font-bold text-white/70">
+                    Slot #{slotNumber}
+                  </span>
+                  <span className="truncate max-w-[70px] text-right font-medium text-white/50">
+                    {card.rarity}
+                  </span>
+                </div>
+
                 <div className={`relative ${!isOwned ? 'opacity-35 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300' : ''}`}>
                   <HoloCard
                     card={card}
@@ -1187,11 +1314,12 @@ export const Collection: React.FC<CollectionProps> = ({
         </div>
       ) : (
         /* TABLE LIST VIEW */
-        <div className="bg-[#131318] border border-white/[0.08] rounded-2xl overflow-hidden shadow-lg">
+        <div id="collection-card-display" className="bg-[#131318] border border-white/[0.08] rounded-2xl overflow-hidden shadow-lg">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-white/80">
               <thead className="bg-[#0D0D11] text-[10px] uppercase font-mono tracking-wider text-white/50 border-b border-white/[0.08]">
                 <tr>
+                  <th className="py-3 px-2.5 text-center">Slot</th>
                   <th className="py-3 px-3">Card Code</th>
                   <th className="py-3 px-3">Name & Japanese</th>
                   <th className="py-3 px-2">Type</th>
@@ -1203,7 +1331,8 @@ export const Collection: React.FC<CollectionProps> = ({
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5 font-sans">
-                {filteredCards.map(card => {
+                {paginatedCards.map((card, idx) => {
+                  const slotNumber = (validCurrentPage - 1) * (pageSize === 'all' ? 0 : pageSize) + idx + 1;
                   const qty = collection[card.id] || 0;
                   const isOwned = qty > 0;
 
@@ -1218,6 +1347,13 @@ export const Collection: React.FC<CollectionProps> = ({
                         !isOwned ? 'opacity-50' : 'bg-fuchsia-950/5'
                       }`}
                     >
+                      {/* SLOT # */}
+                      <td className="py-2.5 px-2.5 text-center font-mono text-[10px] text-white/40 whitespace-nowrap">
+                        <span className="bg-white/5 border border-white/10 px-1.5 py-0.5 rounded font-bold text-white/60">
+                          #{slotNumber}
+                        </span>
+                      </td>
+
                       {/* CODE */}
                       <td className="py-2.5 px-3 font-mono font-bold text-fuchsia-400 whitespace-nowrap">
                         {card.code}
@@ -1360,6 +1496,99 @@ export const Collection: React.FC<CollectionProps> = ({
                 })}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {/* 7. PAGINATION BAR (100 CARDS PER PAGE) */}
+      {totalPages > 1 && (
+        <div className="bg-[#131318] border border-white/[0.08] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+          <div className="text-xs text-white/60 text-center sm:text-left">
+            Showing slots <strong className="text-white font-mono font-bold">{startCardIndex}–{endCardIndex}</strong> of{' '}
+            <strong className="text-white font-mono font-bold">{totalCards}</strong> cards{' '}
+            <span className="text-white/40">
+              (Page <span className="text-white font-mono font-bold">{validCurrentPage}</span> of{' '}
+              <span className="text-white font-mono font-bold">{totalPages}</span>)
+            </span>
+          </div>
+
+          <div className="flex items-center flex-wrap justify-center gap-1 sm:gap-1.5">
+            {/* FIRST PAGE */}
+            <button
+              type="button"
+              onClick={() => handlePageChange(1)}
+              disabled={validCurrentPage === 1}
+              className="p-1.5 sm:px-2.5 sm:py-1 rounded-lg border border-white/[0.08] bg-[#0D0D11] hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed text-white text-xs font-semibold flex items-center space-x-1 transition-colors"
+              title="First Page"
+            >
+              <ChevronsLeft className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">First</span>
+            </button>
+
+            {/* PREVIOUS PAGE */}
+            <button
+              type="button"
+              onClick={() => handlePageChange(validCurrentPage - 1)}
+              disabled={validCurrentPage === 1}
+              className="p-1.5 sm:px-2.5 sm:py-1 rounded-lg border border-white/[0.08] bg-[#0D0D11] hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed text-white text-xs font-semibold flex items-center space-x-1 transition-colors"
+              title="Previous Page"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Prev</span>
+            </button>
+
+            {/* PAGE NUMBERS */}
+            <div className="flex items-center space-x-1">
+              {getPageNumbers().map((pageItem, pIdx) => {
+                if (pageItem === '...') {
+                  return (
+                    <span key={`ellipsis-${pIdx}`} className="px-1.5 text-white/30 text-xs font-mono">
+                      …
+                    </span>
+                  );
+                }
+                const pageNum = pageItem as number;
+                const isActive = pageNum === validCurrentPage;
+                return (
+                  <button
+                    key={`page-${pageNum}`}
+                    type="button"
+                    onClick={() => handlePageChange(pageNum)}
+                    className={`min-w-[32px] h-8 rounded-lg text-xs font-mono font-bold flex items-center justify-center transition-all ${
+                      isActive
+                        ? 'bg-fuchsia-600 text-white shadow-md ring-1 ring-fuchsia-400'
+                        : 'bg-[#0D0D11] border border-white/[0.08] text-white/70 hover:text-white hover:bg-white/10'
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* NEXT PAGE */}
+            <button
+              type="button"
+              onClick={() => handlePageChange(validCurrentPage + 1)}
+              disabled={validCurrentPage === totalPages}
+              className="p-1.5 sm:px-2.5 sm:py-1 rounded-lg border border-white/[0.08] bg-[#0D0D11] hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed text-white text-xs font-semibold flex items-center space-x-1 transition-colors"
+              title="Next Page"
+            >
+              <span className="hidden sm:inline">Next</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+
+            {/* LAST PAGE */}
+            <button
+              type="button"
+              onClick={() => handlePageChange(totalPages)}
+              disabled={validCurrentPage === totalPages}
+              className="p-1.5 sm:px-2.5 sm:py-1 rounded-lg border border-white/[0.08] bg-[#0D0D11] hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed text-white text-xs font-semibold flex items-center space-x-1 transition-colors"
+              title="Last Page"
+            >
+              <span className="hidden md:inline">Last</span>
+              <ChevronsRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       )}

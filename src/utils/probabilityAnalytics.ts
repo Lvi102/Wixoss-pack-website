@@ -23,7 +23,7 @@ export const OFFICIAL_RARITY_SPECS: RarityRateSpec[] = [
   {
     rarity: 'UR',
     label: 'UR / 10th',
-    fullName: 'Utopian Rare / 10th Gold (UR / LRP)',
+    fullName: 'Ultra Rare / 10th Gold (UR / LRP)',
     color: '#FBBF24',
     bgColor: 'bg-amber-500/20',
     borderColor: 'border-amber-400/40',

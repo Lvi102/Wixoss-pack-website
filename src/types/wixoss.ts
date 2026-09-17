@@ -16,10 +16,11 @@ export type CardRarity =
   | 'SCR'  // Secret Rare (SCR)
   | 'DiR'  // Diva Rare
   | 'UAR'  // Ultra Art Rare
-  | 'UR'   // Utopian Rare (10th Anniversary Pure Gold)
+  | 'UR'   // Ultra Rare (10th Anniversary Pure Gold)
   | '???'  // Phantom Secret Rare (???)
   | 'LRP'  // LRIG Rare Parallel
-  | 'SRP'; // Super Rare Parallel
+  | 'SRP'  // Super Rare Parallel
+  | 'PR';  // Promotional Card
 
 export type CardType = 'LRIG' | 'SIGNI' | 'SPELL' | 'ARTS' | 'PIECE' | 'COIN' | 'TOKEN';
 

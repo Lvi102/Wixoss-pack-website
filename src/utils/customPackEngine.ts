@@ -496,9 +496,9 @@ export const DEFAULT_CUSTOM_PACK_PRESETS: CustomPackConfig[] = [
     guaranteeHighRarity: false
   },
   {
-    id: 'preset-utopian-secrets',
+    id: 'preset-ultra-secrets',
     name: '🌟 10th Gold & Secret God Pack',
-    description: 'Pure luxury: Every card is an ultra-rare Secret, Utopian Pure Gold UR, DiR, or Phantom Secret (???)',
+    description: 'Pure luxury: Every card is an ultra-rare Secret, Ultra Rare Pure Gold UR, DiR, or Phantom Secret (???)',
     cardsPerPack: 50,
     cardPoolSize: 50,
     cardsToOpen: 5,

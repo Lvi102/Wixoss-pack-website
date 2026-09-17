@@ -2053,7 +2053,7 @@ export const WXDI_P01_GLOWING_DIVA_ALL_CARDS: WixossCard[] = [
     power: 12000,
     cost: 'White x1',
     signiClass: 'Angel',
-    ability: '[CONSTANT] As long as you have 3 White SIGNI on your field, this SIGNI cannot be banished by effects.\n[ENTER] Search your deck for up to 1 White SIGNI and add it to your hand.',
+    ability: '[CONSTANT] As long as you have 3 White SIGNI on your field, this SIGNI cannot be vanished by effects.\n[ENTER] Search your deck for up to 1 White SIGNI and add it to your hand.',
     lifeBurst: '[LIFE BURST] Return 1 target opponent SIGNI to owner\'s hand.',
     flavorText: 'Full-art rainbow foiling with raised texture gloss.',
     isFoil: true,

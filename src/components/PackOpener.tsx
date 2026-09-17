@@ -90,7 +90,7 @@ const getTopHitFromCards = (cards: WixossCard[]): WixossCard | undefined => {
 
 export const SET_RARITY_FILTER_OPTIONS: { value: string; label: string; shortLabel: string }[] = [
   { value: 'all', label: 'All Rarities (Any Set)', shortLabel: 'All Rarities' },
-  { value: 'UR', label: 'UR / UAR — Utopian Rare', shortLabel: 'UR / UAR' },
+  { value: 'UR', label: 'UR / UAR — Ultra Rare', shortLabel: 'UR / UAR' },
   { value: 'SEC', label: 'SEC / SCR — Secret Rare', shortLabel: 'SEC / SCR' },
   { value: 'DiR', label: 'DiR — Diva Rare', shortLabel: 'DiR' },
   { value: 'LRP', label: 'LRP / LRe — LR Parallel', shortLabel: 'LRP / LRe' },

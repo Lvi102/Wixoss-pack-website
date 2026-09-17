@@ -109,7 +109,7 @@ export const RarityDistributionChart: React.FC<RarityDistributionChartProps> = (
       ...(hasURInSimulation ? [{
         rarity: 'UR',
         label: 'UR / 10th',
-        fullName: 'Utopian Rare / 10th Gold',
+        fullName: 'Ultra Rare / 10th Gold',
         color: '#FBBF24',
         expected: expected.UR,
         actual: (rarityCounts.UR || 0) + (rarityCounts.LRP || 0),

@@ -65,7 +65,7 @@ const CARD_TYPES: { id: CardType; label: string; desc: string }[] = [
 ];
 
 const CARD_RARITIES: { id: CardRarity; label: string; tier: 'ultra' | 'high' | 'mid' | 'base' }[] = [
-  { id: 'UR', label: 'UR (Utopian Gold)', tier: 'ultra' },
+  { id: 'UR', label: 'UR (Ultra Rare Gold)', tier: 'ultra' },
   { id: 'UAR', label: 'UAR (Ultra Art)', tier: 'ultra' },
   { id: 'SEC', label: 'SEC (Secret)', tier: 'ultra' },
   { id: 'SCR', label: 'SCR (Secret Rare)', tier: 'ultra' },

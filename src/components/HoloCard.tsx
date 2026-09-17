@@ -460,13 +460,31 @@ export const HoloCard: React.FC<HoloCardProps> = ({
         </div>
 
         {/* CARD BACK FACE */}
-        <div className="absolute inset-0 card-face-back rounded-xl overflow-hidden border-2 border-amber-500/60 shadow-2xl bg-slate-950 group">
+        <div className="absolute inset-0 card-face-back rounded-xl overflow-hidden border-2 border-amber-500/60 shadow-2xl bg-gradient-to-br from-slate-950 via-purple-950/40 to-slate-950 group flex flex-col items-center justify-center">
           <img
             src={CARD_BACK_IMAGE}
             alt="WIXOSS Card Back"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
+          {/* Authentic WIXOSS Card Back Sigil Pattern */}
+          <div className="relative z-10 flex flex-col items-center justify-center p-4 text-center pointer-events-none">
+            <div className="w-24 h-24 rounded-full border-2 border-amber-400/40 flex items-center justify-center relative shadow-[0_0_20px_rgba(251,191,36,0.2)]">
+              <div className="w-18 h-18 rounded-full border border-amber-400/60 border-dashed animate-spin-slow" />
+              <div className="w-12 h-12 rounded-full border-2 border-purple-400/60 flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-amber-300 animate-pulse" />
+              </div>
+            </div>
+            <div className="mt-3 font-serif font-black tracking-widest text-base text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 drop-shadow">
+              WIXOSS
+            </div>
+            <div className="text-[8px] font-mono tracking-widest text-white/50 uppercase mt-0.5">
+              Trading Card Game
+            </div>
+          </div>
           <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 via-transparent to-cyan-500/20 pointer-events-none" />
           <div className="holo-rainbow-prism-layer opacity-40 pointer-events-none" />
           
