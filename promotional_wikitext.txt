@@ -1,0 +1,4507 @@
+'''Promotional''' [[card]]s are [[card]]s released outside of booster packs or preconstructed decks. They are often given out as prizes or promotions, or included with products such as magazines.
+
+'''Bolded [[card]]s''' are only obtainable from promotions, and cannot be found in booster sets or preconstructed decks.
+
+__TOC__
+
+==Japanese==
+{| border="1" style="border:1px solid #AAAAAA; border-collapse:collapse;" align="center" width="100%"
+|-style="background:#1589FF; color:#FFFFFF;" align="center"
+! Number
+! Card Name
+! Color
+! Type
+! Obtained From
+|-
+| PR-001
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| Card Gamer vol.15
+|-
+| PR-002
+| [[Hanayo, Zero]]
+| {{Red}}
+| LRIG
+| Card Gamer vol.15
+|-
+| PR-003
+| [[Code Piruluk]]
+| {{Blue}}
+| LRIG
+| Card Gamer vol.15
+|-
+| PR-004
+| [[Midoriko, Battle Girl]]
+| {{Green}}
+| LRIG
+| Card Gamer vol.15
+|-
+| PR-005
+| [[Tama (card)|Tama]]
+| {{White}}
+| LRIG
+| LRIG Comes From You! Campaign
+|-
+| PR-006
+| [[Hanayo (card)|Hanayo]]
+| {{Red}}
+| LRIG
+| LRIG Comes From You! Campaign
+|-
+| PR-007
+| [[Piruluk (card)|Piruluk]]
+| {{Blue}}
+| LRIG
+| LRIG Comes From You! Campaign
+|-
+| PR-008
+| [[Midoriko (card)|Midoriko]]
+| {{Green}}
+| LRIG
+| LRIG Comes From You! Campaign
+|-
+| PR-009
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| WIXOSS First Touch Limited Promo Pack
+|-
+| PR-010
+| [[Hanayo, Zero]]
+| {{Red}}
+| LRIG
+| WIXOSS First Touch Limited Promo Pack
+|-
+| PR-011
+| [[Code Piruluk]]
+| {{Blue}}
+| LRIG
+| WIXOSS First Touch Limited Promo Pack
+|-
+| PR-012
+| [[Midoriko, Battle Girl]]
+| {{Green}}
+| LRIG
+| WIXOSS First Touch Limited Promo Pack
+|-
+| PR-013
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| WIXOSS GW Teaching Event<br />WIXOSS Big Sports Day
+|-
+| PR-014
+| [[Hanayo, Zero]]
+| {{Red}}
+| LRIG
+| WIXOSS GW Teaching Event<br />WIXOSS Big Sports Day
+|-
+| PR-015
+| [[Code Piruluk]]
+| {{Blue}}
+| LRIG
+| WIXOSS GW Teaching Event<br />WIXOSS Big Sports Day
+|-
+| PR-016
+| [[Midoriko, Battle Girl]]
+| {{Green}}
+| LRIG
+| WIXOSS GW Teaching Event<br />WIXOSS Big Sports Day
+|-
+| PR-017
+| [[Hastall, Medium Spear]]
+| {{White}}
+| SIGNI
+| Selectors' Promo Pack vol. 1
+|-
+| PR-018
+| [[Mithril, Natural Crystal]]
+| {{Red}}
+| SIGNI
+| Selectors' Promo Pack vol. 1
+|-
+| PR-019
+| [[TREASURE]]
+| {{Blue}}
+| Spell
+| Selectors' Promo Pack vol. 1
+|-
+| PR-020
+| [[Reinforcement]]
+| {{Green}}
+| Spell
+| Selectors' Promo Pack vol. 1
+|-
+| PR-021
+| [[Dominating Fury]]
+| {{Red}}
+| ARTS
+| April–June 2014 WIXOSS Party prize
+|-
+| PR-022
+| [[Baroque Defense]]
+| {{White}}
+| ARTS
+| July–August 2014 WIXOSS Party prize
+|-
+| PR-023
+| [[Anti-Spell]]
+| {{Blue}}
+| ARTS
+| September–October 2014 WIXOSS Party prize
+|-
+| PR-024
+| [[Charging]]
+| {{Colorless}}
+| ARTS
+| November–December 2014 WIXOSS Party prize
+|-
+| PR-025
+| [[Over and Over Again]]
+| {{Green}}
+| ARTS
+| January–February 2015 WIXOSS Party prize
+|-
+| PR-026
+| [[Hastall, Medium Spear]]
+| {{White}}
+| SIGNI
+| WIXOSS Point Campaign (April–June 2014)
+|-
+| PR-027
+| [[Mithril, Natural Crystal]]
+| {{Red}}
+| SIGNI
+| WIXOSS Point Campaign (April–June 2014)
+|-
+| PR-028
+| [[TREASURE]]
+| {{Blue}}
+| Spell
+| WIXOSS Point Campaign (April–June 2014)
+|-
+| PR-029
+| [[Reinforcement]]
+| {{Green}}
+| Spell
+| WIXOSS Point Campaign (April–June 2014)
+|-
+| PR-030
+| [[Get Index]]
+| {{White}}
+| Spell
+| Selectors' Promo Pack vol. 2
+|-
+| PR-031
+| [[Gun Smoke Flame Aura]]
+| {{Red}}
+| Spell
+| Selectors' Promo Pack vol. 2
+|-
+| PR-032
+| [[Code Art MGT]]
+| {{Blue}}
+| SIGNI
+| Selectors' Promo Pack vol. 2
+|-
+| PR-033
+| [[Rosary, Natural Plant]]
+| {{Green}}
+| SIGNI
+| Selectors' Promo Pack vol. 2
+|-
+| PR-034
+| [[Alma, Lesser Sin of Gravekeepers]]
+| {{Black}}
+| SIGNI
+| Selectors' Promo Pack vol. 2
+|-
+| PR-035
+| [[Get Index]]
+| {{White}}
+| Spell
+| WIXOSS Point Campaign (July–August 2014)
+|-
+| PR-036
+| [[Gun Smoke Flame Aura]]
+| {{Red}}
+| Spell
+| WIXOSS Point Campaign (July–August 2014)
+|-
+| PR-037
+| [[Code Art MGT]]
+| {{Blue}}
+| SIGNI
+| WIXOSS Point Campaign (July–August 2014)
+|-
+| PR-038
+| [[Rosary, Natural Plant]]
+| {{Green}}
+| SIGNI
+| WIXOSS Point Campaign (July–August 2014)
+|-
+| PR-039
+| [[Alma, Lesser Sin of Gravekeepers]]
+| {{Black}}
+| SIGNI
+| WIXOSS Point Campaign (July–August 2014)
+|-
+| PR-040
+| [[Xeno Multiple]]
+| {{White}}
+| ARTS
+| Card Gamer vol.16
+|-
+| PR-041
+| '''[[Eldora × Mark 0]]'''
+| {{Blue}}
+| LRIG
+| W Campaign Launch
+|-
+| PR-042
+| [[Yuzuki Zero]]
+| {{Red}}
+| LRIG
+| W Campaign Launch
+|-
+| PR-043
+| [[Draw Two]]
+| {{Blue}}
+| ARTS
+| Ultra Jump August 2014
+|-
+| PR-044
+| [[Ancient Surprise]]
+| {{Black}}
+| ARTS
+| Card Gamer vol.17
+|-
+| PR-045
+| [[Miria, Vermilion Messenger]]
+| {{Black}}
+| SIGNI
+| Card Gamer vol.18
+|-
+| PR-046
+| '''[[Remember Night, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| September 2014 Ultra Jump
+|-
+| PR-047
+| '''[[Remember Dawn, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| September 2014 Ultra Jump
+|-
+| PR-048
+| '''[[Remember Noon, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| September 2014 Ultra Jump
+|-
+| PR-049
+| '''[[Remember Morni, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| September 2014 Ultra Jump
+|-
+| PR-050
+| '''[[Remember, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| September 2014 Ultra Jump
+|-
+| PR-051
+| [[Umr-Noll, Wielder of the Key of Creation]]
+| {{Black}}
+| LRIG
+| Comiket 86
+|-
+| PR-052
+| [[Umr-Noll, Wielder of the Key of Creation]]
+| {{Black}}
+| LRIG
+| Spread Selector purchase campaign
+|-
+| PR-053
+| [[Fracturing Lust]]
+| {{Red}}
+| Spell
+| WIXOSS Card Encyclopedia
+|-
+| PR-054
+| [[THREE OUT]]
+| {{Blue}}
+| Spell
+| WIXOSS Art Materials
+|-
+| PR-055
+| [[Next Ready]]
+| {{Colorless}}
+| Spell
+| WIXOSS Card Encyclopedia II
+|-
+| PR-056
+| [[Eibon]]
+| {{White}}
+| ARTS
+| selector infected WIXOSS Official Fan Book
+|-
+| PR-057
+| [[Death Bouquet Toss]]
+| {{Black}}
+| ARTS
+| Monthly Big Gangan 2014 Vol.10
+|-
+| PR-058
+| [[Salvage]]
+| {{Colorless}}
+| ARTS
+| Monthly Big Gangan 2014 Vol.10
+|-
+| PR-059
+| [[Urith, Enma]]
+| {{Black}}
+| LRIG
+| WIXOSS Big Sports Day
+|-
+| PR-060
+| [[Eldora-Mark 0]]
+| {{Blue}}
+| LRIG
+| WIXOSS Big Sports Day
+|-
+| PR-061
+| [[Yuzuki Zero]]
+| {{Red}}
+| LRIG
+| WIXOSS Big Sports Day
+|-
+| PR-062
+| [[Iona, Zero/Maiden]]
+| {{Black}}
+| LRIG
+| WIXOSS Big Sports Day
+|-
+| PR-063
+| [[Ann, Marvel of Miracles]]
+| {{Green}}
+| LRIG
+| WIXOSS Big Sports Day
+|-
+| PR-064
+| [[Milulun Nought]]
+| {{Blue}}
+| LRIG
+| WIXOSS Big Sports Day
+|-
+| PR-065
+| [[Umr-Noll, Wielder of the Key of Creation]]
+| {{Black}}
+| LRIG
+| WIXOSS Big Sports Day
+|-
+| PR-066
+| [[Urith (card)|Urith]]
+| {{Black}}
+| LRIG
+| selector&WIXOSS festival visitor rewards<br />LRIG Comes From You! Campaign
+|-
+| PR-067
+| [[Iona (card)|Iona]]
+| {{Black}}
+| LRIG
+| selector&WIXOSS festival visitor rewards<br />LRIG Comes From You! Campaign
+|-
+| PR-068
+| [[Eldora (card)|Eldora]]
+| {{Blue}}
+| LRIG
+| selector&WIXOSS festival visitor rewards<br />LRIG Comes From You! Campaign
+|-
+| PR-069
+| [[Yuzuki (card)|Yuzuki]]
+| {{Red}}
+| LRIG
+| selector&WIXOSS festival visitor rewards<br />LRIG Comes From You! Campaign
+|-
+| PR-070
+| [[Yaekiri, Greatbow]]
+| {{White}}
+| SIGNI
+| Selectors' Promo Pack vol. 3
+|-
+| PR-071
+| [[Ammolite, Natural Crystal]]
+| {{Red}}
+| SIGNI
+| Selectors' Promo Pack vol. 3
+|-
+| PR-072
+| [[Lock You]]
+| {{Blue}}
+| ARTS
+| Selectors' Promo Pack vol. 3
+|-
+| PR-073
+| [[Miao, Phantom Beast]]
+| {{Green}}
+| SIGNI
+| Selectors' Promo Pack vol. 3
+|-
+| PR-074
+| [[Death by Death]]
+| {{Black}}
+| Spell
+| Selectors' Promo Pack vol. 3
+|-
+| PR-075
+| [[Yaekiri, Greatbow]]
+| {{White}}
+| SIGNI
+| WIXOSS Point Campaign (Oct–Dec 2014)
+|-
+| PR-076
+| [[Ammolite, Natural Crystal]]
+| {{Red}}
+| SIGNI
+| WIXOSS Point Campaign (Oct–Dec 2014)
+|-
+| PR-077
+| [[Lock You]]
+| {{Blue}}
+| ARTS
+| WIXOSS Point Campaign (Oct–Dec 2014)
+|-
+| PR-078
+| [[Miao, Phantom Beast]]
+| {{Green}}
+| SIGNI
+| WIXOSS Point Campaign (Oct–Dec 2014)
+|-
+| PR-079
+| [[Death by Death]]
+| {{Black}}
+| Spell
+| WIXOSS Point Campaign (Oct–Dec 2014)
+|-
+| PR-080
+| [[Milulun Nought]]
+| {{Blue}}
+| LRIG
+| WX-04 launch W Campaign
+|-
+| PR-081
+| [[Ann, Marvel of Miracles]]
+| {{Green}}
+| LRIG
+| WX-04 launch W Campaign
+|-
+| PR-082
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| selector infected WIXOSS Microfiber Towel
+|-
+| PR-083
+| [[Hanayo, Zero]]
+| {{Red}}
+| LRIG
+| selector infected WIXOSS Microfiber Towel
+|-
+| PR-084
+| [[Code Piruluk]]
+| {{Blue}}
+| LRIG
+| selector infected WIXOSS Microfiber Towel
+|-
+| PR-085
+| [[Midoriko, Battle Girl]]
+| {{Green}}
+| LRIG
+| Amusement only prize
+|-
+| PR-086
+| [[Urith, Enma]]
+| {{Black}}
+| LRIG
+| Amusement only prize
+|-
+| PR-087
+| [[Eldora-Mark 0]]
+| {{Blue}}
+| LRIG
+| Amusement only prize
+|-
+| PR-088
+| [[Yuzuki Zero]]
+| {{Red}}
+| LRIG
+| Amusement only prize
+|-
+| PR-089
+| [[Iona, Zero/Maiden]]
+| {{Black}}
+| LRIG
+| Amusement only prize
+|-
+| PR-090
+| [[Ann, Marvel of Miracles]]
+| {{Green}}
+| LRIG
+| Amusement only prize
+|-
+| PR-091
+| [[Milulun Nought]]
+| {{Blue}}
+| LRIG
+| Amusement only prize
+|-
+| PR-092
+| [[Servant O]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS Big Sports Day
+|-
+| PR-093
+| [[Kano, Natural Plant]]
+| {{Green}}
+| SIGNI
+| [[world's end, girl's rondo]] Limited Edition
+|-
+| PR-094
+| [[ATTRACTION]]
+| {{Blue}}
+| Spell
+| Comptiq November 2014 number appendix
+|-
+| PR-095
+| [[Abundance]]
+| {{Green}}
+| Spell
+| Monthly Big Gangan 2014 Vol.11
+|-
+| PR-096
+| [[Aegis Shield]]
+| {{White}}
+| ARTS
+| Monthly Big Gangan 2014 Vol.11
+|-
+| PR-097
+| [[Kano, Natural Plant]]
+| {{Green}}
+| SIGNI
+| [[world's end, girl's rondo]] Animelo Mix delivery version
+|-
+| PR-098
+| [[Jealousy Gaze]]
+| {{Black}}
+| ARTS
+| selector infected WIXOSS –Re/verse– Volume 1
+|-
+| PR-099
+| [[Jetting Knowledge]]
+| {{Colorless}}
+| ARTS
+| selector radio WIXOSS Radio CD Vol.1
+|-
+| PR-100
+| [[Idol Defense]]
+| {{White}}
+| ARTS
+| Card Gamer vol.19
+|-
+| PR-101
+| [[Lock You]]
+| {{Blue}}
+| ARTS
+| Ultra Jump December 2014
+|-
+| PR-102
+| [[Remember Dead Night, Star-Reading Miko]]
+| {{White}}
+| LRIG
+| selector infected WIXOSS –peeping analyze– Volume 1
+|-
+| PR-103
+| '''[[Suteko]]'''
+| {{White}}
+| LRIG
+| WIXOSS -Hobbystation Best selector Tryout prize
+|-
+| PR-104
+| [[Spell Salvage]]
+| {{Colorless}}
+| ARTS
+| WIXOSS Art Materials II
+|-
+| PR-105
+| [[Duranda, Greatsword]]
+| {{White}}
+| SIGNI
+| Selectors' Promo Pack vol. 4
+|-
+| PR-106
+| [[Ruriru, Natural Crystal]]
+| {{Red}}
+| SIGNI
+| Selectors' Promo Pack vol. 4
+|-
+| PR-107
+| [[CRYSTAL SEAL]]
+| {{Blue}}
+| Spell
+| Selectors' Promo Pack vol. 4
+|-
+| PR-108
+| [[Sacrifice]]
+| {{Green}}
+| Spell
+| Selectors' Promo Pack vol. 4
+|-
+| PR-109
+| [[Belphego, Lustful Sinner]]
+| {{Black}}
+| SIGNI
+| Selectors' Promo Pack vol. 4
+|-
+| PR-110
+| [[Duranda, Greatsword]]
+| {{White}}
+| SIGNI
+| WIXOSS Point Campaign (Jan–Feb 2015)
+|-
+| PR-111
+| [[Ruriru, Natural Crystal]]
+| {{Red}}
+| SIGNI
+| WIXOSS Point Campaign (Jan–Feb 2015)
+|-
+| PR-112
+| [[CRYSTAL SEAL]]
+| {{Blue}}
+| Spell
+| WIXOSS Point Campaign (Jan–Feb 2015)
+|-
+| PR-113
+| [[Sacrifice]]
+| {{Green}}
+| Spell
+| WIXOSS Point Campaign (Jan–Feb 2015)
+|-
+| PR-114
+| [[Belphego, Lustful Sinner]]
+| {{Black}}
+| SIGNI
+| WIXOSS Point Campaign (Jan–Feb 2015)
+|-
+| PR-115
+| [[Ancient Surprise]]
+| {{Black}}
+| ARTS
+| Blu-ray/DVD Volume 3 (some stores)
+|-
+| PR-116
+| [[Servant Q]]
+| {{Colorless}}
+| SIGNI
+| Biggest Chocolate Competition
+|-
+| PR-117
+| [[Servant T]]
+| {{Colorless}}
+| SIGNI
+| Biggest Chocolate Competition
+|-
+| PR-118
+| [[Servant D]]
+| {{Colorless}}
+| SIGNI
+| Biggest Chocolate Competition
+|-
+| PR-119
+| [[Doping]]
+| {{Colorless}}
+| ARTS
+| selector radio WIXOSS Radio CD Vol.2
+|-
+| PR-120
+| [[Rainbow Art]]
+| {{Colorless}}
+| ARTS
+| Card Gamer vol.20
+|-
+| PR-121
+| [[Fafnir]]
+| {{White}}
+| ARTS
+| Nendoroid Tama
+|-
+| PR-122
+| [[Get Index]]
+| {{White}}
+| Spell
+| Nendoroid Ruuko
+|-
+| PR-123
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-124
+| [[Hanayo, Zero]]
+| {{Red}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-125
+| [[Code Piruluk]]
+| {{Blue}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-126
+| [[Midoriko, Battle Girl]]
+| {{Green}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-127
+| [[Urith, Enma]]
+| {{Black}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-128
+| [[Eldora × Mark 0]]
+| {{Blue}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-129
+| [[Yuzuki Zero]]
+| {{Red}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-130
+| [[Iona, Zero/Maiden]]
+| {{Black}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-131
+| [[Ann, Marvel of Miracles]]
+| {{Green}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-132
+| [[Milulun Nought]]
+| {{Blue}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-133
+| [[Umr-Noll, Wielder of the Key of Creation]]
+| {{Black}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-134
+| '''[[Remember, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| Biggest Chocolate Competition
+|-
+| PR-135
+| [[Oversalvage]]
+| {{Colorless}}
+| ARTS
+| selector infected WIXOSS –Re/verse– Volume 1
+|-
+| PR-136
+| [[Modern Boundary]]
+| {{White}}
+| ARTS
+| [[selector spread WIXOSS Blu-ray/DVD 1]]
+|-
+| PR-137
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| Kanon Wakeshima third album "Tsukinami"
+|-
+| PR-138
+| [[Aglaea, Innocent Brightness]]
+| {{White}}
+| SIGNI
+| Selectors' Promo Pack vol. 5
+|-
+| PR-139
+| [[Rising Fist of the Flame Dragon]]
+| {{Red}}
+| Spell
+| Selectors' Promo Pack vol. 5
+|-
+| PR-140
+| [[Code Art DTP]]
+| {{Blue}}
+| SIGNI
+| Selectors' Promo Pack vol. 5
+|-
+| PR-141
+| [[Tsubaki, Natural Plant]]
+| {{Green}}
+| SIGNI
+| Selectors' Promo Pack vol. 5
+|-
+| PR-142
+| [[Torchen Whip]]
+| {{Black}}
+| Spell
+| Selectors' Promo Pack vol. 5
+|-
+| PR-143
+| [[Aglaea, Innocent Brightness]]
+| {{White}}
+| SIGNI
+| WIXOSS Point Campaign (June 2015)
+|-
+| PR-144
+| [[Rising Fist of the Flame Dragon]]
+| {{Red}}
+| Spell
+| WIXOSS Point Campaign (June 2015)
+|-
+| PR-145
+| [[Code Art DTP]]
+| {{Blue}}
+| SIGNI
+| WIXOSS Point Campaign (June 2015)
+|-
+| PR-146
+| [[Tsubaki, Natural Plant]]
+| {{Green}}
+| SIGNI
+| WIXOSS Point Campaign (June 2015)
+|-
+| PR-147
+| [[Torchen Whip]]
+| {{Black}}
+| Spell
+| WIXOSS Point Campaign (June 2015)
+|-
+| PR-148
+| [[SEARCHER]]
+| {{Blue}}
+| Spell
+| March–April 2015 WIXOSS Party prize
+|-
+| PR-149
+| [[White Hope]]
+| {{White}}
+| ARTS
+| selector infected WIXOSS DVD-BOX
+|-
+| PR-150
+| '''[[Kamone Fudahiki]]'''
+| {{White}}
+| LRIG
+| Duel Mate Vol.4
+|-
+| PR-151
+| [[Halo Effect]]
+| {{Black}}
+| ARTS
+| Card Gamer vol.21
+|-
+| PR-152
+| [[Sashe Nouvelle, Eternal Emissary]]
+| {{White}}
+| LRIG
+| WIXOSS Magazine vol.1
+|-
+| PR-153
+| [[Resonance March]]
+| {{White}}
+| ARTS
+| WIXOSS Magazine vol.1
+|-
+| PR-154
+| [[Neptune, White Natural Planet]]
+| {{White}}
+| Resona
+| WIXOSS Magazine vol.1
+|-
+| PR-155
+| [[Lucky Guard]]
+| {{Colorless}}
+| ARTS
+| selector radio WIXOSS Radio CD Vol.3
+|-
+| PR-156
+| [[Last Select]]
+| {{White}}
+| ARTS
+| selector Visual Collection
+|-
+| PR-157
+| [[One Rule, Two Birds]]
+| {{Red}}
+| ARTS
+| [[selector spread WIXOSS BOX2]]
+|-
+| PR-158
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| Sukiya restaurant chain
+|-
+| PR-159
+| [[Hanayo, Zero]]
+| {{Red}}
+| LRIG
+| Sukiya restaurant chain
+|-
+| PR-160
+| [[Code Piruluk]]
+| {{Blue}}
+| LRIG
+| Sukiya restaurant chain
+|-
+| PR-161
+| [[Midoriko, Battle Girl]]
+| {{Green}}
+| LRIG
+| Sukiya restaurant chain
+|-
+| PR-162
+| [[Urith, Enma]]
+| {{Black}}
+| LRIG
+| Sukiya restaurant chain
+|-
+| PR-163
+| [[Yuzuki Zero]]
+| {{Red}}
+| LRIG
+| Sukiya restaurant chain
+|-
+| PR-164
+| '''[[infected WIXOSS]]'''
+| {{Colorless}}
+| LRIG
+| Selector Special Event attendance prize
+|-
+| PR-165
+| '''[[spread WIXOSS]]'''
+| {{Colorless}}
+| LRIG
+| WIXOSS 1st Anniversary campaign
+|-
+| PR-166
+| '''[[comics WIXOSS]]'''
+| {{Colorless}}
+| LRIG
+| WIXOSS 1st Anniversary campaign
+|-
+| PR-167
+| '''[[original WIXOSS]]'''
+| {{Colorless}}
+| LRIG
+| WIXOSS 1st Anniversary campaign
+|-
+| PR-168
+| [[Ann (card)|Ann]]
+| {{Green}}
+| LRIG
+| Selector Special Event attendance prize<br />LRIG Is Coming Campaign Part 3
+|-
+| PR-169
+| [[Milulun (card)|Milulun]]
+| {{Blue}}
+| LRIG
+| Selector Special Event attendance prize<br />LRIG Is Coming Campaign Part 3
+|-
+| PR-170
+| [[Tawil (card)|Tawil]]
+| {{White}}
+| LRIG
+| LRIG Is Coming Campaign Part 3
+|-
+| PR-171
+| [[Umr (card)|Umr]]
+| {{Black}}
+| LRIG
+| LRIG Is Coming Campaign Part 3
+|-
+| PR-172
+| '''[[Botan]]'''
+| {{Blue}}
+| LRIG
+| Lab Lucky Poipoi Festival (C-labo event)
+|-
+| PR-173
+| [[Code Art IZRH]]
+| {{Blue}}
+| SIGNI
+| Card Gamer vol.22
+|-
+| PR-174
+| [[Star Festival]]
+| {{White}}
+| Spell
+| Selectors' Promo Pack vol. 6
+|-
+| PR-175
+| [[Flathro Captain, Roaring Flame]]
+| {{Red}}
+| SIGNI
+| Selectors' Promo Pack vol. 6
+|-
+| PR-176
+| [[MAGIC HAND]]
+| {{Blue}}
+| Spell
+| Selectors' Promo Pack vol. 6
+|-
+| PR-177
+| [[Extravaganza]]
+| {{Green}}
+| Spell
+| Selectors' Promo Pack vol. 6
+|-
+| PR-178
+| [[Heike, Phantom Insect]]
+| {{Black}}
+| SIGNI
+| Selectors' Promo Pack vol. 6
+|-
+| PR-179
+| [[Star Festival]]
+| {{White}}
+| Spell
+| WIXOSS Point Campaign (July–August 2015)
+|-
+| PR-180
+| [[Flathro Captain, Roaring Flame]]
+| {{Red}}
+| SIGNI
+| WIXOSS Point Campaign (July–August 2015)
+|-
+| PR-181
+| [[MAGIC HAND]]
+| {{Blue}}
+| Spell
+| WIXOSS Point Campaign (July–August 2015)
+|-
+| PR-182
+| [[Extravaganza]]
+| {{Green}}
+| Spell
+| WIXOSS Point Campaign (July–August 2015)
+|-
+| PR-183
+| [[Heike, Phantom Insect]]
+| {{Black}}
+| SIGNI
+| WIXOSS Point Campaign (July–August 2015)
+|-
+| PR-184
+| [[Dead Splash]]
+| {{Black}}
+| ARTS
+| May–June 2015 WIXOSS Party prize
+|-
+| PR-185
+| [[Ancient Surprise]]
+| {{Black}}
+| ARTS
+| July–August 2015 WIXOSS Party prize
+|-
+| PR-186
+| [[Tawil-Fyra, the Guide]]
+| {{White}}
+| LRIG
+| Corocoro Aniki No. 3
+|-
+| PR-187
+| [[Umr-Fyra, Wielder of the Key of Impartiality]]
+| {{Black}}
+| LRIG
+| Corocoro Aniki No. 3
+|-
+| PR-188
+| '''[[Remember Night, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| WIXOSS Point Campaign
+|-
+| PR-189
+| '''[[Remember Dawn, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| WIXOSS Point Campaign
+|-
+| PR-190
+| '''[[Remember Noon, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| WIXOSS Point Campaign
+|-
+| PR-191
+| '''[[Remember Morni, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| WIXOSS Point Campaign
+|-
+| PR-192
+| '''[[Remember, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| WIXOSS Point Campaign
+|-
+| PR-193
+| [[Rekindling Effort]]
+| {{Red}}
+| ARTS
+| selector spread WIXOSS Official Fan Book
+|-
+| PR-194
+| '''[[infected WIXOSS]]'''
+| {{Colorless}}
+| LRIG
+| Design Drawer 25
+|-
+| PR-195
+| '''[[Remember Midnight, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| [[Selector infected WIXOSS -peeping analyze-|peeping analyze]] Vol. 2
+|-
+| PR-196
+| '''[[Remember, Star-Reading Miko]]'''
+| {{White}}
+| LRIG
+| WIXOSS Tour Third Round prize
+|-
+| PR-197
+| [[Tawil-Noll, Prolonged of Life]]
+| {{White}}
+| LRIG
+| WIXOSS Tour Third Round prize
+|-
+| PR-198
+| [[Sashe Nouvelle, Eternal Emissary]]
+| {{White}}
+| LRIG
+| WIXOSS Tour Third Round prize
+|-
+| PR-199
+| [[Myu-Hatch]]
+| {{Black}}
+| LRIG
+| WIXOSS Tour Third Round prize
+|-
+| PR-200
+| [[Thousand Punish]]
+| {{Black}}
+| ARTS
+| [[selector spread WIXOSS BOX3]]
+|-
+| PR-201
+| [[Furious Gambling]]
+| {{Colorless}}
+| Spell
+| Card Gamer vol.23
+|-
+| PR-202
+| '''[[Eldora × Mark 0]]'''
+| {{Blue}}
+| LRIG
+| Original Level 0 Tournament participation prize
+|-
+| PR-203
+| [[Get Ready]]
+| {{White}}
+| Spell
+| selector radio WIXOSS Radio CD vol.4
+|-
+| PR-204
+| '''[[Arc Destruct]]'''
+| {{White}}
+| ARTS
+| [[selector destructed WIXOSS]] advance tickets (1st edition)
+|-
+| PR-205
+| '''[[Alfou, Bride of Usurpation]]'''
+| {{Black}}
+| LRIG
+| [[selector infected WIXOSS -Re/verse-]] volume 2
+|-
+| PR-206
+| '''[[Alfou, Bride of Karma]]'''
+| {{Black}}
+| LRIG
+| [[selector infected WIXOSS -Re/verse-]] volume 2
+|-
+| PR-207
+| [[Three Swords]]
+| {{Green}}
+| Spell
+| WIXOSS Card Encyclopedia III
+|-
+| PR-208
+| [[Grave Rush]]
+| {{Black}}
+| ARTS
+| WIXOSS Magazine vol.2
+|-
+| PR-209
+| '''[[original WIXOSS]]'''
+| {{Colorless}}
+| LRIG
+| WIXOSS Magazine vol.2
+|-
+| PR-210
+| '''[[RiRi]]'''
+| {{White}}
+| LRIG
+| Trading Card Cave CARD WORLD AKIBA event prize
+|-
+| PR-211
+| [[Crossroad]]
+| {{Colorless}}
+| ARTS
+| WIXOSS Cup Qualifiers participation prize
+|-
+| PR-212
+| [[Code Anti Mage]]
+| {{Black}}
+| SIGNI
+| Card Gamer vol.24
+|-
+| PR-213
+| [[Mikamune, Small Sword]]
+| {{White}}
+| SIGNI
+| Selectors' Promo Pack vol. 7
+|-
+| PR-214
+| [[Urban, Roaring Gun]]
+| {{Red}}
+| SIGNI
+| Selectors' Promo Pack vol. 7
+|-
+| PR-215
+| [[SPADE WORK]]
+| {{Blue}}
+| Spell
+| Selectors' Promo Pack vol. 7
+|-
+| PR-216
+| [[Moisturizer]]
+| {{Green}}
+| ARTS
+| Selectors' Promo Pack vol. 7
+|-
+| PR-217
+| [[Catch Release]]
+| {{Black}}
+| Spell
+| Selectors' Promo Pack vol. 7
+|-
+| PR-218
+| [[Mikamune, Small Sword]]
+| {{White}}
+| SIGNI
+| WIXOSS Point Campaign (Oct–Dec 2015)
+|-
+| PR-219
+| [[Urban, Roaring Gun]]
+| {{Red}}
+| SIGNI
+| WIXOSS Point Campaign (Oct–Dec 2015)
+|-
+| PR-220
+| [[SPADE WORK]]
+| {{Blue}}
+| Spell
+| WIXOSS Point Campaign (Oct–Dec 2015)
+|-
+| PR-221
+| [[Moisturizer]]
+| {{Green}}
+| ARTS
+| WIXOSS Point Campaign (Oct–Dec 2015)
+|-
+| PR-222
+| [[Catch Release]]
+| {{Black}}
+| Spell
+| WIXOSS Point Campaign (Oct–Dec 2015)
+|-
+| PR-223
+| [[Black Desire]]
+| {{Black}}
+| ARTS
+| selector spread WIXOSS DVD-BOX
+|-
+| PR-224
+| [[Xeno Multiple]]
+| {{White}}
+| ARTS
+| September–October 2015 WIXOSS Party prize
+|-
+| PR-225
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| WIXOSS Culture Festival
+|-
+| PR-226
+| [[Sashe Nouvelle, Eternal Emissary]]
+| {{White}}
+| LRIG
+| WIXOSS Culture Festival
+|-
+| PR-227
+| '''[[Lalaru "N"]]'''
+| {{Red}}
+| LRIG
+| WIXOSS Culture Festival
+|-
+| PR-228
+| '''[[Soui-Zero]]'''
+| {{Blue}}
+| LRIG
+| WIXOSS Culture Festival
+|-
+| PR-229
+| [[Aiyai ★ Bet]]
+| {{Green}}
+| LRIG
+| WIXOSS Culture Festival
+|-
+| PR-230
+| [[Myu-Hatch]]
+| {{Black}}
+| LRIG
+| WIXOSS Culture Festival
+|-
+| PR-231
+| [[Ut'ulls Gate]]
+| {{Black}}
+| Spell
+| WIXOSS ART Material III
+|-
+| PR-232
+| [[Romane Defense]]
+| {{White}}
+| ARTS
+| [[WIXOSS -TWIN WING-]]
+|-
+| PR-233
+| [[Tawil-Noll, Prolonged of Life]]
+| {{White}}
+| LRIG
+| WIXOSS Party Team Competition
+|-
+| PR-234
+| '''[[Tama and Urith]]'''
+| {{Colorless}}
+| LRIG
+| [[selector destructed WIXOSS]] advance tickets (2nd edition)
+|-
+| PR-235
+| '''[[Hanayo and Yuzuki]]'''
+| {{Colorless}}
+| LRIG
+| [[selector destructed WIXOSS]] advance tickets (2nd edition)
+|-
+| PR-236
+| '''[[Piruluk and Midoriko]]'''
+| {{Colorless}}
+| LRIG
+| [[selector destructed WIXOSS]] advance tickets (2nd edition)
+|-
+| PR-237
+| [[Beiar, Phantom Beast]]
+| {{Green}}
+| SIGNI
+| November–December 2015 WIXOSS Party prize
+|-
+| PR-238
+| [[Destruct Out]]
+| {{Black}}
+| ARTS
+| [[selector destructed WIXOSS]] advance tickets (3rd edition)
+|-
+| PR-239
+| '''[[Coron]]'''
+| {{Blue}}
+| LRIG
+| Wixcon Cup participation prize
+|-
+| PR-240
+| '''[[Akazukin, Phantom Beast]]'''
+| {{Green}}
+| SIGNI
+| Card Gamer vol.25
+|-
+| PR-241
+| '''[[Yuki, Miko of Falling in Love]]'''
+| {{White}}
+| LRIG
+| WIXOSS Magazine vol.3
+|-
+| PR-242
+| '''[[Common Destiny]]'''
+| {{Green}}
+| ARTS
+| WIXOSS Magazine vol.3
+|-
+| PR-243
+| [[Ann, Marvel of Miracles]]
+| {{Green}}
+| LRIG
+| WIXOSS Magazine vol.3
+|-
+| PR-244
+| [[Urith, Enma]]
+| {{Black}}
+| LRIG
+| Comiket 89 blood donation booth
+|-
+| PR-245
+| [[Soap Succeed]]
+| {{White}}
+| Spell
+| Selectors' Promo Pack vol. 8
+|-
+| PR-246
+| [[Apato, Phantom Dragon]]
+| {{Red}}
+| SIGNI
+| Selectors' Promo Pack vol. 8
+|-
+| PR-247
+| [[Code Art BBQ]]
+| {{Blue}}
+| SIGNI
+| Selectors' Promo Pack vol. 8
+|-
+| PR-248
+| [[Superb Performance]]
+| {{Green}}
+| Spell
+| Selectors' Promo Pack vol. 8
+|-
+| PR-249
+| [[Charm Tactics]]
+| {{Black}}
+| ARTS
+| Selectors' Promo Pack vol. 8
+|-
+| PR-250
+| [[Soap Succeed]]
+| {{White}}
+| Spell
+| WIXOSS Point Campaign (Jan–Feb 2016)
+|-
+| PR-251
+| [[Apato, Phantom Dragon]]
+| {{Red}}
+| SIGNI
+| WIXOSS Point Campaign (Jan–Feb 2016)
+|-
+| PR-252
+| [[Code Art BBQ]]
+| {{Blue}}
+| SIGNI
+| WIXOSS Point Campaign (Jan–Feb 2016)
+|-
+| PR-253
+| [[Superb Performance]]
+| {{Green}}
+| Spell
+| WIXOSS Point Campaign (Jan–Feb 2016)
+|-
+| PR-254
+| [[Charm Tactics]]
+| {{Black}}
+| ARTS
+| WIXOSS Point Campaign (Jan–Feb 2016)
+|-
+| PR-255
+| [[Code Art †ALCA†]]
+| {{Black}}
+| SIGNI
+| Card Gamer vol.26
+|-
+| PR-256
+| [[Phosphorescent Samsara]]
+| {{Red}}
+| ARTS
+| [[selector destructed WIXOSS]] theater attendance
+|-
+| PR-257
+| [[Destruct Through]]
+| {{Blue}}
+| ARTS
+| [[selector destructed WIXOSS]] theater attendance
+|-
+| PR-258
+| '''[[Twists and Turns]]'''
+| {{Green}}
+| ARTS
+| [[selector destructed WIXOSS]] theater attendance
+|-
+| PR-259
+| [[Ut'ulls Chain]]
+| {{Black}}
+| ARTS
+| [[WIXOSS -TWIN MEMORIES-]]
+|-
+| PR-260
+| '''[[Quartz, Natural Crystal]]'''
+| {{Red}}
+| SIGNI
+| Selectors' Promo Pack vol. 9
+|-
+| PR-261
+| '''[[Yamori, Phantom Dragon|#Yamori#, Phantom Dragon]]'''
+| {{Green}}
+| SIGNI
+| Selectors' Promo Pack vol. 9
+|-
+| PR-262
+| '''[[Drei-Lacquer]]'''
+| {{Black}}
+| SIGNI
+| Selectors' Promo Pack vol. 9
+|-
+| PR-263
+| '''[[Quartz, Natural Crystal]]'''
+| {{Red}}
+| SIGNI
+| WIXOSS Fun Pack (April—May 2016)
+|-
+| PR-264
+| '''[[Yamori, Phantom Dragon|#Yamori#, Phantom Dragon]]'''
+| {{Green}}
+| SIGNI
+| WIXOSS Fun Pack (April—May 2016)
+|-
+| PR-265
+| '''[[Drei-Lacquer]]'''
+| {{Black}}
+| SIGNI
+| WIXOSS Fun Pack (April—May 2016)
+|-
+| PR-266
+| '''[[Aldebaran, Natural Planet]]'''
+| {{White}}
+| SIGNI
+| WIXOSS Magazine vol.4
+|-
+| PR-267
+| '''[[stirred WIXOSS]]'''
+| {{Colorless}}
+| LRIG
+| WIXOSS Magazine vol.4
+|-
+| PR-268
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| 47 Prefectures Tour prize
+|-
+| PR-269
+| [[Servant Q2]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS Cup Finals League contestant prize
+|-
+| PR-270
+| [[Servant T2]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS Cup Finals League contestant prize
+|-
+| PR-271
+| [[Servant D2]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS Cup Finals League contestant prize
+|-
+| PR-272
+| [[Servant O2]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS Cup Finals League contestant prize
+|-
+| PR-273
+| [[Tamayorihime, Sun Miko]]
+| {{White}}
+| LRIG
+| Max Factory "Tamayorihime, Sun Miko" figure
+|-
+| PR-274
+| [[Arc Aura]]
+| {{White}}
+| Spell
+| Max Factory "Tamayorihime, Sun Miko" figure
+|-
+| PR-275
+| [[Umr-Fyra, Wielder of the Key of Creation]]
+| {{Black}}
+| LRIG
+| "Umr-Fyra, Wielder of the Key of Creation" figure
+|-
+| PR-276
+| [[Tamayorihime, Sunspot Miko]]
+| {{Black}}
+| LRIG
+| "Tamayorihime, Sunspot Miko" figure
+|-
+| PR-277
+| '''[[Victorian Boundary]]'''
+| {{White}}
+| ARTS
+| WIXOSS Start Book
+|-
+| PR-278
+| '''[[Rarami]]'''
+| {{White}}
+| LRIG
+| C-labo WIXOSS event offer
+|-
+| PR-279
+| '''[[Hanare, Mourner]]'''
+| {{Black}}
+| LRIG
+| WIXOSS WORLD CHAMPIONSHIP 2016 side event prize
+|-
+| PR-280
+| [[Alfou, Black-Clothed Bride]]
+| {{Black}}
+| LRIG
+| WIXOSS WORLD CHAMPIONSHIP 2016 side event prize
+|-
+| PR-281
+| [[Aiyai ★ Bet]]
+| {{Green}}
+| LRIG
+| WIXOSS event (TBA)
+|-
+| PR-282
+| '''[[Azumi Kagamihara]]'''
+| {{Blue}}
+| LRIG
+| Cross Card Campaign (1000 yen purchase at Card Gate store in January)
+|-
+| PR-283
+| [[Cellon, Rotation of the End]]
+| {{Green}}
+| SIGNI
+| [[Love your enemies]] CD (limited edition)
+|-
+| PR-284
+| [[Pure Treasured Sword]]
+| {{Colorless}}
+| Spell
+| WIXOSS Card Encyclopedia IV
+|-
+| PR-285
+| [[Gathering Protection]]
+| {{Colorless}}
+| Spell
+| selector radio WIXOSS Radio CD vol.5
+|-
+| PR-286
+| '''[[Vanilla Scramble]]'''
+| {{White}}
+| ARTS
+| Card Gamer vol.27
+|-
+| PR-287
+| [[Idol Defense]]
+| {{White}}
+| ARTS
+| May–June 2016 WIXOSS Party prize
+|-
+| PR-288
+| '''[[Armile, Small Gun]]'''
+| {{Red}}
+| SIGNI
+| Card Gamer vol.28
+|-
+| PR-289
+| '''[[Get Nostalgia]]'''
+| {{White}}
+| Spell
+| Selectors' Promo Pack vol. 10
+|-
+| PR-290
+| '''[[Suzumeda, Water Phantom]]'''
+| {{Blue}}
+| SIGNI
+| Selectors' Promo Pack vol. 10
+|-
+| PR-291
+| '''[[Wasabi, Natural Plant]]'''
+| {{Green}}
+| SIGNI
+| Selectors' Promo Pack vol. 10
+|-
+| PR-292
+| '''[[Get Nostalgia]]'''
+| {{White}}
+| Spell
+| WIXOSS Fun Pack (June–July 2016)
+|-
+| PR-293
+| '''[[Suzumeda, Water Phantom]]'''
+| {{Blue}}
+| SIGNI
+| WIXOSS Fun Pack (June–July 2016)
+|-
+| PR-294
+| '''[[Wasabi, Natural Plant]]'''
+| {{Green}}
+| SIGNI
+| WIXOSS Fun Pack (June–July 2016)
+|-
+| PR-295
+| [[Code Art TAP]]
+| {{Blue}}
+| SIGNI
+| July–August 2016 WIXOSS Party prize
+|-
+| PR-296
+| '''[[stirred WIXOSS]]'''
+| {{Colorless}}
+| LRIG
+| WIXOSS 2nd Anniversary campaign
+|-
+| PR-297
+| [[Sakura, Natural Plant]]
+| {{Green}}
+| SIGNI
+| WIXOSS 2nd Anniversary Tournament Prize
+|-
+| PR-298
+| [[Remember (card)|Remember]]
+| {{White}}
+| LRIG
+| LRIG Is Coming Campaign Part 4
+|-
+| PR-299
+| [[Alfou (card)|Alfou]]
+| {{Black}}
+| LRIG
+| LRIG Is Coming Campaign Part 4
+|-
+| PR-300
+| [[Sashe (card)|Sashe]]
+| {{White}}
+| LRIG
+| LRIG Is Coming Campaign Part 4
+|-
+| PR-301
+| [[Myu (card)|Myu]]
+| {{Black}}
+| LRIG
+| LRIG Is Coming Campaign Part 4
+|-
+| PR-302
+| [[Aiyai (card)|Aiyai]]
+| {{Green}}
+| LRIG
+| LRIG Is Coming Campaign Part 4
+|-
+| PR-303
+| '''[[Hanare (card)|Hanare]]'''
+| {{Black}}
+| LRIG
+| LRIG Is Coming Campaign Part 4
+|-
+| PR-304
+| '''[[Hanare, Mourner]]'''
+| {{Black}}
+| LRIG
+| WX-13 launch W Campaign
+|-
+| PR-305
+| '''[[†Ayase Kamiyugi†, Angel Killer]]'''
+| {{Black}}
+| SIGNI
+| Z/X collaboration event prize
+|-
+| PR-306
+| '''[[Suteko Zero]]'''
+| {{Red}}
+| LRIG
+| WIXOSS Party 3 prize
+|-
+| PR-307
+| '''[[Revival Exceed]]'''
+| {{Colorless}}
+| ARTS
+| Selectors' Promo Pack vol. 11
+|-
+| PR-308
+| '''[[Alexand, Peerless Conquest]]'''
+| {{Red}}
+| SIGNI
+| Selectors' Promo Pack vol. 11
+|-
+| PR-309
+| '''[[Code Anti Kaizuka]]'''
+| {{Black}}
+| SIGNI
+| Selectors' Promo Pack vol. 11
+|-
+| PR-310
+| '''[[Revival Exceed]]'''
+| {{Colorless}}
+| ARTS
+| WIXOSS Fun Pack (August—September 2016)
+|-
+| PR-311
+| '''[[Alexand, Peerless Conquest]]'''
+| {{Red}}
+| SIGNI
+| WIXOSS Fun Pack (August—September 2016)
+|-
+| PR-312
+| '''[[Code Anti Kaizuka]]'''
+| {{Black}}
+| SIGNI
+| WIXOSS Fun Pack (August—September 2016)
+|-
+| PR-313
+| '''[[Arc Destruct]]'''
+| {{White}}
+| ARTS
+| September–October 2016 WIXOSS Party prize
+|-
+| PR-314
+| [[Next Ready]]
+| {{Colorless}}
+| Spell
+| WIXOSS WORLD CHAMPIONSHIP 2016 qualifier participation prize
+|-
+| PR-315
+| '''[[Battlefield of the Waning Moon]]'''
+| {{Black}}
+| ARTS
+| Card Gamer vol.29
+|-
+| PR-316
+| '''[[Saturate Gut]]'''
+| {{Black}}
+| ARTS
+| [[selector destructed WIXOSS]] Blu-ray/DVD limited edition
+|-
+| PR-317
+| '''[[Succeed Destruct]]'''
+| {{Colorless}}
+| ARTS
+| [[selector destructed WIXOSS]] Blu-ray/DVD limited edition
+|-
+| PR-318
+| '''[[Spinning Knowledge]]'''
+| {{Colorless}}
+| Spell
+| WIXOSS Card Encyclopedia V
+|-
+| PR-319
+| '''[[Oomurasaki, Phantom Insect]]'''
+| {{Black}}
+| SIGNI
+| WIXOSS Magazine vol.5
+|-
+| PR-320
+| '''[[Twists and Turns]]'''
+| {{Green}}
+| ARTS
+| WIXOSS Magazine vol.5
+|-
+| PR-321
+| [[Crisis Chance]]
+| {{Colorless}}
+| ARTS
+| WIXOSS Art Materials IV
+|-
+| PR-322
+| '''[[Ultum, Wielder of the Key of Chalk]]'''
+| {{White}}{{Black}}
+| LRIG
+| [[Selector's Pack Vol. Umr & Tawil]] 4-pack order
+|-
+| PR-323
+| [[Pinch Defense]]
+| {{White}}
+| ARTS
+| [[Selector's Pack Vol. Deck Initial Benefits]]
+|-
+| PR-324
+| [[Interwoven Fire and Fortune]]
+| {{Red}}
+| ARTS
+| [[Selector's Pack Vol. Deck Initial Benefits]]
+|-
+| PR-325
+| [[Don't Escape]]
+| {{Blue}}
+| ARTS
+| [[Selector's Pack Vol. Deck Initial Benefits]]
+|-
+| PR-326
+| [[Vanish Like Mist]]
+| {{Green}}
+| ARTS
+| [[Selector's Pack Vol. Deck Initial Benefits]]
+|-
+| PR-327
+| [[Ancient Gate]]
+| {{Black}}
+| ARTS
+| [[Selector's Pack Vol. Deck Initial Benefits]]
+|-
+| PR-328
+| '''[[Liliana, Pirate of Aesthetics]]'''
+| {{Red}}
+| SIGNI
+| Card Gamer vol.30
+|-
+| PR-329
+| '''[[Card Gamer No. 30 Commemorative Coin Card]]'''
+| N/A
+| N/A
+| Card Gamer vol.30
+|-
+| PR-330
+| '''[[Perry, Black Ship of the Foreign Country]]'''
+| {{Red}}
+| SIGNI
+| Selectors' Promo Pack vol. 12
+|-
+| PR-331
+| [[PRANK]]
+| {{Blue}}
+| Spell
+| Selectors' Promo Pack vol. 12
+|-
+| PR-332
+| '''[[Code Eat Unadon]]'''
+| {{Green}}
+| SIGNI
+| Selectors' Promo Pack vol. 12
+|-
+| PR-333
+| '''[[Perry, Black Ship of the Foreign Country]]'''
+| {{Red}}
+| SIGNI
+| WIXOSS Fun Pack (October—November 2016)
+|-
+| PR-334
+| [[PRANK]]
+| {{Blue}}
+| Spell
+| WIXOSS Fun Pack (October—November 2016)
+|-
+| PR-335
+| '''[[Code Eat Unadon]]'''
+| {{Green}}
+| SIGNI
+| WIXOSS Fun Pack (October—November 2016)
+|-
+| PR-336
+| [[Servant Q3]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS WORLD CHAMPIONSHIP 2016 final contestant prize
+|-
+| PR-337
+| [[Servant T3]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS WORLD CHAMPIONSHIP 2016 final contestant prize
+|-
+| PR-338
+| [[Servant D3]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS WORLD CHAMPIONSHIP 2016 final contestant prize
+|-
+| PR-339
+| [[Servant O3]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS WORLD CHAMPIONSHIP 2016 final contestant prize
+|-
+| PR-340
+| [[Aya! 0]]
+| {{Blue}}
+| LRIG
+| 15th Launch Campaign
+|-
+| PR-341
+| [[Nanashi, Part Zero]]
+| {{Black}}
+| LRIG
+| 15th Launch Campaign
+|-
+| PR-342
+| [[Dona START]]
+| {{White}}
+| LRIG
+| Lostorage incited WIXOSS Chara Card Lottery
+|-
+| PR-343
+| [[Ril, Memory of Innocence]]
+| {{Red}}
+| LRIG
+| Lostorage incited WIXOSS Chara Card Lottery
+|-
+| PR-344
+| [[Aya! 0]]
+| {{Blue}}
+| LRIG
+| Lostorage incited WIXOSS Chara Card Lottery
+|-
+| PR-345
+| [[Mel - Ready]]
+| {{Green}}
+| LRIG
+| Lostorage incited WIXOSS Chara Card Lottery
+|-
+| PR-346
+| [[Mama ♥ 0]]
+| {{Green}}
+| LRIG
+| Lostorage incited WIXOSS Chara Card Lottery
+|-
+| PR-347
+| [[Nanashi, Part Zero]]
+| {{Black}}
+| LRIG
+| Lostorage incited WIXOSS Chara Card Lottery
+|-
+| PR-348
+| [[Invest Charging]]
+| {{Colorless}}
+| ARTS
+| [[Lostorage]] CD first edition
+|-
+| PR-349
+| [[More Coin Salvage]]
+| {{Colorless}}
+| ARTS
+| [[Lostorage]] CD first edition
+|-
+| PR-350
+| [[Ril (card)|Ril]]
+| {{Red}}
+| LRIG
+| Selector Night Party
+|-
+| PR-351
+| [[Aya (card)|Aya]]
+| {{Blue}}
+| LRIG
+| Selector Night Party
+|-
+| PR-352
+| [[Mel (card)|Mel]]
+| {{Green}}
+| LRIG
+| Selector Night Party
+|-
+| PR-353
+| [[Nanashi (card)|Nanashi]]
+| {{Black}}
+| LRIG
+| Selector Night Party
+|-
+| PR-354
+| [[One Rule, Two Birds]]
+| {{Red}}
+| ARTS
+| Ultra Jump December 2016
+|-
+| PR-355
+| [[Dona START]]
+| {{White}}
+| LRIG
+| [[WX-16 Decided Selector]] box
+|-
+| PR-356
+| [[Bolshack, Phantom Dragon]]
+| {{Red}}
+| SIGNI
+| Corocoro Aniki No. 7
+|-
+| PR-357
+| [[Ril, Memory of Innocence]]
+| {{Red}}
+| LRIG
+| SKY PerfecTV! "Lostorage incited WIXOSS" CS First Broadcast Campaign
+|-
+| PR-358
+| '''[[Dead Gate]]'''
+| {{Black}}
+| ARTS
+| Card Gamer vol.31
+|-
+| PR-359
+| '''[[Ghost Party]]'''
+| {{White}}
+| Spell
+| Selectors' Promo Pack vol. 13
+|-
+| PR-360
+| '''[[Ukaro, Cheering of Testing Wisdom|#Ukaro#, Cheering of Testing Wisdom]]'''
+| {{Green}}
+| SIGNI
+| Selectors' Promo Pack vol. 13
+|-
+| PR-361
+| '''[[Nyuusa, Natural Bacteria]]'''
+| {{Black}}
+| SIGNI
+| Selectors' Promo Pack vol. 13
+|-
+| PR-362
+| '''[[Ghost Party]]'''
+| {{White}}
+| Spell
+| WIXOSS Fun Pack (December 2016—January 2017)
+|-
+| PR-363
+| '''[[Ukaro, Cheering of Testing Wisdom|#Ukaro#, Cheering of Testing Wisdom]]'''
+| {{Green}}
+| SIGNI
+| WIXOSS Fun Pack (December 2016—January 2017)
+|-
+| PR-364
+| '''[[Nyuusa, Natural Bacteria]]'''
+| {{Black}}
+| SIGNI
+| WIXOSS Fun Pack (December 2016—January 2017)
+|-
+| PR-365
+| '''[[Selector (card)|Selector]]'''
+| {{Colorless}}
+| ARTS
+| 「selector」Best -Ever After- CD
+|-
+| PR-366
+| '''[[Pass, Cheering of Swift Wisdom|#Pass#, Cheering of Swift Wisdom]]'''
+| {{Green}}
+| SIGNI
+| WIXOSS Magazine vol.6
+|-
+| PR-367
+| [[Retribution]]
+| {{Green}}
+| ARTS
+| WIXOSS Magazine vol.6
+|-
+| PR-368
+| [[Bio Hazard]]
+| {{Black}}
+| ARTS
+| Lostorage radio WIXOSS CD Vol.1
+|-
+| PR-369
+| [[Allos Piruluk]]
+| {{Blue}}
+| LRIG
+| [[WX-17 Exposed Selector]] booster box
+|-
+| PR-370
+| '''[[Valkyrie, Greatspear]]'''
+| {{White}}
+| SIGNI
+| Card Gamer vol.32
+|-
+| PR-371
+| '''[[Double Chakram]]'''
+| {{Colorless}}
+| ARTS
+| Selectors' Promo Pack vol. 14
+|-
+| PR-372
+| '''[[≡Denecy≡, Natural Planet]]'''
+| {{Red}}
+| SIGNI
+| Selectors' Promo Pack vol. 14
+|-
+| PR-373
+| '''[[§Water Strider§, Phantom Insect]]'''
+| {{Blue}}
+| SIGNI
+| Selectors' Promo Pack vol. 14
+|-
+| PR-374
+| '''[[Double Chakram]]'''
+| {{Colorless}}
+| ARTS
+| WIXOSS Fun Pack (February—March 2017)
+|-
+| PR-375
+| '''[[≡Denecy≡, Natural Planet]]'''
+| {{Red}}
+| SIGNI
+| WIXOSS Fun Pack (February—March 2017)
+|-
+| PR-376
+| '''[[§Water Strider§, Phantom Insect]]'''
+| {{Blue}}
+| SIGNI
+| WIXOSS Fun Pack (February—March 2017)
+|-
+| PR-377
+| '''[[Common Destiny]]'''
+| {{Green}}
+| ARTS
+| March–April 2017 WIXOSS Party prize
+|-
+| PR-378
+| '''[[Selecting Story]]'''
+| {{Colorless}}
+| Spell
+| WIXOSS Card Encyclopedia VI
+|-
+| PR-379
+| '''[[Suteko -0-]]'''
+| {{Red}}
+| LRIG
+| HoVIXOSS Party 4 prize
+|-
+| PR-380
+| '''[[Stirred Salvage]]'''
+| {{White}}{{Black}}
+| SIGNI
+| [[selector stirred WIXOSS]] paper book
+|-
+| PR-381
+| [[Fatal Punish]]
+| {{Black}}
+| ARTS
+| [[WIXOSS Bright Heart/Blight Hope]]
+|-
+| PR-382
+| [[Servant D]]
+| {{Colorless}}
+| SIGNI
+| Lostorage incited WIXOSS Official Fan Book
+|-
+| PR-383
+| [[Servant O]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS Art Materials V
+|-
+| PR-384
+| '''[[Code Eat Kiritan]]'''
+| {{Green}}
+| SIGNI
+| Card Gamer vol.33
+|-
+| PR-385
+| [[Guzuko, Worthless Queen]]
+| {{Black}}
+| LRIG
+| [[WX-17 Exposed Selector]] box
+|-
+| PR-386
+| [[Flame-Awned Flash]]
+| {{Red}}
+| ARTS
+| Lostorage incited WIXOSS Radio CD Vol.2
+|-
+| PR-387
+| '''[[Live Start]]'''
+| {{White}}
+| ARTS
+| WIXOSS Magazine vol.7
+|-
+| PR-388
+| [[Shub-Niggura, Fertility of Chaos]]
+| {{White}}
+| SIGNI
+| WIXOSS Magazine vol.7
+|-
+| PR-389
+| '''[[JOURNEY LRIG]]'''
+| {{Colorless}}
+| LRIG
+| 47 Prefectures Tour (second round)
+|-
+| PR-390
+| '''[[Rarami! 0]]'''
+| {{Blue}}
+| LRIG
+| WIXOSS LABORATORY PARTY 5th
+|-
+| PR-391
+| [[Dona START]]
+| {{White}}
+| LRIG
+| 47 Prefectures Tour (second round)
+|-
+| PR-392
+| [[Ril, Memory of Innocence]]
+| {{Red}}
+| LRIG
+| 47 Prefectures Tour (second round)
+|-
+| PR-393
+| [[Aya! 0]]
+| {{Blue}}
+| LRIG
+| 47 Prefectures Tour (second round)
+|-
+| PR-394
+| [[Mel - Ready]]
+| {{Green}}
+| LRIG
+| 47 Prefectures Tour (second round)
+|-
+| PR-395
+| [[Mama ♥ 0]]
+| {{Green}}
+| LRIG
+| 47 Prefectures Tour (second round)
+|-
+| PR-396
+| [[Nanashi, Part Zero]]
+| {{Black}}
+| LRIG
+| 47 Prefectures Tour (second round)
+|-
+| PR-397
+| [[Allos Piruluk]]
+| {{Blue}}
+| LRIG
+| 47 Prefectures Tour (second round)
+|-
+| PR-398
+| [[Carnival -0-]]
+| {{Red}}
+| LRIG
+| 47 Prefectures Tour (second round)
+|-
+| PR-399
+| '''[[Guzuko, Worthless Queen]]'''
+| {{Black}}
+| LRIG
+| 47 Prefectures Tour (second round)
+|-
+| PR-400
+| '''[[YS Marine]]'''
+| {{Blue}}
+| LRIG
+| WIXOSS Submarine Festa III
+|-
+| PR-401
+| '''[[KAGEHA]]'''
+| {{Blue}}
+| LRIG
+| Distributed only "Asobi!" in Singapore
+|-
+| PR-402
+| '''[[Belphegor, Demon King of Sloth]]'''
+| {{Black}}
+| SIGNI
+| Card Gamer vol.34
+|-
+| PR-403
+| [[Guzuko, Worthless Queen]]
+| {{Black}}
+| LRIG
+| WIXOSS Picture Book Data Pack Vol.1-4
+|-
+| PR-404
+| '''[[Tamayorihime ~Apocalypse~]]'''
+| {{White}}
+| LRIG
+| Corocoro Aniki 2017 Summer
+|-
+| PR-405
+| '''[[Tamayorihime ~The Looks of 0, and the Intellect Level of 3~]]'''
+| {{White}}
+| LRIG
+| Corocoro Aniki 2017 Summer
+|-
+| PR-406
+| '''[[Tamayorihime ~THE PROGRESS~]]'''
+| {{White}}
+| LRIG
+| Corocoro Aniki 2017 Summer
+|-
+| PR-407
+| '''[[Tamayorihime ~THE DAWN~]]'''
+| {{White}}
+| LRIG
+| Corocoro Aniki 2017 Summer
+|-
+| PR-408
+| '''[[Tamayorihime ~THE ORIGIN~]]'''
+| {{White}}
+| LRIG
+| Corocoro Aniki 2017 Summer
+|-
+| PR-409
+| [[Mama (card)|Mama]]
+| {{Green}}
+| LRIG
+| LRIG Comes From You! Campaign
+|-
+| PR-410
+| [[Dona (card)|Dona]]
+| {{White}}
+| LRIG
+| LRIG Comes From You! Campaign
+|-
+| PR-411
+| [[Piruluk (card)|Piruluk]]
+| {{Blue}}
+| LRIG
+| LRIG Comes From You! Campaign
+|-
+| PR-412
+| [[Carnival (card)|Carnival]]
+| {{Red}}
+| LRIG
+| LRIG Comes From You! Campaign
+|-
+| PR-413
+| [[Guzuko (card)|Guzuko]]
+| {{Black}}
+| LRIG
+| LRIG Comes From You! Campaign
+|-
+| PR-414
+| [[Tawil-Fyra, Prolonged of Life]]
+| {{White}}
+| LRIG
+| selector & Lostorage Chara Card Lottery
+|-
+| PR-415
+| [[Carnival -0-]]
+| {{Red}}
+| LRIG
+| selector & Lostorage Chara Card Lottery
+|-
+| PR-416
+| [[Allos Piruluk]]
+| {{Blue}}
+| LRIG
+| selector & Lostorage Chara Card Lottery
+|-
+| PR-417
+| [[Umr-Fyra, Wielder of the Key of Chaos]]
+| {{Black}}
+| LRIG
+| selector & Lostorage Chara Card Lottery
+|-
+| PR-418
+| [[Alfou, Black-Clothed Bride]]
+| {{Black}}
+| LRIG
+| selector & Lostorage Chara Card Lottery
+|-
+| PR-419
+| [[Hanare, Mourner]]
+| {{Black}}
+| LRIG
+| selector & Lostorage Chara Card Lottery
+|-
+| PR-420
+| [[Guzuko, Worthless Queen]]
+| {{Black}}
+| LRIG
+| selector & Lostorage Chara Card Lottery
+|-
+| PR-421
+| [[Code Art NAISEN]]
+| {{Blue}}
+| SIGNI
+| Takara Tomy Mall mail order (limited time)
+|-
+| PR-422
+| '''[[§Takara Tomy-taso§, 3-Play]]'''
+| {{Blue}}
+| SIGNI
+| Takara Tomy Mall mail order (limited time)
+|-
+| PR-423
+| '''[[Regular Time-ho and Kou-taso, Phantom Beast]]'''
+| {{Green}}
+| SIGNI
+| Takara Tomy Mall mail order (limited time)
+|-
+| PR-424
+| '''[[§Takara Tomy-taso§, 3-Play]]'''
+| {{Blue}}
+| SIGNI
+| WIXOSS EXPO exhibitor limited-time benefits
+|-
+| PR-425
+| '''[[Nipako]]'''
+| {{White}}
+| LRIG
+| Wonder Festival 2017
+|-
+| PR-426
+| '''[[Elze, Gauntlet]]'''
+| {{White}}
+| SIGNI
+| Card Gamer Vol.35
+|-
+| PR-427
+| '''[[Linze, Natural Planet]]'''
+| {{White}}
+| SIGNI
+| Card Gamer Vol.36
+|-
+| PR-428
+| '''[[§Takara Tomy-taso§, 3-Play]]'''
+| {{Blue}}
+| SIGNI
+| WIXOSS EXPO visitor benefits
+|-
+| PR-429
+| '''[[Third Destiny]]'''
+| {{White}}{{Red}}
+| ARTS
+| Team World Championship 2017 qualifiers
+|-
+| PR-430
+| [[Yuina Kusatsu, Banquet of Hot Springs]]
+| {{Red}}
+| SIGNI
+| "Onsen Musume" SPRiNGS 1st LIVE
+|-
+| PR-431
+| '''[[Servant A]]'''
+| {{Colorless}}
+| SIGNI
+| WIXOSS Magazine vol.8
+|-
+| PR-432
+| [[MIRROR]]
+| {{Blue}}
+| Spell
+| WIXOSS Magazine vol.8
+|-
+| PR-433
+| '''[[Stole Story]]'''
+| {{Blue}}
+| ARTS
+| WIXOSS Card Encyclopedia VII
+|-
+| PR-434
+| '''[[Confusing Reason]]'''
+| {{Colorless}}
+| Spell
+| Corocoro Aniki Fall 2017
+|-
+| PR-435
+| '''[[Confusing Reason]]'''
+| {{Colorless}}
+| Spell
+| Corocoro Aniki Fall 2017
+|-
+| PR-436
+| '''[[Double Chakram]]'''
+| {{Colorless}}
+| ARTS
+| WIXOSS Live in the Present
+|-
+| PR-437
+| [[Ann, Marvel of Miracles]]
+| {{Green}}
+| LRIG
+| 3rd Original Level 0 Competition participation award
+|-
+| PR-438
+| '''[[Rikka Shiina]]'''
+| {{Red}}
+| LRIG
+| Wonder Festival 2017 Keyword Rally
+|-
+| PR-439
+| [[Satisfaction]]
+| {{Colorless}}
+| ARTS
+| WIXOSS Art Material VI
+|-
+| PR-440
+| '''[[Blank Card]]'''
+| {{Colorless}}
+| LRIG
+| Corocoro Aniki Fall 2017
+|-
+| PR-441
+| [[Liwat-Noll, Closed Messenger]]
+| {{Colorless}}
+| LRIG
+| [[WX-21 Betrayed Selector]] box
+|-
+| PR-442
+| '''[[Bic Came Girl]]'''
+| {{Blue}}
+| SIGNI
+| Bic Camera toy corner
+|-
+| PR-443
+| '''[[Bic Came Girl]]'''
+| {{Blue}}
+| SIGNI
+| Bic Camera toy corner
+|-
+| PR-444
+| '''[[Bic Came Girl]]'''
+| {{Blue}}
+| SIGNI
+| Bic Camera toy corner
+|-
+| PR-445
+| '''[[Bic Came Girl]]'''
+| {{Blue}}
+| SIGNI
+| Bic Camera toy corner
+|-
+| PR-446
+| '''[[Bic Came Girl]]'''
+| {{Blue}}
+| SIGNI
+| Bic Camera toy corner
+|-
+| PR-447
+| '''[[Bic Came Girl]]'''
+| {{Blue}}
+| SIGNI
+| Bic Camera toy corner
+|-
+| PR-448
+| '''[[Yona]]'''
+| {{Green}}
+| LRIG
+| E☆2 vol.56
+|-
+| PR-449
+| [[Servant O2]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS Team World Championship finals participation award
+|-
+| PR-450
+| [[Servant O]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS Team World Championship finals participation award
+|-
+| PR-451
+| [[Servant O3]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS Team World Championship finals participation award
+|-
+| PR-452
+| '''[[Botan-Noll]]'''
+| {{Black}}
+| LRIG
+| LABOPA 2017 Winter prize
+|-
+| PR-453
+| [[Servant O]]
+| {{Colorless}}
+| SIGNI
+| Corocoro Aniki Winter 2018
+|-
+| PR-454
+| [[Servant D]]
+| {{Colorless}}
+| SIGNI
+| Corocoro Aniki Winter 2018
+|-
+| PR-455
+| [[Servant T]]
+| {{Colorless}}
+| SIGNI
+| Corocoro Aniki Winter 2018
+|-
+| PR-456
+| [[Servant Q]]
+| {{Colorless}}
+| SIGNI
+| Corocoro Aniki Winter 2018
+|-
+| PR-457
+| '''[[Code Eat Yae]]'''
+| {{Green}}
+| SIGNI
+| Card Gamer vol.37
+|-
+| PR-458
+| [[Circle of Transmigration]]
+| {{Green}}
+| ARTS
+| WIXOSS Magazine vol.9
+|-
+| PR-459
+| '''[[Try Luck]]'''
+| {{Colorless}}
+| ARTS
+| WIXOSS Magazine vol.9
+|-
+| PR-460
+| '''[[Spinning Fate]]'''
+| {{White}}{{Black}}
+| ARTS
+| [[Umr and Tawil Comics]] appendix
+|-
+| PR-461
+| '''[[Tamayorihime, Miko of Nature's Beauty]]'''
+| {{White}}
+| LRIG
+| Corocoro Aniki Spring 2018
+|-
+| PR-462
+| [[Angel Awake]]
+| {{Colorless}}
+| Spell
+| WIXOSS Art Material VII
+|-
+| PR-463
+| '''[[Counter Vamp]]'''
+| {{Colorless}}
+| ARTS
+| WIXOSS Card Encyclopedia VIII
+|-
+| PR-464
+| '''[[Elina, Pursuer That Severs Shadows]]'''
+| {{Red}}
+| SIGNI
+| Card Gamer vol.38
+|-
+| PR-465
+| '''[[Tipsu, Burial of Time Wisdom|#Tipsu#, Burial of Time Wisdom]]'''
+| {{Green}}
+| SIGNI
+| WIXOSS Super Alumni Association
+|-
+| PR-466
+| '''[[Tamayorihime, Old-Fashioned Miko]]'''
+| {{White}}
+| LRIG
+| Corocoro Aniki Summer 2018
+|-
+| PR-467
+| '''[[Bei B Jack, Phantom Spirit]]'''
+| {{Green}}
+| SIGNI
+| Corocoro Aniki Fall 2018
+|-
+| PR-468
+| '''[[Tama's Flame]]'''
+| {{Red}}
+| ARTS
+| Corocoro Aniki Winter 2019
+|-
+| PR-469
+| '''[[Great Tamayori-oh, Five-Body Combination]]'''
+| {{White}}
+| LRIG
+| Corocoro Aniki Spring 2019
+|-
+| PR-470A
+| '''[[Tama, Escape from Reality]]'''
+| {{Green}}
+| Resona
+| Corocoro Aniki Summer 2019
+|-
+| PR-470B
+| '''[[Hibiki Sakura, Evolving Muscle]]'''
+| {{Red}}
+| Resona
+| Corocoro Aniki Summer 2019
+|-
+| PR-471
+| '''[[Theory That All Opposing LRIGs Admire Tama]]'''
+| {{Colorless}}
+| ARTS
+| Corocoro Aniki Winter 2020
+|-
+| PR-472
+| '''[[Tamayorihime, SIGNI for a Day]]'''
+| {{Colorless}}
+| SIGNI
+| Corocoro Aniki Winter 2020
+|-
+| PR-473
+| [[Tawil-Fem, Prolonged of Life]]
+| {{White}}
+| LRIG
+| Umr and Tawil Part 2
+|-
+| PR-474
+| '''[[Lucky Punch]]'''
+| {{White}}
+| ARTS
+| Corocoro Aniki Summer 2020
+|}
+
+==Japanese (Key Selection)==
+{| border="1" style="border:1px solid #AAAAAA; border-collapse:collapse;" align="center" width="100%"
+|-style="background:#1589FF; color:#FFFFFF;" align="center"
+! Number
+! Card Name
+! Color
+! Type
+! Obtained From
+|-
+| PR-K001
+| [[Layla (card)|Layla]]
+| {{Red}}
+| LRIG
+| LRIG Comes to You!? Campaign
+|-
+| PR-K002
+| [[Piruluk (card)|Piruluk]]
+| {{Blue}}
+| LRIG
+| LRIG Comes to You!? Campaign
+|-
+| PR-K003
+| [[Midoriko (Lostorage card)|Midoriko]]
+| {{Green}}
+| LRIG
+| LRIG Comes to You!? Campaign
+|-
+| PR-K004
+| [[Guzuko (card)|Guzuko]]
+| {{Black}}
+| LRIG
+| LRIG Comes to You!? Campaign
+|-
+| PR-K005
+| [[Tama (card)|Tama]]
+| {{White}}
+| LRIG
+| LRIG Comes to You!? Campaign
+|-
+| PR-K006
+| [[Remember (conflated card)|Remember]]
+| {{Blue}}
+| LRIG
+| LRIG Comes to You!? Campaign
+|-
+| PR-K007
+| [[Ril (card)|Ril]]
+| {{Red}}
+| LRIG
+| LRIG Comes to You!? Campaign
+|-
+| PR-K008
+| [[Carnival (conflated card)|Carnival]]
+| {{Black}}
+| LRIG
+| LRIG Comes to You!? Campaign
+|-
+| PR-K009
+| '''[[Gor☆geous]]'''
+| {{Blue}}
+| LRIG
+| Gorgeous WIXOSS Party
+|-
+| PR-K010
+| [[Bloody Out]]
+| {{Black}}
+| ARTS
+| Corocoro Aniki Spring 2018
+|-
+| PR-K011
+| '''[[Ril, Memory of Twin Attacks]]'''
+| {{Red}}
+| Key
+| Card Gamer vol.39
+|-
+| PR-K012
+| [[Layla-Neutral]]
+| {{Red}}
+| LRIG
+| WIXOSS Start Tour
+|-
+| PR-K013
+| [[Allos Piruluk]]
+| {{Blue}}
+| LRIG
+| WIXOSS Start Tour
+|-
+| PR-K014
+| [[Midoriko, Battle Girl (Lostorage)|Midoriko, Battle Girl]]
+| {{Green}}
+| LRIG
+| WIXOSS Start Tour
+|-
+| PR-K015
+| [[Guzuko, Worthless Queen]]
+| {{Black}}
+| LRIG
+| WIXOSS Start Tour
+|-
+| PR-K016
+| [[Guzuko, Worthless Queen]]
+| {{Black}}
+| LRIG
+| Taiwan-limited distribution
+|-
+| PR-K017
+| [[Allos Piruluk]]
+| {{Blue}}
+| LRIG
+| WIXOSS Picture Book Campaign
+|-
+| PR-K018
+| '''[[Humpty Dumpty, Medium Trap]]'''
+| {{Black}}
+| SIGNI
+| Card Gamer vol.40
+|-
+| PR-K019
+| '''[[Mugen Key, LRIG of the Beginning]]'''
+| {{Colorless}}
+| Key
+| WIXOSS Magazine Summer 2018
+|-
+| PR-K020
+| [[Next Ready]]
+| {{Colorless}}
+| ARTS
+| WIXOSS Magazine Summer 2018
+|-
+| PR-K021
+| '''[[Shinkalion E6 Komachi, Praiseworthy Play]]'''
+| {{White}}
+| SIGNI
+| Card Gamer vol.41
+|-
+| PR-K022
+| '''[[Tamayorihime, Modern Miko]]'''
+| {{White}}
+| Key
+| Corocoro Aniki Summer 2018
+|-
+| PR-K023
+| [[Draw Four]]
+| {{Blue}}
+| ARTS
+| Yuka Iguchi "[[UNLOCK]]" CD
+|-
+| PR-K024
+| [[Phantom Garden]]
+| {{Colorless}}
+| ARTS
+| Cyua [["I"]] CD
+|-
+| PR-K025
+| '''[[Suteko, Useless Princess]]'''
+| {{Black}}
+| LRIG
+| HobWIXOSS Party 5
+|-
+| PR-K026
+| '''[[Umr, Wielder of the Key of Compliance]]'''
+| {{Black}}
+| Key
+| WIXOSS Card Encyclopedia K
+|-
+| PR-K027
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| Battle Exchange Meeting
+|-
+| PR-K028
+| [[Remember, Next Dream Miko]]
+| {{Blue}}
+| LRIG
+| Battle Exchange Meeting
+|-
+| PR-K029
+| [[Ril, Memory of Innocence]]
+| {{Red}}
+| LRIG
+| Battle Exchange Meeting
+|-
+| PR-K030
+| [[Carnival †0†]]
+| {{Black}}
+| LRIG
+| Battle Exchange Meeting
+|-
+| PR-K031
+| [[Equal Prize]]
+| {{Blue}}
+| ARTS
+| Illustration of WIXOSS Appendix
+|-
+| PR-K032
+| [[Become You]]
+| {{Colorless}}
+| ARTS
+| [[WIXOSS -Become You-]]
+|-
+| PR-K033
+| [[Mugen (card)|Mugen]]
+| {{Colorless}}
+| LRIG
+| Mugen playmat and Mel and Nanashi Congratulation Competition
+|-
+| PR-K034
+| [[Eldora Boot]]
+| {{Blue}}
+| LRIG
+| Battle Exchange Meeting (October 27–28)
+|-
+| PR-K035
+| [[Yuki, Flower Bud Miko]]
+| {{White}}
+| LRIG
+| Battle Exchange Meeting (October 27–28)
+|-
+| PR-K036
+| [[Yuzuki Zero, Claw and Fang]]
+| {{Green}}
+| LRIG
+| Battle Exchange Meeting (October 27–28)
+|-
+| PR-K037
+| [[Yuri Lv0, Vessel of Wisdom Blood]]
+| {{Red}}
+| LRIG
+| Battle Exchange Meeting (October 27–28)
+|-
+| PR-K038
+| '''[[Felicia, Full Armed]]'''
+| {{Red}}
+| SIGNI
+| Card Gamer vol.42
+|-
+| PR-K039
+| [[Eldora (card)|Eldora]]
+| {{Blue}}
+| LRIG
+| LRIG Comes to You!? Campaign Part 8
+|-
+| PR-K040
+| [[Yuki (card)|Yuki]]
+| {{White}}
+| LRIG
+| LRIG Comes to You!? Campaign Part 8
+|-
+| PR-K041
+| [[Yuzuki (green level 0)|Yuzuki]]
+| {{Green}}
+| LRIG
+| LRIG Comes to You!? Campaign Part 8
+|-
+| PR-K042
+| [[Yuri]]
+| {{Red}}
+| LRIG
+| LRIG Comes to You!? Campaign Part 8
+|-
+| PR-K043
+| '''[[Wind Sisters, Loyalty of Claw Wisdom]]'''
+| {{Green}}
+| SIGNI
+| Card Gamer vol.43
+|-
+| PR-K044
+| '''[[Hanayo and Midoriko, Combat Girls Type Flame]]'''
+| {{Red}}{{Green}}
+| Key
+| WIXOSS Magazine Winter 2019
+|-
+| PR-K045
+| [[Don't Leave Me]]
+| {{Blue}}
+| ARTS
+| WIXOSS Magazine Winter 2019
+|-
+| PR-K046
+| '''[[Yulia Shardet]]'''
+| {{Colorless}}
+| Key
+| Card Gamer vol.44
+|-
+| PR-K047
+| '''[[5th Anniversary Thank You!]]'''
+| {{Colorless}}
+| LRIG
+| WIXOSS Great Thanksgiving Festival
+|-
+| PR-K048
+| '''[[5th Anniv. Heroines]]'''
+| {{White}}{{Red}}{{Blue}}
+| Key
+| WIXOSS Card Encyclopedia K-II
+|-
+| PR-K049
+| '''[[Seira, Elf Saint]]'''
+| {{Black}}
+| SIGNI
+| Card Gamer vol.45
+|-
+| PR-K050
+| '''[[Men Who Created WIXOSS]]'''
+| {{Colorless}}
+| LRIG
+| Men Who Created WIXOSS book
+|-
+| PR-K051
+| [[Storm Warning]]
+| {{Green}}
+| ARTS
+| Men Who Created WIXOSS book
+|-
+| PR-K052
+| [[Umr-Noll, Wielder of the World Instrument Key]]
+| {{Blue}}
+| LRIG
+| WIXOSS Picture Book Campaign 3rd Giveaway
+|-
+| PR-K053
+| '''[[Suteko, Wielder of the World Instrument Key]]'''
+| {{Blue}}
+| LRIG
+| Hovicross Party 6
+|-
+| PR-K054
+| '''[[Fai, High Armed]]'''
+| {{Green}}
+| SIGNI
+| Card Gamer vol.46
+|-
+| PR-K055
+| '''[[Rarami, Enma of Refined Bullets]]'''
+| {{Black}}
+| LRIG
+| WIXOSS LABORATORY PARTY SPECIAL 2019 SUMMER
+|-
+| Good Luck!
+| '''[[5th Anniv. Heroines]]'''
+| {{White}}{{Red}}{{Blue}}
+| Key
+| WIXOSS Great Thanksgiving Festival (5th Anniversary)
+|-
+| PR-K056
+| '''[[Memorial Five]]'''
+| {{Blue}}
+| ARTS
+| Card Gamer vol.47
+|-
+| PR-K057
+| '''[[Hibiki Sakura]]'''
+| {{White}}
+| LRIG
+| WIXOSS Summer Muscle Festival
+|-
+| PR-K058
+| [[Mito and Kaede and Rin Level 0]]
+| {{White}}{{Red}}{{Blue}}
+| LRIG
+| Nijisanji Party participation award
+|-
+| PR-K059
+| [[Tawil-Noll, the Instrumentalist]]
+| {{Red}}
+| LRIG
+| Autumn of Art! Original Level 0 Tournament participation prize
+|-
+| PR-K060
+| '''[[Urith, Enma of the Key of Nothingness]]'''
+| {{Colorless}}
+| Key
+| WIXOSS Card Encyclopedia K-III
+|-
+| PR-K062
+| '''[[YS Marine-Hatch]]'''
+| {{Black}}
+| LRIG
+| WIXOSS Submarine Festa 6
+|-
+| PR-K063
+| [[Umr-Noll, Wielder of the World Instrument Key]]
+| {{Blue}}
+| LRIG
+| [[w:c:duelmasters:DMEX-08|DMEX-08 Mystery Black Box Pack]] 286/???
+|-
+| PR-K064
+| '''[[Code Anti Latina]]'''
+| {{White}}
+| SIGNI
+| Card Gamer vol.48
+|-
+| PR-K065A
+| '''[[Stirred Heroines]]'''
+| {{White}}{{Red}}{{Blue}}{{Green}}{{Black}}
+| Key
+| WIXOSS Magazine 2019 Autumn
+|-
+| PR-K065B
+| '''[[Resonator]]'''
+| {{Colorless}}
+| SIGNI
+| WIXOSS Magazine 2019 Autumn
+|-
+| PR-K066
+| [[Waitless Wait]]
+| {{Green}}
+| ARTS
+| WIXOSS Magazine 2019 Autumn
+|-
+| PR-K067
+| [[Mito and Kaede and Rin Level 0]]
+| {{White}}
+| LRIG
+| "[[WIXOSS Limited supply set Nijisanji ver. vol.2]]" purchase bonus
+|-
+| PR-K068
+| [[Blessing of Five Lights]]
+| {{Red}}
+| Spell
+| Wichristmas Party participation
+|-
+| PR-K069
+| [[Become You]]
+| {{Colorless}}
+| ARTS
+| "WIXOSS WORLD CHAMPIONSHIP SCHOOL WARS" souvenir
+|-
+| PR-K070
+| '''[[Mei, Azure Angel of Card-Searching]]'''
+| {{Blue}}
+| SIGNI
+| Card Gamer vol.49
+|-
+| PR-K071
+| '''[[All of You WIXOSS!]]'''
+| {{Colorless}}
+| LRIG
+| ''All of You WIXOSS!'' serialization commencement celebration
+|-
+| PR-K072
+| '''[[Power of Heroines]]'''
+| {{Blue}}
+| ARTS
+| ''[[WIXOSS Fierce Fighting Retsuden Chiyori]]'' book version
+|-
+| PR-K073
+| '''[[Code VL Chaika Hanabatake]]'''
+| {{Black}}
+| SIGNI
+| Card Gamer vol.50
+|-
+| PR-K074
+| [[Servant O2]]
+| {{Colorless}}
+| [[SIGNI]]
+| Corocoro Aniki 2020 Spring
+|-
+| PR-K075
+| '''[[Umr, Wielder of the Key of Compliance]]'''
+| {{Black}}
+| Key
+| Umr and Tawil Part 2
+|-
+| PR-K076
+| '''[[Nemesis, Full Armed]]'''
+| {{Black}}
+| SIGNI
+| Card Gamer vol.51
+|-
+| PR-K077
+| '''[[The Spinning Key]]'''
+| {{Colorless}}
+| Key
+| WIXOSS Card Encyclopedia K-IV + 6th History
+|-
+| PR-K078
+| '''[[Airi, Netherworld of Flame Demons]]'''
+| {{Red}}
+| SIGNI
+| Card Gamer vol.52
+|-
+| PR-K079
+| [[At (card)|At]]
+| {{Green}}
+| LRIG
+| WIXOSS WORLD CHAMPIONSHIP SCHOOL WARS souvenir
+|-
+| PR-K080
+| [[The Law, Crossbow Book]]
+| {{Black}}
+| SIGNI
+| LRIG Grand Prix WIXOSS General Election
+|}
+
+==Japanese (Diva Selection)==
+{| style="border:1px solid #AAAAAA; border-collapse:collapse;" width="100%" border="1" align="center"
+|- style="background:#1589FF; color:#FFFFFF;" align="center"
+! Number
+! Card Name
+! Color
+! Type
+! Obtained From
+|-
+| PR-Di001
+| [[Servant Sharp|Servant ♯]]
+| {{Colorless}}
+| SIGNI
+| DIVA DEBUT DECK Release Party
+|-
+| PR-Di002
+| [[At (card)|At]]
+| {{Green}}
+| LRIG
+| [[WIXOSS LAND -W.I.S.H. in-]] Pre-Registration
+|-
+| PR-Di003
+| [[Umr =Noll=, Key to Salvation]]
+| {{Blue}}
+| LRIG
+| [[WIXOSS LAND -W.I.S.H. in-]] [https://twitter.com/wixossland_PR/status/1319609522269294593 Twitter follow and retweet campaign]
+|-
+| PR-Di004
+| [[Hirana, a Spark of Hope]]
+| {{Red}}
+| LRIG
+| Corocoro Aniki 2020 Winter
+|-
+| PR-Di005
+| [[Endless Punchline]]
+| {{White}}{{Red}}{{Green}}
+| Piece
+| Card Gamer vol.56
+|-
+| PR-Di006
+| [[Glory Grow]]
+| {{Red}}{{White}}{{Blue}}
+| Piece
+| Card Gamer vol.57
+|-
+| PR-Di007
+| '''[[We Are WIXOSS!]]'''
+| {{Colorless}}
+| Piece
+| Corocoro Aniki 2021 Spring
+|-
+| PR-Di008
+| [[Lize, Level 0]]
+| {{White}}
+| LRIG
+| Nijisanji Anniversary Festival 2021 purchase bonus
+|-
+| PR-Di009
+| [[Servant Sharp|Servant ♯]]
+| {{Colorless}}
+| SIGNI
+| [[WXDi-P02 CHANGING DIVA]] box purchase bonus
+|-
+| PR-Di010
+| [[Servant Sharp|Servant ♯]]
+| {{Colorless}}
+| SIGNI
+| WIXOSS Bkub Okawa Theater appendix
+|-
+| PR-Di011
+| [[Salvage the Future|salvage the future]]
+| {{Black}}{{Blue}}{{Green}}
+| Piece
+| Card Gamer vol.58
+|-
+| PR-Di012
+| [[Zeno Cluster]]
+| {{Colorless}}
+| Piece
+| Diva Grand Prix 2021 top winner prize
+|-
+| PR-Di013
+| '''[[Rapid Accumulation]]'''
+| {{Colorless}}
+| Spell
+| "[[WIXOSS DIVA (A) LIVE TRY!!!]]" appendix
+|-
+| PR-Di014
+| [[Tamayorihime, New Moon Miko]]
+| {{White}}
+| LRIG
+| Card Gamer vol.60
+|-
+| PR-Di015
+| '''[[Original LRIG Card]]'''
+| -
+| LRIG
+| [https://www.takaratomy.co.jp/products/wixoss/event/211022/ Autumn of Art! Original Level 0 Exchange Competition]
+|-
+| PR-Di016
+| {{Servant Sharp}}
+| {{C}}
+| SIGNI
+| January 2022 WIXOSS CEREMONY events<ref>https://twitter.com/wixoss_TCG/status/1471042344791117824</ref>
+|-
+| PR-Di017A
+| '''[[Blazing Monochrome]]'''
+| {{C}}
+| Spell
+| [[WIXOSS DIVA (A) LIVE TRY!!!]] vol.2<ref name="divavol2">https://twitter.com/wixoss_TCG/status/1493419798109249536</ref>
+|-
+| PR-Di017B
+| '''[[REV:Encoring]]'''
+| {{C}}
+| SIGNI
+| [[WIXOSS DIVA (A) LIVE TRY!!!]] vol.2<ref name="divavol2"/>
+|-
+| PR-Di018
+| [[Servant Sharp|Servant ♯]] (Yui Yumekawa)
+| {{Colorless}}
+| SIGNI
+| Idol Land PriPara Battle Exchange Meeting
+|-
+| PR-Di019
+| [[Servant Sharp|Servant ♯]] (Salome Hyakumantenbara)
+| {{Colorless}}
+| SIGNI
+| [[WXDi-CP01 Nijisanji DIVA]] BOX Purchase Campaign
+|-
+| PR-Di020
+| [[Innocent Battle]]
+| {{Colorless}}
+| PIECE
+| -
+|-
+| PR-Di021
+| [[Mugen (card)|Mugen]]
+| {{Colorless}}
+| LRIG
+| -
+|-
+| PR-Di022
+| [[TRIGGER OF VICTORY]]
+| {{Red}}{{Black}}
+| PIECE
+| -
+|-
+| PR-Di023
+| [[That Name is Casual]]
+| {{Blue}}
+| LRIG
+| -
+|-
+| PR-Di024
+| {{Servant Sharp}}
+| {{Colorless}}
+| SIGNI
+| -
+|-
+| PR-Di025
+| [[Aggressive Night]]
+| {{White}}
+| PIECE
+| -
+|-
+| PR-Di026
+| [[Ultra Super Heroes]]
+| {{Blue}}
+| PIECE
+| -
+|-
+| PR-Di027
+| [[Countdown Heels]]
+| {{Colorless}}
+| PIECE
+| -
+|-
+| PR-Di028
+| [[Wish In...]]
+| {{Colorless}}
+| PIECE
+| -
+|-
+| PR-Di029
+| [[Death Beam Diva]]
+| {{Black}}
+| PIECE
+| -
+|-
+| PR-Di030
+| [[LOVIT//Dissona, Phantom Beast God]]
+| {{Red}}
+| SIGNI
+| -
+|-
+| PR-Di031
+| [[M - Odem, Code: Heart]]
+| {{Black}}
+| SIGNI
+| -
+|-
+| PR-Di032
+| {{Servant Sharp}}
+| {{Colorless}}
+| SIGNI
+| -
+|-
+| PR-Di033
+| [[Draw Enhance]]
+| {{Colorless}}
+| ARTS
+| -
+|-
+| PR-Di034
+| [[Seek Enhance]]
+| {{C}}
+| ARTS
+| -
+|- 
+| PR-Di035
+| '''[[OPEN DREAM LAND!]]'''
+| {{Colorless}}
+| ARTS
+| -
+|-
+| PR-Di036
+| '''[[Fiona]]'''
+| {{White}}
+| LRIG
+| -
+|-
+| PR-Di037
+| '''[[Rease]]'''
+| {{U}}
+| LRIG
+| -
+|- 
+| PR-Di038
+| '''[[Convoy, Code: Art]]'''
+| {{U}}
+| SIGNI
+| Oct 2024
+|-
+| PR-Di039
+| '''[[Megatron, Code: Art]]'''
+| {{B}}
+| SIGNI
+| Oct 2024
+|- 
+|-
+| PR-Di040
+| [[Ruuko Kominato, New Moon Apostle]]
+| {{W}}
+| LRIG
+| [[WX24-P1 RECOLLECT SELECTOR]] (Reprint) box purchase bonus
+|- 
+| PR-Di041
+| [[Yuzuki Zero]]
+| {{R}}
+| LRIG
+| [[WX24-P1 RECOLLECT SELECTOR]] (Reprint) box purchase bonus
+|- 
+| PR-Di042
+| [[Akira☆Zero]]
+| {{U}}
+| LRIG
+| [[WX24-P1 RECOLLECT SELECTOR]] (Reprint) box purchase bonus
+|- 
+| PR-Di043
+| [[Urith, Enma]]
+| {{B}}
+| LRIG
+| [[WX24-P1 RECOLLECT SELECTOR]] (Reprint) box purchase bonus
+|- 
+| PR-Di044
+| [[Contempora, Jade Beauty Queen]]
+| {{G}}
+| SIGNI
+| -
+|- 
+| PR-Di045
+| [[Servant Sharp|Servant # (congratulation)]]
+| {{Colorless}}
+| SIGNI
+| -
+|- 
+| PR-Di046
+| [[Seek Enhance]]
+| {{C}}
+| ARTS
+| -
+|- 
+| PR-Di047
+| '''[[Yuko Yoshida]]'''
+| {{B}}
+| LRIG
+| -
+|- 
+| PR-Di048
+| '''[[Momo Chiyoda]]'''
+| {{B}}
+| LRIG
+| -
+|- 
+| PR-Di049
+| [[Servant Sharp|Servant # (atelier yumia)]]
+| {{Colorless}}
+| SIGNI
+| -
+|- 
+| PR-Di050
+| [[Opening the Story|Opening the Story (congratulation)]]
+| {{Colorless}}
+| SIGNI
+| -
+|- 
+| PR-Di051
+| [[Servant Sharp|Servant #]]
+| {{Colorless}}
+| SIGNI
+| -
+|- 
+| PR-Di052
+| [[Charge Enhance]]
+| {{C}}
+| SIGNI
+| -
+|- 
+| PR-Di053
+| '''[[Kotone Izumi & Nova]]'''
+| {{W}}
+| LRIG
+| Izumi Kotone Graduation from '''VA Nova'''
+|- 
+| PR-Di054
+| [[Chandelier, Code: Art]]
+| {{W}}
+| LRIG
+| -
+|- 
+| PR-Di055
+| [[Servant Sharp|Servant # (Diva Grand Prix 2025 SUMMER Participation Prize)]]
+| {{Colorless}}
+| SIGNI
+| -
+|- 
+| PR-Di056
+| [[Servant Sharp|Servant # (Atelier Resleriana)]]
+| {{Colorless}}
+| SIGNI
+|- 
+| PR-Di057
+| [[Exchange Enhance|Exchange Enhance (Diva Grand Prix 2025 AUTUMN Participation Prize)]]
+| {{C}}
+| ARTS
+| -
+|- 
+| PR-Di058
+| [[Familiar Enhance|Familiar Enhance (TAKE A CHANCE - Ultimate Diva Team Showdown – Prizes)]]
+| {{C}}
+| ARTS
+| -
+|- 
+| PR-Di059
+| [[Hirana, a Spark of Hope]]
+| {{R}}
+| LRIG
+| -
+|- 
+| PR-Di060
+| [[Akino, Bound for the Future]]
+| {{W}}
+| LRIG
+| -
+|- 
+| PR-Di061
+| [[Rei, On the Wings of Tomorrow]]
+| {{U}}
+| LRIG
+| -
+|- 
+| PR-Di062
+| [[MC LION - Standby]]
+| {{W}}
+| LRIG
+| -
+|- 
+| PR-Di063
+| [[Newborn Dr. Tamago]]
+| {{U}}
+| LRIG
+| -
+|- 
+| PR-Di064
+| [[Muzica START]]
+| {{B}}
+| LRIG
+| -
+|- 
+| PR-Di065
+| [[Ex Zero]]
+| {{R}}
+| LRIG
+| -
+|- 
+| PR-Di066
+| [[Mikomiko☆Zero]]
+| {{U}}
+| LRIG
+| -
+|- 
+| PR-Di067
+| [[Azaela, Progressing to the Future]]
+| {{R}}
+| LRIG
+| -
+|- 
+| PR-Di068
+| [[Draw Enhance|Draw Enhance (Mugen Shojo Cup 2025)]]
+| {{C}}
+| LRIG
+| -
+|- 
+| PR-Di069
+| [[Draw Enhance|Draw Enhance (VOICE ACROSS)]]
+| {{C}}
+| LRIG
+| -
+|- 
+| PR-Di070
+| [[Servant Sharp|Servant # (Diva Grand Prix 2026 SPRING Participation Prize)]]
+| {{Colorless}}
+| SIGNI
+| -
+|- 
+| PR-Di071
+| [[Exchange Enhance|Exchange Enhance (Diva Grand Prix 2026 Participation Prize)]]
+| {{C}}
+| ARTS
+| -
+|- 
+| PR-Di072
+| [[Tamayorihime, New Moon Miko|Tamayorihime, New Moon Miko (Participation Prize Princession Orchestra)]]
+| {{W}}
+| LRIG
+| -
+|- 
+| PR-Di073
+| [[Ril, Memory of Innocence|Ril, Memory of Innocence (Participation Prize Princession Orchestra)]]
+| {{R}}
+| LRIG
+| -
+|- 
+| PR-Di074
+| [[Dona START|Dona START (Participation Prize Princession Orchestra)]]
+| {{W}}
+| LRIG
+| -
+|- 
+| PR-Di075
+| [[Myu=Hatch|Myu=Hatch (Participation Prize Princession Orchestra)]]
+| {{B}}
+| LRIG
+| -
+|- 
+| PR-Di076
+| [[Iona, Zero/Maiden|Iona, Zero/Maiden (Participation Prize Princession Orchestra)]]
+| {{B}}
+| LRIG
+| -
+|- 
+| PR-Di077
+| [[Servant Sharp|Servant # (Participation Prize Princession Orchestra)]]
+| {{Colorless}}
+| SIGNI
+| -
+|- 
+| PR-Di078
+| [[Definite Diva Declaration!|Definite Diva Declaration! (Challenge Battle!! Commendation for a Valiant Effort)]]
+| {{C}}
+| ARTS
+| -
+|- 
+| PR-Di079
+| [[Our Orchestra Will Connect Us|Our Orchestra Will Connect Us (Challenge Battle!! Commendation for a Valiant Effort)]]
+| {{C}}
+| ARTS
+| -
+|- 
+| PR-Di080
+| [[Sanga START|Sanga START ("Outdoors Diva" Spring 2026 Participation Prize)]]
+| {{G}}
+| LRIG
+| -
+|- 
+|}
+
+==English (Diva Selection)==
+{| style="border:1px solid #AAAAAA; border-collapse:collapse;" width="100%" border="1" align="center"
+|- style="background:#1589FF; color:#FFFFFF;" align="center"
+! Number
+! Card Name
+! Color
+! Type
+! Obtained From
+|-
+| WXDi-P001[EN]
+| [[At (card)|At]]
+| {{Green}}
+| LRIG
+| Free Pare Demo Deck
+|-
+| WXDi-P002[EN]
+| [[Lize (card)|Lize]]
+| {{White}}
+| LRIG
+| Free Pare Demo Deck
+|-
+| WXDi-P028[EN]
+| [[At =Noll=, the Opened Gate]]
+| {{Green}}
+| LRIG
+| WIXOSS Party participation prize (November 2021)
+|-
+| WXDi-P029[EN]
+| [[Tawil =Noll=, Awakened One]]
+| {{Red}}
+| LRIG
+| WIXOSS Party participation prize (November 2021)
+|-
+| WXDi-P030[EN]
+| [[Umr =Noll=, Key to Salvation]]
+| {{Blue}}
+| LRIG
+| WIXOSS Party participation prize (November 2021)
+|}
+
+==Chinese==
+{| style="border:1px solid #AAA; border-collapse:collapse;" width="100%" border="1" align="center"
+|- style="background:#1589FF; color:#FFFFFF;" align="center"
+! style="width:10.9%; padding:0" | Number
+!Card Name
+!Col
+!Type
+!Obtained From
+|-
+| PR-001
+|[[Tamayorihime, New Moon Miko]]
+|{{White}}
+|LRIG
+|WX-01 booster pack first edition
+|-
+| PR-002
+|[[Hanayo, Zero]]
+|{{Red}}
+|LRIG
+|WX-01 booster pack first edition
+|-
+|PR-003
+|[[Code Piruluk]]
+|{{Blue}}
+|LRIG
+|WX-01 booster pack first edition
+|-
+|PR-004
+|[[Midoriko, Battle Girl]]
+|{{Green}}
+|LRIG
+|WX-01 booster pack first edition
+|-
+|PR-005
+|[[Tamayorihime, New Moon Miko]]
+|{{White}}
+|LRIG
+|WIXOSS Conference admission
+|-
+|PR-006
+|[[Hanayo, Zero]]
+|{{Red}}
+|LRIG
+|桌游志 No. 50 (February 2015)
+|-
+|PR-007
+|'''[[Hastall, Medium Spear]]'''
+|{{White}}
+|SIGNI
+|WIXOSS PARTY admission souvenir
+|-
+|PR-008
+|'''[[Mithril, Natural Crystal]]'''
+|{{Red}}
+|SIGNI
+|WIXOSS PARTY admission souvenir
+|-
+|PR-009
+|'''[[TREASURE]]'''
+|{{Blue}}
+|Spell
+|WIXOSS PARTY admission souvenir
+|-
+|PR-010
+|'''[[Reinforcement]]'''
+|{{Green}}
+| Spell
+|WIXOSS PARTY admission souvenir
+|-
+|PR-011
+|[[Dominating Fury]]
+|{{Red}}
+| ARTS
+|WIXOSS PARTY admission souvenir
+|-
+| PR-012
+|'''[[Hastall, Medium Spear]]'''
+|{{White}}
+|SIGNI
+|WIXOSS Point Campaign (Jan–Feb 2015)
+|-
+|PR-013
+|'''[[Mithril, Natural Crystal]]'''
+|{{Red}}
+|SIGNI
+|WIXOSS Point Campaign (Jan–Feb 2015)
+|-
+|PR-014
+|'''[[TREASURE]]'''
+|{{Blue}}
+|Spell
+| WIXOSS Point Campaign (Jan–Feb 2015)
+|-
+|PR-015
+|'''[[Reinforcement]]'''
+|{{Green}}
+|Spell
+|WIXOSS Point Campaign (Jan–Feb 2015)
+|-
+|PR-016
+|'''[[Yuzuki Zero]]'''
+|{{Red}}
+|LRIG
+|[[WX-02 Stirred Selector]] booster packs First Edition
+|-
+|PR-017
+|'''[[Umr-Noll, Wielder of the Key of Creation]]'''
+|{{Black}}
+|LRIG
+|[[WX-02 Stirred Selector]] booster packs First Edition
+|-
+|PR-018
+|'''[[Xeno Multiple]]'''
+|{{White}}
+| ARTS
+|桌游志 No. 51 (March 2015)
+|-
+|PR-019
+|[[Tamayorihime, New Moon Miko]]
+|{{White}}
+|LRIG
+| Shanghai Exhibition Centre, Feb 28-Mar 1 2015 event
+|-
+|PR-020
+|'''[[Get Index]]'''
+|{{White}}
+|Spell
+|WIXOSS PARTY admission vol.2
+|-
+|PR-021
+|'''[[Gun Smoke Flame Aura]]'''
+|{{Red}}
+| Spell
+|WIXOSS PARTY admission vol.2
+|-
+|PR-022
+|'''[[Code Art MGT]]'''
+|{{Blue}}
+|SIGNI
+|WIXOSS PARTY admission vol.2
+|-
+|PR-023
+|'''[[Rosary, Natural Plant]]'''
+|{{Green}}
+|SIGNI
+|WIXOSS PARTY admission vol.2
+|-
+|PR-024
+|'''[[Alma, Lesser Sin of Gravekeepers]]'''
+|{{Black}}
+|SIGNI
+|WIXOSS PARTY admission vol.2
+|-
+|PR-025
+|[[Baroque Defense]]
+|{{White}}
+|ARTS
+|WIXOSS PARTY champion commemoration
+|-
+|PR-026
+|'''[[Get Index]]'''
+|{{White}}
+|Spell
+|WIXOSS Point Campaign (Mar–Apr 2015)
+|-
+|PR-027
+|'''[[Gun Smoke Flame Aura]]'''
+|{{Red}}
+|Spell
+|WIXOSS Point Campaign (Mar–Apr 2015)
+|-
+| PR-028
+|'''[[Code Art MGT]]'''
+|{{Blue}}
+|SIGNI
+|WIXOSS Point Campaign (Mar–Apr 2015)
+|-
+|PR-029
+|'''[[Rosary, Natural Plant]]'''
+|{{Green}}
+|SIGNI
+|WIXOSS Point Campaign (Mar–Apr 2015)
+|-
+|PR-030
+|'''[[Alma, Lesser Sin of Gravekeepers]]'''
+|{{Black}}
+|SIGNI
+|WIXOSS Point Campaign (Mar–Apr 2015)
+|-
+|PR-031
+|'''[[Ancient Surprise]]'''
+|{{Black}}
+|ARTS
+|
+|-
+|PR-037
+|'''[[Eldora × Mark 0]]'''
+|{{Blue}}
+|LRIG
+|[[WX-02 Stirred Selector]] booster packs First Edition
+|-
+|PR-038
+|[[Code Piruluk]]
+|{{Blue}}
+|LRIG
+|WIXOSS PARTY SPECIAL June 14
+|-
+|PR-043
+|[[Iona, Zero/Maiden]]
+|{{Black}}
+|LRIG
+|WIXOSS PARTY Qualifiers July–August 2015
+|-
+|PR-044
+|'''[[Ann, Marvel of Miracles]]'''
+|{{Green}}
+|LRIG
+|WIXOSS PARTY Qualifiers July–August 2015
+|-
+|PR-045
+|'''[[Milulun Nought]]'''
+|{{Blue}}
+|LRIG
+| WIXOSS PARTY Qualifiers July–August 2015
+|-
+|PR-046
+|[[Umr-Noll, Wielder of the Key of Creation]]
+|{{Black}}
+| LRIG
+|WIXOSS PARTY Qualifiers July–August 2015
+|-
+|PR-047
+|[[Tamayorihime, New Moon Miko]]
+|{{White}}
+| LRIG
+|WIXOSS PARTY Tournament July 2015
+|-
+| PR-049
+|[[Code Piruluk]]
+|{{Blue}}
+|LRIG
+|Selector Party, 5 wins commemoration
+|-
+|PR-051
+|[[Umr-Noll, Wielder of the Key of Creation]]
+|{{Black}}
+|LRIG
+|WIXOSS PARTY Prize October 2015
+|-
+|PR-056
+|'''[[Yaekiri, Greatbow]]'''
+|{{White}}
+|SIGNI
+|WIXOSS PARTY Tournament July 2015
+|-
+|PR-057
+|'''[[Ammolite, Natural Crystal]]'''
+|{{Red}}
+|SIGNI
+| WIXOSS PARTY Tournament July 2015
+|-
+|PR-058
+|'''[[Lock You]]'''
+|{{Blue}}
+|ARTS
+|WIXOSS PARTY Tournament July 2015
+|-
+|PR-059
+|'''[[Miao, Phantom Beast]]'''
+|{{Green}}
+|SIGNI
+|WIXOSS PARTY Tournament July 2015
+|-
+|PR-060
+|'''[[Death by Death]]'''
+|{{Black}}
+|Spell
+|WIXOSS PARTY Tournament July 2015
+|-
+|PR-061
+|[[Anti-Spell]]
+|{{Blue}}
+|ARTS
+|WIXOSS PARTY Tournament July 2015
+|-
+|PR-062
+|'''[[Yaekiri, Greatbow]]'''
+|{{White}}
+|SIGNI
+|WIXOSS PARTY admission vol. 3
+|-
+|PR-063
+|'''[[Ammolite, Natural Crystal]]'''
+|{{Red}}
+|SIGNI
+|WIXOSS PARTY admission vol. 3
+|-
+|PR-064
+|'''[[Lock You]]'''
+|{{Blue}}
+|ARTS
+| WIXOSS PARTY admission vol. 3
+|-
+|PR-065
+|'''[[Miao, Phantom Beast]]'''
+|{{Green}}
+| SIGNI
+| WIXOSS PARTY admission vol. 3
+|-
+| PR-066
+|'''[[Death by Death]]'''
+|{{Black}}
+|Spell
+|WIXOSS PARTY admission vol. 3
+|-
+|PR-068
+|'''[[Miria, Vermilion Messenger]]'''
+|{{Black}}
+|SIGNI
+| WX-04 Beginning Selector booster packs First Edition (Chinese)
+|-
+| PR-069
+|'''[[Duranda, Greatsword]]'''
+|{{White}}
+|SIGNI
+| WIXOSS PARTY admission vol. 4
+|-
+|PR-070
+|'''[[Ruriru, Natural Crystal]]'''
+|{{Red}}
+|SIGNI
+|WIXOSS PARTY admission vol. 4
+|-
+|PR-071
+|'''[[CRYSTAL SEAL]]'''
+|{{Blue}}
+|Spell
+|WIXOSS PARTY admission vol. 4
+|-
+|PR-072
+|'''[[Sacrifice]]'''
+|{{Green}}
+|Spell
+|WIXOSS PARTY admission vol. 4
+|-
+|PR-073
+|'''[[Belphego, Lustful Sinner]]'''
+|{{Black}}
+|SIGNI
+|WIXOSS PARTY admission vol. 4
+|-
+|PR-074
+|[[Charging]]
+|{{Colorless}}
+|ARTS
+|WIXOSS PARTY admission vol. 4
+|-
+|PR-080
+|'''[[Idol Defense]]'''
+|{{White}}
+| ARTS
+|WIXOSS PARTY admission vol. 4
+|-
+|PR-082
+|[[Over and Over Again]]
+|{{Green}}
+|ARTS
+|WIXOSS PARTY Prize October 2015
+|-
+|PR-083
+|[[Tamayorihime, New Moon Miko]]
+|{{White}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-084
+|[[Hanayo, Zero]]
+|{{Red}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-085
+|[[Code Piruluk]]
+|{{Blue}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-086
+|[[Midoriko, Battle Girl]]
+|{{Green}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-087
+|[[Urith, Enma]]
+|{{Black}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-088
+|'''[[Eldora × Mark 0]]'''
+|{{Blue}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-089
+|[[Yuzuki Zero]]
+|{{Red}}
+|LRIG
+| Chocolate Festival
+|-
+|PR-090
+|[[Iona, Zero/Maiden]]
+|{{Black}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-091
+|'''[[Ann, Marvel of Miracles]]'''
+|{{Green}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-092
+|'''[[Milulun Nought]]'''
+|{{Blue}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-093
+|[[Umr-Noll, Wielder of the Key of Creation]]
+|{{Black}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-094
+|'''[[Remember, Star-Reading Miko]]'''
+|{{White}}
+|LRIG
+|Chocolate Festival
+|-
+|PR-097
+|[[Next Ready]]
+|{{Colorless}}
+|Spell
+|Next Selector booster packs First Edition
+|-
+|PR-098
+|[[Halo Effect]]
+|{{Black}}
+|ARTS
+|Incubate Selector booster packs First Edition
+|-
+|PR-100
+|'''[[Resonance March]]'''
+|{{White}}
+|ARTS
+|Next Selector booster packs First Edition
+|-
+|PR-101
+|'''[[Neptune, White Natural Planet]]'''
+|{{White}}
+| Resona
+| Next Selector booster packs First Edition
+|-
+|PR-XXX
+|'''[[Rainbow Art]]'''
+|{{Colorless}}
+|ARTS
+|Fortune Selector booster packs First Edition
+|-
+|PR-XXX
+|[[Eibon]]
+|{{White}}
+|ARTS
+|[[WX-04 Beginning Selector|WX-04&nbsp;Beginning Selector]]: Special Edition
+|-
+|PR-XXX
+|[[Spell Salvage]]
+|{{Colorless}}
+|ARTS
+|[[WX-05 Fortune Selector]]: Special Edition
+|-
+|PR-103
+|'''[[Code Art IZRH]]'''
+|{{Blue}}
+|SIGNI
+|[[WX-08 Reacted Selector]]: Special Edition
+|-
+|PR-104
+|'''[[Aglaea, Innocent Brightness]]'''
+|{{White}}
+|SIGNI
+|WIXOSS PARTY admission vol. 5
+|-
+|PR-105
+|'''[[Rising Fist of the Flame Dragon]]'''
+|{{Red}}
+|Spell
+|WIXOSS PARTY admission vol. 5
+|-
+|PR-106
+|'''[[Code Art DTP]]'''
+|{{Blue}}
+|SIGNI
+| WIXOSS PARTY admission vol. 5
+|-
+|PR-107
+|'''[[Tsubaki, Natural Plant]]'''
+|{{Green}}
+|SIGNI
+|WIXOSS PARTY admission vol. 5
+|-
+|PR-108
+|'''[[Torchen Whip]]'''
+|{{Black}}
+|Spell
+|WIXOSS PARTY admission vol. 5
+|-
+|PR-109
+|[[SEARCHER]]
+|{{Blue}}
+|Spell
+|WIXOSS PARTY Prize January 2016
+|-
+| PR-115
+|'''[[Star Festival]]'''
+|{{White}}
+|Spell
+|WIXOSS PARTY admission vol. 6
+|-
+|PR-116
+|'''[[Flathro Captain, Roaring Flame]]'''
+|{{Red}}
+|SIGNI
+|WIXOSS PARTY admission vol. 6
+|-
+|PR-117
+|'''[[MAGIC HAND]]'''
+|{{Blue}}
+|Spell
+|WIXOSS PARTY admission vol. 6
+|-
+| PR-118
+|'''[[Extravaganza]]'''
+|{{Green}}
+|Spell
+|WIXOSS PARTY admission vol. 6
+|-
+|PR-119
+|'''[[Heike, Phantom Insect]]'''
+|{{Black}}
+| SIGNI
+|WIXOSS PARTY admission vol. 6
+|-
+|PR-125
+|[[Dead Splash]]
+|{{Black}}
+| ARTS
+|WIXOSS PARTY admission vol. 6
+|-
+|PR-138
+|'''[[Eldora × Mark 0]]'''
+|{{Blue}}
+|LRIG
+|WIXOSS PARTY Prize February 2016
+|-
+|PR-143
+|'''[[Welcome Draw]]'''
+|{{Blue}}
+|ARTS
+|Incubate Selector booster packs First Edition
+|-
+|PR-144
+|'''[[Swift Divine Punishment]]'''
+|{{Green}}
+|ARTS
+|Incubate Selector booster packs First Edition
+|-
+|PR-153
+|'''[[infected WIXOSS]]'''
+|{{Colorless}}
+|LRIG
+|
+|-
+|PR-155
+|'''[[Yuzuki Zero]]'''
+|{{Red}}
+|LRIG
+|WIXOSS Point Campaign February 2016
+|-
+|PR-180
+|'''[[Flower Viewing Sashe and Myu]]'''
+|{{Colorless}}
+|LRIG
+|Japanese Cherry Blossom Festival
+|- style="font-size:0; line-height:0;"
+! style="width:9%; padding:0" |
+! style="width:42%; padding:0" |
+!
+!
+! style="width:48%; padding:0" |
+|}
+
+==References==
+<references/>
+
+{{WIXOSS Cardlists}}

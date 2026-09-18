@@ -12,7 +12,7 @@ import {
   deleteCustomPreset,
   ArtistInfo
 } from '../utils/customPackEngine';
-import { WIXOSS_BOOSTER_SETS } from '../data/wixossSets';
+import { WIXOSS_BOOSTER_SETS, getWikiCardImageUrl, getCardArtPlaceholder } from '../data/wixossSets';
 import { HoloCard } from './HoloCard';
 import { playSound } from '../utils/audio';
 import confetti from 'canvas-confetti';
@@ -1662,12 +1662,13 @@ export const CustomPackBuilder: React.FC<CustomPackBuilderProps> = ({
                                 className="relative aspect-[2.5/3.5] w-full rounded-lg overflow-hidden bg-black/60 cursor-pointer border border-white/10 group-hover:border-white/30 transition-all"
                               >
                                 <img
-                                  src={card.imageUrl || `https://wixoss.fandom.com/wiki/Special:FilePath/${encodeURIComponent(card.code)}.png`}
+                                  src={getWikiCardImageUrl(card)}
                                   alt={card.name}
+                                  referrerPolicy="no-referrer"
                                   className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                                   loading="lazy"
                                   onError={(e) => {
-                                    (e.target as HTMLImageElement).src = 'https://static.wikia.nocookie.net/selector-wixoss/images/f/f7/WXDi-D01-020EN.jpg/revision/latest?cb=20211102020517';
+                                    (e.target as HTMLImageElement).src = getCardArtPlaceholder(card);
                                   }}
                                 />
                                 <div className={`absolute bottom-1 right-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold shadow ${getRarityBadgeStyle(currentCardRarity)}`}>
@@ -2249,11 +2250,12 @@ export const CustomPackBuilder: React.FC<CustomPackBuilderProps> = ({
                         className="relative w-10 h-14 rounded-lg overflow-hidden shrink-0 border border-amber-500/40 cursor-pointer hover:scale-110 hover:border-amber-300 transition-all shadow bg-black group"
                       >
                         <img
-                          src={c.imageUrl || `https://wixoss.fandom.com/wiki/Special:FilePath/${encodeURIComponent(c.code)}.png`}
+                          src={getWikiCardImageUrl(c)}
                           alt={c.name}
+                          referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
                           onError={(e) => {
-                            (e.target as HTMLImageElement).src = 'https://static.wikia.nocookie.net/selector-wixoss/images/f/f7/WXDi-D01-020EN.jpg/revision/latest?cb=20211102020517';
+                            (e.target as HTMLImageElement).src = getCardArtPlaceholder(c);
                           }}
                         />
                         <div className={`absolute bottom-0 inset-x-0 text-[7px] font-mono font-black text-center py-0.5 leading-none shadow ${getRarityBadgeStyle(c.rarity)}`}>
@@ -2345,12 +2347,13 @@ export const CustomPackBuilder: React.FC<CustomPackBuilderProps> = ({
                       >
                         <div className="w-full aspect-[2.5/3.5] overflow-hidden rounded bg-black/40">
                           <img
-                            src={c.imageUrl || `https://wixoss.fandom.com/wiki/Special:FilePath/${encodeURIComponent(c.code)}.png`}
+                            src={getWikiCardImageUrl(c)}
                             alt={c.name}
+                            referrerPolicy="no-referrer"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                             loading="lazy"
                             onError={(e) => {
-                              (e.target as HTMLImageElement).src = 'https://static.wikia.nocookie.net/selector-wixoss/images/f/f7/WXDi-D01-020EN.jpg/revision/latest?cb=20211102020517';
+                              (e.target as HTMLImageElement).src = getCardArtPlaceholder(c);
                             }}
                           />
                         </div>
@@ -2629,12 +2632,13 @@ export const CustomPackBuilder: React.FC<CustomPackBuilderProps> = ({
                 >
                   <div className="w-full aspect-[2.5/3.5] overflow-hidden rounded bg-black/40">
                     <img
-                      src={card.imageUrl || `https://wixoss.fandom.com/wiki/Special:FilePath/${encodeURIComponent(card.code)}.png`}
+                      src={getWikiCardImageUrl(card)}
                       alt={card.name}
+                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       loading="lazy"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = 'https://static.wikia.nocookie.net/selector-wixoss/images/f/f7/WXDi-D01-020EN.jpg/revision/latest?cb=20211102020517';
+                        (e.target as HTMLImageElement).src = getCardArtPlaceholder(card);
                       }}
                     />
                   </div>
@@ -3049,12 +3053,13 @@ export const CustomPackBuilder: React.FC<CustomPackBuilderProps> = ({
                             className="relative aspect-[2.5/3.5] w-full rounded-lg overflow-hidden bg-black/60 cursor-pointer border border-white/10 group-hover:border-white/30 transition-all"
                           >
                             <img
-                              src={card.imageUrl || `https://wixoss.fandom.com/wiki/Special:FilePath/${encodeURIComponent(card.code)}.png`}
+                              src={getWikiCardImageUrl(card)}
                               alt={card.name}
+                              referrerPolicy="no-referrer"
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                               loading="lazy"
                               onError={(e) => {
-                                (e.target as HTMLImageElement).src = 'https://static.wikia.nocookie.net/selector-wixoss/images/f/f7/WXDi-D01-020EN.jpg/revision/latest?cb=20211102020517';
+                                (e.target as HTMLImageElement).src = getCardArtPlaceholder(card);
                               }}
                             />
 

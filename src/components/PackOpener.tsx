@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { BoosterSet, WixossCard, BoosterEra } from '../types/wixoss';
-import { WIXOSS_BOOSTER_SETS, BOOSTER_ERAS, openBoosterPack, openBoosterBox, openBoosterCase } from '../data/wixossSets';
+import { WIXOSS_BOOSTER_SETS, BOOSTER_ERAS, openBoosterPack, openBoosterBox, openBoosterCase, getWikiCardImageUrl, getCardArtPlaceholder, getPackCoverArtPlaceholder } from '../data/wixossSets';
 import { HoloCard } from './HoloCard';
 import { RarityDistributionChart } from './RarityDistributionChart';
 import { playSound } from '../utils/audio';
@@ -441,7 +441,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
       }
 
       const rarityCounts: Record<string, number> = {
-        C: 0, TK: 0, R: 0, LC: 0, SR: 0, LR: 0, PI: 0, LRe: 0, UAR: 0, SCR: 0, SEC: 0, DiR: 0, UR: 0, LRP: 0, SRP: 0
+        C: 0, TK: 0, R: 0, LC: 0, SR: 0, LR: 0, PI: 0, LRe: 0, UAR: 0, SCR: 0, SEC: 0, DiR: 0, UR: 0, LRP: 0, SRP: 0, PR: 0
       };
 
       allCards.forEach(c => {
@@ -458,12 +458,13 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
         SRP: 60,
         LRe: 55,
         LR: 50,
+        PR: 45,
         SR: 40,
         PI: 35
       };
 
       const topHits = [...allCards]
-        .filter(c => ['SCR', 'SEC', 'SR', 'LR', 'PI', 'LRe', 'UAR', 'UR', 'DiR', 'LRP', 'SRP'].includes(c.rarity) || c.type === 'PIECE')
+        .filter(c => ['SCR', 'SEC', 'SR', 'LR', 'PI', 'LRe', 'UAR', 'UR', 'DiR', 'LRP', 'SRP', 'PR'].includes(c.rarity) || c.type === 'PIECE')
         .sort((a, b) => (rarityPriority[b.rarity] || 0) - (rarityPriority[a.rarity] || 0));
 
       setBoxResults({
@@ -564,6 +565,9 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
             src={selectedSet.coverImage}
             alt={selectedSet.name}
             referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = getPackCoverArtPlaceholder(selectedSet);
+            }}
             className="h-24 aspect-[505/1007] object-cover rounded-lg border border-white/10 shadow-md shrink-0"
           />
           <div>
@@ -1020,6 +1024,9 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                                     src={set.coverImage}
                                     alt={set.name}
                                     referrerPolicy="no-referrer"
+                                    onError={(e) => {
+                                      (e.target as HTMLImageElement).src = getPackCoverArtPlaceholder(set);
+                                    }}
                                     className="h-28 aspect-[505/1007] object-cover rounded-lg border border-white/[0.08] shadow shrink-0"
                                   />
 
@@ -1107,7 +1114,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               {/* REALISTIC FOIL BOOSTER PACK WITH SERRATED CRIMP & TEAR STRIP (SIZE 505x1007) */}
               <div
                 onClick={selectedSet.cards.length === 0 ? undefined : handleTearOpen}
-                className={`group relative w-[505px] h-[1007px] max-w-[92vw] aspect-[505/1007] rounded-2xl ${
+                className={`group relative w-[340px] sm:w-[390px] md:w-[440px] max-w-[90vw] aspect-[505/1007] rounded-2xl ${
                   selectedSet.cards.length === 0 ? 'cursor-default' : 'cursor-pointer'
                 } select-none overflow-hidden border-2 transition-all duration-300 hover:scale-[1.02] bg-slate-950 flex flex-col justify-between ${
                   isGodPackMode
@@ -1159,6 +1166,9 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                     src={selectedSet.coverImage}
                     alt={selectedSet.name}
                     referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = getPackCoverArtPlaceholder(selectedSet);
+                    }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
 
@@ -1194,7 +1204,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               <button
                 onClick={handleTearOpen}
                 disabled={selectedSet.cards.length === 0}
-                className={`w-full max-w-[505px] py-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.3em] flex items-center justify-center space-x-2 transition-all transform ${
+                className={`w-full max-w-[440px] py-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.3em] flex items-center justify-center space-x-2 transition-all transform ${
                   selectedSet.cards.length === 0
                     ? 'bg-slate-800/80 border border-white/10 text-white/40 cursor-not-allowed'
                     : 'hover:scale-[1.02] active:scale-95 shadow-lg ' + (
@@ -1223,7 +1233,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
           {/* REALISTIC 3D PEELING & DRAMATIC CARD REVEAL SEQUENCE (SIZE 505x1007) */}
           {packState === 'tearing' && (
-            <div className="relative w-[505px] h-[1007px] max-w-[92vw] aspect-[505/1007] my-6 flex items-center justify-center select-none overflow-visible">
+            <div className="relative w-[340px] sm:w-[390px] md:w-[440px] max-w-[90vw] aspect-[505/1007] my-6 flex items-center justify-center select-none overflow-visible">
               {/* Radiance Energy Shockwave */}
               <div
                 className={`absolute w-[450px] h-[450px] sm:w-[550px] sm:h-[550px] rounded-full border-4 pack-shockwave-anim pointer-events-none ${
@@ -1244,7 +1254,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
               {/* TOP FOIL CRIMP TEARING & FLYING OFF */}
               <div
-                className={`absolute top-0 inset-x-0 h-[190px] rounded-t-2xl overflow-hidden pack-peel-top-anim z-40 shadow-2xl border-2 bg-slate-950 ${
+                className={`absolute top-0 inset-x-0 h-[19%] rounded-t-2xl overflow-hidden pack-peel-top-anim z-40 shadow-2xl border-2 bg-slate-950 ${
                   isGodPackMode ? 'border-amber-400' : 'border-fuchsia-400/80'
                 }`}
               >
@@ -1253,6 +1263,9 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                   src={selectedSet.coverImage}
                   alt="Pack Top"
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = getPackCoverArtPlaceholder(selectedSet);
+                  }}
                   className="w-full h-full object-cover object-top filter brightness-125"
                 />
                 {/* Glowing Laser Tear Cut */}
@@ -1260,7 +1273,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               </div>
 
               {/* REVEALING 3D CARD STACK INSIDE */}
-              <div className="absolute w-72 h-[420px] sm:w-80 sm:h-[460px] rounded-xl bg-[#141418] border-2 border-white/40 pack-cards-emerge-anim z-30 shadow-[0_0_40px_rgba(255,255,255,0.4)] flex flex-col items-center justify-center p-4 overflow-hidden">
+              <div className="absolute w-64 h-[370px] sm:w-72 sm:h-[420px] rounded-xl bg-[#141418] border-2 border-white/40 pack-cards-emerge-anim z-30 shadow-[0_0_40px_rgba(255,255,255,0.4)] flex flex-col items-center justify-center p-4 overflow-hidden">
                 {/* Rainbow Foil Shimmer on Emerging Card Back */}
                 <div className="holo-rainbow-prism-layer opacity-80" />
                 <div className="holo-ur-shimmer-layer opacity-70" />
@@ -1283,7 +1296,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
               {/* BOTTOM FOIL SLEEVE DROPPING DOWN */}
               <div
-                className={`absolute bottom-0 inset-x-0 h-[820px] rounded-b-2xl overflow-hidden pack-peel-bottom-anim z-35 shadow-2xl border-2 bg-slate-950 ${
+                className={`absolute bottom-0 inset-x-0 h-[81%] rounded-b-2xl overflow-hidden pack-peel-bottom-anim z-35 shadow-2xl border-2 bg-slate-950 ${
                   isGodPackMode ? 'border-amber-400' : 'border-fuchsia-500/60'
                 }`}
               >
@@ -1293,6 +1306,9 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                   src={selectedSet.coverImage}
                   alt="Pack Bottom"
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = getPackCoverArtPlaceholder(selectedSet);
+                  }}
                   className="w-full h-full object-cover object-bottom"
                 />
                 <div className="h-8 w-full pack-crimp-bottom absolute bottom-0 inset-x-0" />
@@ -1850,8 +1866,21 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
                   {/* SET NAME & TOP HIT BANNER */}
                   <div>
-                    <div className="text-[11px] font-medium text-white/70 truncate mb-1">
-                      {pack.set.name}
+                    <div className="flex items-center gap-2 mb-1">
+                      {pack.set.coverImage && (
+                        <img
+                          src={pack.set.coverImage}
+                          alt={pack.set.name}
+                          referrerPolicy="no-referrer"
+                          className="w-4 h-7 aspect-[505/1007] object-cover rounded border border-white/10 shrink-0"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = getPackCoverArtPlaceholder(pack.set);
+                          }}
+                        />
+                      )}
+                      <div className="text-[11px] font-medium text-white/70 truncate">
+                        {pack.set.name}
+                      </div>
                     </div>
                     {pack.topHit && (
                       <div className="flex items-center justify-between px-2 py-1 rounded bg-white/[0.03] border border-white/[0.06] text-[10px]">
@@ -1893,11 +1922,14 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                         >
                           <div className="w-full aspect-[5/7] rounded overflow-hidden border border-white/10 group-hover/card:border-fuchsia-400 group-hover/card:scale-105 transition-all bg-[#09090C] relative shadow-sm">
                             <img
-                              src={card.imageUrl}
+                              src={getWikiCardImageUrl(card)}
                               alt={card.name}
                               referrerPolicy="no-referrer"
                               className="w-full h-full object-cover"
                               loading="lazy"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = getCardArtPlaceholder(card);
+                              }}
                             />
                             {isHighRare && (
                               <div className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_4px_#fbbf24]" />

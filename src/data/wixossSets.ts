@@ -10,7 +10,11 @@ import {
   WX01_P_CARDS
 } from './wx01pCards';
 import { WX25_CP01_BLUE_ARCHIVE_ALL_CARDS } from './wx25cp01Cards';
-import { WX_PR_001_TO_100_CARDS } from './pr001to100Cards';
+import {
+  WX_PR_001_TO_100_CARDS,
+  WX_PR_101_TO_474_CARDS,
+  WX_PR_ALL_CARDS
+} from './pr001to474Cards';
 
 // Official Takara Tomy Card Image Map & Resolver (100% Authentic, Zero AI Artwork)
 import officialCardImageMapRaw from './officialCardImageMap.json';
@@ -26,14 +30,74 @@ export const TAKARATOMY_IMG_URL = `${TAKARATOMY_BASE_URL}/img/card`;
 // Default official Takara Tomy promotional card fallback (100% authentic anime illustration)
 export const OFFICIAL_CARD_PLACEHOLDER = 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-001.jpg';
 
-// Official Takara Tomy Pack Package Images
-export const SERVED_SELECTOR_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/card/WX01/WX01-001.jpg';
-export const KLAXON_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/card/WX01/WX01-002.jpg';
+// Official Booster Pack Package Images
+export const SERVED_SELECTOR_PACK_IMAGE = '/images/packs/wx-01.jpg'; // https://static.wikia.nocookie.net/selector-wixoss/images/6/68/WX-01.jpg/revision/latest?cb=20140828224944
+export const KLAXON_PACK_IMAGE = '/images/packs/wxk-p01.jpg'; // https://static.wikia.nocookie.net/selector-wixoss/images/f/f9/WXK-P01.jpg/revision/latest?cb=20180208105124
 export const GLOWING_DIVA_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_01.png';
 export const SPREAD_DIVA_BOX_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_08.png';
 export const RECOLLECT_SELECTOR_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_wx24_p01.png';
 export const LOSTORAGE_BOX_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_wx26_p1.png';
 export const BLUE_ARCHIVE_SELECTOR_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_wx25_cp1.png';
+
+/**
+ * High-fidelity SVG booster pack art fallback representing an authentic metallic WIXOSS foil booster pack.
+ * Used whenever a network failure or hotlink block prevents loading the Takara Tomy remote package image.
+ */
+export function getPackCoverArtPlaceholder(set?: { name?: string; code?: string; era?: string }): string {
+  const code = (set?.code || 'WX-TCG').toUpperCase();
+  const name = (set?.name || 'WIXOSS BOOSTER PACK').toUpperCase();
+  const era = (set?.era || 'DIVA SELECTION').toUpperCase();
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 505 1007" width="505" height="1007">
+    <defs>
+      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#180c2e" />
+        <stop offset="40%" stop-color="#2a0845" />
+        <stop offset="70%" stop-color="#0b1026" />
+        <stop offset="100%" stop-color="#070709" />
+      </linearGradient>
+      <linearGradient id="foilSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="rgba(255,255,255,0.15)" />
+        <stop offset="30%" stop-color="rgba(236,72,153,0.25)" />
+        <stop offset="60%" stop-color="rgba(168,85,247,0.3)" />
+        <stop offset="85%" stop-color="rgba(59,130,246,0.25)" />
+        <stop offset="100%" stop-color="rgba(255,255,255,0.1)" />
+      </linearGradient>
+      <pattern id="crimp" width="10" height="20" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="20" stroke="#ffffff" stroke-width="1" stroke-opacity="0.18" />
+        <line x1="5" y1="0" x2="5" y2="20" stroke="#000000" stroke-width="1" stroke-opacity="0.4" />
+      </pattern>
+    </defs>
+    <rect width="505" height="1007" fill="url(#bg)" />
+    <rect x="0" y="0" width="505" height="40" fill="#1e1b2e" />
+    <rect x="0" y="0" width="505" height="40" fill="url(#crimp)" />
+    <rect x="0" y="967" width="505" height="40" fill="#1e1b2e" />
+    <rect x="0" y="967" width="505" height="40" fill="url(#crimp)" />
+    <rect width="505" height="1007" fill="url(#foilSheen)" />
+    <g transform="translate(252.5, 140)">
+      <rect x="-180" y="-35" width="360" height="70" rx="14" fill="#000000" fill-opacity="0.6" stroke="#ec4899" stroke-width="2" />
+      <text text-anchor="middle" y="6" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="34" letter-spacing="6">WIXOSS</text>
+      <text text-anchor="middle" y="24" fill="#ec4899" font-family="monospace" font-weight="bold" font-size="11" letter-spacing="3">EXPANSION PACK</text>
+    </g>
+    <g transform="translate(252.5, 230)">
+      <rect x="-80" y="-16" width="160" height="32" rx="8" fill="#ec4899" fill-opacity="0.25" stroke="#ec4899" stroke-width="1.5" />
+      <text text-anchor="middle" y="5" fill="#fbcfe8" font-family="monospace" font-weight="bold" font-size="15" letter-spacing="2">${code}</text>
+    </g>
+    <circle cx="252.5" cy="480" r="140" fill="none" stroke="#a855f7" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="8 6" />
+    <circle cx="252.5" cy="480" r="115" fill="#120b22" stroke="#ec4899" stroke-width="3" />
+    <polygon points="252.5,400 320,520 185,520" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-opacity="0.8" />
+    <polygon points="252.5,560 320,440 185,440" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.8" />
+    <text x="252.5" y="690" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="28" letter-spacing="2">${name}</text>
+    <text x="252.5" y="725" text-anchor="middle" fill="#e2e8f0" fill-opacity="0.7" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="16" letter-spacing="1">${era}</text>
+    <g transform="translate(252.5, 870)">
+      <rect x="-160" y="-30" width="320" height="60" rx="10" fill="#000000" fill-opacity="0.75" stroke="#ffffff" stroke-width="1" stroke-opacity="0.2" />
+      <text text-anchor="middle" y="-6" fill="#fbbf24" font-family="monospace" font-weight="bold" font-size="13" letter-spacing="2">OFFICIAL BOOSTER PACK</text>
+      <text text-anchor="middle" y="16" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">TOMY / LRIG / Project WIXOSS</text>
+    </g>
+  </svg>`;
+
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
 
 // Card Back Asset
 export const CARD_BACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/card/WX01/WX01-001.jpg';
@@ -2658,11 +2722,12 @@ export const BOOSTER_ERAS: BoosterEra[] = [
   'All Star',
   'Key',
   'Diva Base',
-  'Diva 10 Anniversary'
+  'Diva 10 Anniversary',
+  'Promotional Pack'
 ];
 
 // -------------------------------------------------------------------------
-// EXPORT ALL CATEGORIZED BOOSTER SETS (All Star, Key, Diva Base, Diva 10th)
+// EXPORT ALL CATEGORIZED BOOSTER SETS (All Star, Key, Diva Base, Diva 10th, Promotional)
 // -------------------------------------------------------------------------
 export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
   // 1. ALL STAR ERA
@@ -2684,25 +2749,6 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     featuredLRIGs: ['Tama', 'Hanayo', 'Piruluk', 'Midoriko', 'Urith'],
     wikiUrl: 'https://wixoss.fandom.com/wiki/WX-01_Served_Selector',
     cards: WX01_SERVED_SELECTOR_ALL_CARDS
-  },
-  {
-    id: 'wx-pr-01',
-    code: 'PR-01',
-    name: 'PROMOTIONAL CARDS (PR-001 - PR-100)',
-    subName: 'Selector All Star Era Promos',
-    era: 'All Star',
-    releaseDate: '2014-04-26',
-    packPrice: 4.50,
-    boxPrice: 79.99,
-    cardsPerPack: 5,
-    packsPerBox: 20,
-    boxesPerCase: 18,
-    description: 'The complete official first 100 promotional cards of WIXOSS (PR-001 to PR-100) from the 2014 Selector All Star era! Features official Takara Tomy database artwork, Card Gamer appendices, tournament participation cards, and iconic Arts like Idol Defense (PR-100).',
-    coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-001.jpg',
-    themeColor: 'from-amber-500 via-rose-500 to-indigo-600',
-    featuredLRIGs: ['Tama', 'Hanayo', 'Piruluk', 'Midoriko', 'Urith', 'Eldora', 'Yuzuki', 'Remember', 'Iona', 'Ann', 'Milulun'],
-    wikiUrl: 'https://wixoss.fandom.com/wiki/Promotional',
-    cards: WX_PR_001_TO_100_CARDS
   },
 
   // 2. KEY SELECTION ERA
@@ -2834,6 +2880,65 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
       { page: 1, url: 'https://www.takaratomy.co.jp/products/wixoss/card/card_list.php?keyword=&keyword_target=%E3%82%AB%E3%83%BC%E3%83%89No&product_no=WX25-CP01' }
     ],
     cards: WX25_CP01_BLUE_ARCHIVE_ALL_CARDS
+  },
+
+  // 5. PROMOTIONAL PACKS
+  {
+    id: 'wx-pr-01',
+    code: 'PR-01',
+    name: 'PROMOTIONAL PACK (PR-001 - PR-100)',
+    subName: 'Selector All Star Era Promos',
+    era: 'Promotional Pack',
+    releaseDate: '2014-04-26',
+    packPrice: 4.50,
+    boxPrice: 79.99,
+    cardsPerPack: 5,
+    packsPerBox: 20,
+    boxesPerCase: 18,
+    description: 'The historic first 100 official promotional cards of WIXOSS (PR-001 to PR-100) from the 2014 Selector All Star era! Features official Takara Tomy database artwork, Card Gamer appendices, tournament participation cards, and iconic Arts like Idol Defense (PR-100).',
+    coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-001.jpg',
+    themeColor: 'from-amber-500 via-rose-500 to-indigo-600',
+    featuredLRIGs: ['Tama', 'Hanayo', 'Piruluk', 'Midoriko', 'Urith', 'Eldora', 'Yuzuki', 'Remember', 'Iona', 'Ann', 'Milulun'],
+    wikiUrl: 'https://wixoss.fandom.com/wiki/Promotional',
+    cards: WX_PR_001_TO_100_CARDS
+  },
+  {
+    id: 'wx-pr-02',
+    code: 'PR-02',
+    name: 'PROMOTIONAL PACK (PR-101 - PR-474)',
+    subName: 'Selector & Lostorage Era Promos',
+    era: 'Promotional Pack',
+    releaseDate: '2015-01-15',
+    packPrice: 4.50,
+    boxPrice: 79.99,
+    cardsPerPack: 5,
+    packsPerBox: 20,
+    boxesPerCase: 18,
+    description: 'The extensive promotional card expansion series spanning PR-101 through PR-474! Includes staple tournament Arts (Lock You, Cry Out, Suteko), magazine and manga appendices, Corocoro Aniki specials, and Lostorage conflated cards with official Takara Tomy database artwork.',
+    coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-101.jpg',
+    themeColor: 'from-fuchsia-600 via-purple-600 to-cyan-500',
+    featuredLRIGs: ['Tama', 'Piruluk', 'Remember', 'Suteko', 'Ril', 'Mel', 'Carnival', 'Guzuko', 'Layla', 'Tawil', 'Umr'],
+    wikiUrl: 'https://wixoss.fandom.com/wiki/Promotional',
+    cards: WX_PR_101_TO_474_CARDS
+  },
+  {
+    id: 'wx-pr-all',
+    code: 'PR-ALL',
+    name: 'PROMOTIONAL PACK COMPLETE (PR-001 - PR-474)',
+    subName: 'Complete All-Star & Lostorage Promo Archive',
+    era: 'Promotional Pack',
+    releaseDate: '2014-04-26',
+    packPrice: 4.99,
+    boxPrice: 89.99,
+    cardsPerPack: 5,
+    packsPerBox: 20,
+    boxesPerCase: 18,
+    description: 'The complete omnibus archive of all 475 promotional cards (PR-001 through PR-474)! Experience opening packs from the entire historic promo collection spanning all classic WIXOSS competitive eras.',
+    coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-001.jpg',
+    themeColor: 'from-rose-600 via-purple-600 to-amber-500',
+    featuredLRIGs: ['Tama', 'Piruluk', 'Remember', 'Suteko', 'Ril', 'Mel', 'Hanayo', 'Midoriko', 'Urith', 'Tawil', 'Umr'],
+    wikiUrl: 'https://wixoss.fandom.com/wiki/Promotional',
+    cards: WX_PR_ALL_CARDS
   }
 ];
 
@@ -2944,6 +3049,17 @@ export function openBoosterPack(
   }
   if (isGodPack) {
     return openGodBoosterPack(set);
+  }
+  if (set.era === 'Promotional Pack' || set.cards.every(c => c.rarity === 'PR')) {
+    const packCount = set.cardsPerPack || 5;
+    const cards: WixossCard[] = [];
+    const pool = [...set.cards];
+    for (let i = 0; i < packCount; i++) {
+      if (pool.length === 0) pool.push(...set.cards);
+      const randIdx = Math.floor(Math.random() * pool.length);
+      cards.push(pool.splice(randIdx, 1)[0]);
+    }
+    return cards;
   }
   const is7Card = set.cardsPerPack === 7;
   const cardsInPack: WixossCard[] = [];

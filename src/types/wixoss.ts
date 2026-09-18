@@ -22,7 +22,7 @@ export type CardRarity =
   | 'SRP'  // Super Rare Parallel
   | 'PR';  // Promotional Card
 
-export type CardType = 'LRIG' | 'SIGNI' | 'SPELL' | 'ARTS' | 'PIECE' | 'COIN' | 'TOKEN';
+export type CardType = 'LRIG' | 'SIGNI' | 'SPELL' | 'ARTS' | 'PIECE' | 'COIN' | 'TOKEN' | 'RESONA' | 'KEY';
 
 export type CardColor = 
   | 'White' 
@@ -223,6 +223,7 @@ export interface WixossCard {
   power?: number;         // e.g. 2000, 5000, 8000, 12000
   cost?: string;          // e.g. "White x1, Colorless x1"
   growCost?: string;      // e.g. "Red x0", "Red x1", "Red x2"
+  timing?: string | null; // e.g. "Main Phase", "Attack Phase", "Spell Cut-In"
   team?: string;          // e.g. "No Limit", "Card Jockey", "UCHU NO HAJIMARI", "DIAGRAM"
   signiClass?: SigniClass | string;
   lrigType?: string;      // e.g. "Tama", "Piruluk", "Urith", "At", "Yuzuki", "Layla"
@@ -240,7 +241,7 @@ export interface WixossCard {
   serialNumber?: string;
 }
 
-export type BoosterEra = 'All Star' | 'Key' | 'Diva Base' | 'Diva 10 Anniversary';
+export type BoosterEra = 'All Star' | 'Key' | 'Diva Base' | 'Diva 10 Anniversary' | 'Promotional Pack';
 
 export interface BoosterSet {
   id: string;
