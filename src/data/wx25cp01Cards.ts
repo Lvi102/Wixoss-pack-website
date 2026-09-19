@@ -476,8 +476,8 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
     type: 'ARTS',
     color: 'Blue',
     rarity: 'LC',
-    cost: 'Blue x1',
-    ability: '[Use Timing: Main Phase / Attack Phase]\nDown target SIGNI on your opponent\'s field and freeze it.',
+    cost: 'Blue x0',
+    ability: '[Use Timing: Main Phase]\nLook at the top five cards of your deck. Reveal up to two <Blue Archive> cards from among them, add them to your hand, then put the rest on the bottom of your deck in a random order. Then, if you added one or more blue <Blue Archive> cards to your hand this way, target a SIGNI on your opponent\'s field with 12000 or lower power, and vanish it unless your opponent discards two cards from their hand.',
     flavorText: '「セキュリティプロトコル強制突破。」 ("Security protocols forcefully breached.")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
@@ -491,8 +491,8 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
     type: 'ARTS',
     color: 'Blue',
     rarity: 'LC',
-    cost: 'Blue x1',
-    ability: '[Use Timing: Main Phase]\nDraw 2 cards, then put 1 card from your hand on the bottom of your deck.',
+    cost: 'Blue x1, Colorless x1',
+    ability: '[Use Timing: Attack Phase]\nChoose one of the following two:\n① Down target LRIG or SIGNI on your opponent\'s field.\n② Target up to two LRIG and/or SIGNI on your opponent\'s field. You may put two <Blue Archive> cards from your Ener Zone into their owner\'s trash. If you do, down them.',
     flavorText: '「装備点検、通信感度良好。」 ("Equipment check, communications optimal.")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
@@ -506,8 +506,8 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
     type: 'ARTS',
     color: 'Green',
     rarity: 'LC',
-    cost: 'Green x1',
-    ability: '[Use Timing: Main Phase]\nPut the top 2 cards of your deck into your Ener Zone.',
+    cost: 'Green x0',
+    ability: '[Use Timing: Main Phase]\nLook at the top five cards of your deck. Reveal up to two <Blue Archive> cards from among them, add them to your hand, then put the rest on the bottom of your deck in a random order. Then, if you added one or more green <Blue Archive> cards to your hand this way, put up to one level two or less <Blue Archive> SIGNI from your hand onto your field. The SIGNI put onto your field this way gets +3000 power and [Lancer] until end of turn.',
     flavorText: '「過酷な寒冷地で掘り当てた、極上の湯！」 ("Premium hot spring water dug out in the harsh freezing cold!")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
@@ -516,28 +516,28 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
   {
     id: 'WX25-CP01-030',
     code: 'WX25-CP01-030',
-    name: "Hyakkaryouran's Daily Training",
-    japaneseName: '百花繚乱の鍛錬日誌',
+    name: 'Business Trip! Momoyodou Beach Shack Franchise Plan',
+    japaneseName: '出張！百夜堂 海の家FC計画',
     type: 'ARTS',
     color: 'Green',
     rarity: 'LC',
-    cost: 'Green x1',
-    ability: '[Use Timing: Attack Phase]\nTarget SIGNI on your field gets +5000 power until end of turn.',
-    flavorText: '「日々の修練こそが揺るがぬ自信を生む。」 ("Daily discipline births unshakable confidence.")',
+    cost: 'Green x1, Colorless x1',
+    ability: '[Use Timing: Attack Phase]\nChoose one of the following two:\n① Target a LRIG or SIGNI on your opponent\'s field. The next time it attacks this turn, negate that attack (instead you do not take that damage).\n② Target up to two LRIG and/or SIGNI on your opponent\'s field. You may put two <Blue Archive> cards from your Ener Zone into their owner\'s trash. If you do, the next time each of them attacks this turn, negate that attack (instead you do not take that damage).',
+    flavorText: '「いらっしゃいませ～！百夜堂海の家出張所へようこそ！」 ("Welcome~! Welcome to Momoyodou Beach Shack Franchise Branch!")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
-    wikiUrl: "https://wixoss.fandom.com/wiki/Hyakkaryouran's_Daily_Training"
+    wikiUrl: 'https://wixoss.fandom.com/wiki/Business_Trip!_Momoyodou_Beach_Shack_Franchise_Plan'
   },
   {
     id: 'WX25-CP01-031',
     code: 'WX25-CP01-031',
     name: "New Year's Aperitif",
-    japaneseName: '新春狂想曲',
+    japaneseName: '喰積の 前にいささか',
     type: 'ARTS',
     color: 'Black',
     rarity: 'LC',
-    cost: 'Black x1',
-    ability: '[Use Timing: Main Phase / Attack Phase]\nTarget 1 SIGNI on your opponent\'s field gets -7000 power until end of turn.',
+    cost: 'Black x0',
+    ability: '[Use Timing: Main Phase]\nLook at the top five cards of your deck. Reveal up to two <Blue Archive> cards from among them, add them to your hand, then put the rest on the bottom of your deck in a random order. Then, if you added one or more black <Blue Archive> cards to your hand this way, target a SIGNI on your opponent\'s field, and it gets -10000 power until end of turn.',
     flavorText: '「祝宴の始まりを告げる、騒がしき一幕。」 ("The noisy opening act heralding the celebration banquet.")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
@@ -547,12 +547,12 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
     id: 'WX25-CP01-032',
     code: 'WX25-CP01-032',
     name: "The Ultra Invincible Iron Tank 'Toramaru' Descends!!!",
-    japaneseName: '超無敵鉄甲虎丸見参！！！',
+    japaneseName: '超無敵鉄甲「虎丸」降下!!!',
     type: 'ARTS',
     color: 'Black',
     rarity: 'LC',
-    cost: 'Black x2',
-    ability: '[Use Timing: Main Phase]\nVanish target SIGNI on your opponent\'s field with power 12000 or less.',
+    cost: 'Black x1, Colorless x1',
+    ability: '[Use Timing: Attack Phase]\nChoose one of the following two:\n① Target a SIGNI on your opponent\'s field. Until end of turn, it gains "[Auto]: When this SIGNI attacks, this SIGNI gets -20000 power until end of turn."\n② Target up to two SIGNI on your opponent\'s field. You may put two <Blue Archive> cards from your Ener Zone into their owner\'s trash. If you do, until end of turn, those targets gain "[Auto]: When this SIGNI attacks, this SIGNI gets -20000 power until end of turn."',
     flavorText: '「轟け主砲！ イロハ先輩の虎丸、推参！」 ("Roar, main cannon! Senior Iroha\'s Toramaru descends!")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
@@ -566,8 +566,8 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
     type: 'ARTS',
     color: 'Colorless',
     rarity: 'LC',
-    cost: 'Colorless x1',
-    ability: '[Use Timing: Attack Phase]\nTarget attacking LRIG cannot attack again this turn.',
+    cost: 'Colorless x0',
+    ability: '[Use Timing: Main Phase]\nLook at the top four cards of your deck. Reveal up to two <Blue Archive> cards from among them, add them to your hand, then put the rest on the bottom of your deck in any order. Put a [Limit Upper] into your LRIG Zone.',
     flavorText: '「旅路の果てに、きっと答えはある。」 ("At the end of the journey, the answer surely lies.")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
@@ -577,12 +577,12 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
     id: 'WX25-CP01-034',
     code: 'WX25-CP01-034',
     name: 'A Place for Two for Us to Return',
-    japaneseName: '二人の還る場所',
+    japaneseName: 'ふたりの還る場所',
     type: 'ARTS',
     color: 'Colorless',
     rarity: 'LC',
-    cost: 'Colorless x1',
-    ability: '[Use Timing: Main Phase]\nAdd 1 target SIGNI from your trash to your hand.',
+    cost: 'Colorless x0',
+    ability: '[Use Timing: Main Phase]\nGain a bond with a student of your choice. Put a [Limit Upper] into your LRIG Zone.',
     flavorText: '「どこにいようとも、私たちは帰るべき場所を忘れない。」 ("No matter where we are, we never forget where we return.")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
@@ -591,17 +591,17 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
   {
     id: 'WX25-CP01-035',
     code: 'WX25-CP01-035',
-    name: 'In All Sincerity',
-    japaneseName: '真心を込めて',
+    name: 'Opening the Story',
+    japaneseName: '物語の幕開け',
     type: 'ARTS',
     color: 'Colorless',
     rarity: 'LC',
-    cost: 'Colorless x1',
-    ability: '[Use Timing: Main Phase]\nDraw 1 card, then [Ener Charge 1].',
-    flavorText: '「先生、アロナはずっと先生の味方ですからね！」 ("Sensei, Arona is always on your side!")',
+    cost: 'Colorless x0',
+    ability: '[Use Timing: Main Phase]\nLook at the top four cards of your deck. Reveal up to two <Blue Archive> cards from among them, add them to your hand, then put the rest on the bottom of your deck in any order. Gain a bond with a student of your choice.',
+    flavorText: '「すべての奇跡は、ここから始まる。」 ("All miracles begin from here.")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
-    wikiUrl: 'https://wixoss.fandom.com/wiki/In_All_Sincerity'
+    wikiUrl: 'https://wixoss.fandom.com/wiki/Opening_the_Story'
   },
   {
     id: 'WX25-CP01-036',
@@ -611,8 +611,8 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
     type: 'ARTS',
     color: 'Colorless',
     rarity: 'LC',
-    cost: 'Colorless x2',
-    ability: '[Use Timing: Main Phase]\nBoth players discard 2 cards from their hand.',
+    cost: 'Colorless x0',
+    ability: '[Use Timing: Attack Phase]\nIf there is a <Blue Archive> SIGNI on your field, target a LRIG or SIGNI on your opponent\'s field. Until end of turn, it gains "[Constant]: Cannot attack."',
     flavorText: '「空が割れ、巨塔が崩れ去る……。」 ("The sky fractures, and the colossal tower collapses...")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
@@ -1927,6 +1927,37 @@ export const WX25_CP01_PARALLEL_FOIL_CARDS: WixossCard[] = WX25_CP01_BASE_CARDS
     };
   });
 
+// Official image and Takara Tomy URL resolution for WX25-CP01 cards
+function enrichWithOfficialUrls(card: WixossCard): WixossCard {
+  const code = card.code;
+  let imageUrl = '';
+  let takaratomyUrl = '';
+
+  if (code.endsWith('SEC')) {
+    const num = code.replace('WX25-CP01-', '').replace('SEC', '');
+    imageUrl = `https://www.takaratomy.co.jp/products/wixoss/img/card/WX25/WX25-CP1-${num}U.jpg`;
+    takaratomyUrl = `https://www.takaratomy.co.jp/products/wixoss/card/card_detail.php?card_no=WX25-CP1-${num}U`;
+  } else if (code.includes('TK')) {
+    const num = code.replace('WX25-CP01-TK', '');
+    imageUrl = `https://www.takaratomy.co.jp/products/wixoss/img/card/WX25/WX25-CP1-TKR${num}.jpg`;
+    takaratomyUrl = `https://www.takaratomy.co.jp/products/wixoss/card/card_detail.php?card_no=WX25-CP1-TKR${num}`;
+  } else if (code.endsWith('U')) {
+    const num = code.replace('WX25-CP01-', '').replace('U', '');
+    imageUrl = `https://www.takaratomy.co.jp/products/wixoss/img/card/WX25/WX25-CP1-${num}U.jpg`;
+    takaratomyUrl = `https://www.takaratomy.co.jp/products/wixoss/card/card_detail.php?card_no=WX25-CP1-${num}U`;
+  } else {
+    const cleanNum = code.replace('WX25-CP01-', '').replace(/[PS]$/, '');
+    imageUrl = `https://www.takaratomy.co.jp/products/wixoss/img/card/WX25/WX25-CP1-${cleanNum}.jpg`;
+    takaratomyUrl = `https://www.takaratomy.co.jp/products/wixoss/card/card_detail.php?card_no=WX25-CP1-${cleanNum}`;
+  }
+
+  return {
+    ...card,
+    imageUrl: card.imageUrl || imageUrl,
+    takaratomyUrl: card.takaratomyUrl || takaratomyUrl
+  };
+}
+
 // Complete collection of all cards for WX25-CP01 Blue Archive SELECTOR
 export const WX25_CP01_BLUE_ARCHIVE_ALL_CARDS: WixossCard[] = [
   ...WX25_CP01_BASE_CARDS,
@@ -1934,4 +1965,4 @@ export const WX25_CP01_BLUE_ARCHIVE_ALL_CARDS: WixossCard[] = [
   ...WX25_CP01_SEC_CARDS,
   ...WX25_CP01_SSR_CARDS,
   ...WX25_CP01_PARALLEL_FOIL_CARDS
-];
+].map(enrichWithOfficialUrls);

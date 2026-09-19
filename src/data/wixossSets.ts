@@ -133,11 +133,18 @@ export function getCardImageUrl(card: WixossCard): string {
     return `https://www.takaratomy.co.jp/products/wixoss/img/card/WX24/${dCode}.jpg`;
   }
 
-  // 4. Parallel foil / Secret / Ultra rare variants (strip trailing suffix P, S, U)
-  const noSuffix = code.replace(/[PSU]$/, '');
+  // 4. Parallel foil / Secret / Ultra rare variants (strip trailing suffix P, S, U, SEC)
+  if (code.endsWith('SEC')) {
+    const uCode = code.replace(/SEC$/, 'U');
+    const uCp1Code = cp1Code.replace(/SEC$/, 'U');
+    if (officialCardImageMap[uCode]) return officialCardImageMap[uCode];
+    if (officialCardImageMap[uCp1Code]) return officialCardImageMap[uCp1Code];
+  }
+
+  const noSuffix = code.replace(/(SEC|[PSU])$/, '');
   if (officialCardImageMap[noSuffix]) return officialCardImageMap[noSuffix];
 
-  const noSuffixCp1 = cp1Code.replace(/[PSU]$/, '');
+  const noSuffixCp1 = cp1Code.replace(/(SEC|[PSU])$/, '');
   if (officialCardImageMap[noSuffixCp1]) return officialCardImageMap[noSuffixCp1];
 
   // 5. Promo PR cards
@@ -2884,48 +2891,10 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
 
   // 5. PROMOTIONAL PACKS
   {
-    id: 'wx-pr-01',
-    code: 'PR-01',
-    name: 'PROMOTIONAL PACK (PR-001 - PR-100)',
-    subName: 'Selector All Star Era Promos',
-    era: 'Promotional Pack',
-    releaseDate: '2014-04-26',
-    packPrice: 4.50,
-    boxPrice: 79.99,
-    cardsPerPack: 5,
-    packsPerBox: 20,
-    boxesPerCase: 18,
-    description: 'The historic first 100 official promotional cards of WIXOSS (PR-001 to PR-100) from the 2014 Selector All Star era! Features official Takara Tomy database artwork, Card Gamer appendices, tournament participation cards, and iconic Arts like Idol Defense (PR-100).',
-    coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-001.jpg',
-    themeColor: 'from-amber-500 via-rose-500 to-indigo-600',
-    featuredLRIGs: ['Tama', 'Hanayo', 'Piruluk', 'Midoriko', 'Urith', 'Eldora', 'Yuzuki', 'Remember', 'Iona', 'Ann', 'Milulun'],
-    wikiUrl: 'https://wixoss.fandom.com/wiki/Promotional',
-    cards: WX_PR_001_TO_100_CARDS
-  },
-  {
-    id: 'wx-pr-02',
-    code: 'PR-02',
-    name: 'PROMOTIONAL PACK (PR-101 - PR-474)',
-    subName: 'Selector & Lostorage Era Promos',
-    era: 'Promotional Pack',
-    releaseDate: '2015-01-15',
-    packPrice: 4.50,
-    boxPrice: 79.99,
-    cardsPerPack: 5,
-    packsPerBox: 20,
-    boxesPerCase: 18,
-    description: 'The extensive promotional card expansion series spanning PR-101 through PR-474! Includes staple tournament Arts (Lock You, Cry Out, Suteko), magazine and manga appendices, Corocoro Aniki specials, and Lostorage conflated cards with official Takara Tomy database artwork.',
-    coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-101.jpg',
-    themeColor: 'from-fuchsia-600 via-purple-600 to-cyan-500',
-    featuredLRIGs: ['Tama', 'Piruluk', 'Remember', 'Suteko', 'Ril', 'Mel', 'Carnival', 'Guzuko', 'Layla', 'Tawil', 'Umr'],
-    wikiUrl: 'https://wixoss.fandom.com/wiki/Promotional',
-    cards: WX_PR_101_TO_474_CARDS
-  },
-  {
-    id: 'wx-pr-all',
-    code: 'PR-ALL',
-    name: 'PROMOTIONAL PACK COMPLETE (PR-001 - PR-474)',
-    subName: 'Complete All-Star & Lostorage Promo Archive',
+    id: 'wx-pr',
+    code: 'PR',
+    name: 'PROMOTIONAL PACK (PR-001 - PR-474)',
+    subName: 'Complete Official Promotional Cards Archive',
     era: 'Promotional Pack',
     releaseDate: '2014-04-26',
     packPrice: 4.99,
@@ -2933,11 +2902,14 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     cardsPerPack: 5,
     packsPerBox: 20,
     boxesPerCase: 18,
-    description: 'The complete omnibus archive of all 475 promotional cards (PR-001 through PR-474)! Experience opening packs from the entire historic promo collection spanning all classic WIXOSS competitive eras.',
+    description: 'The complete official promotional card archive of WIXOSS spanning PR-001 through PR-474 (475 cards total)! Features official Takara Tomy database artwork, tournament participation cards, Card Gamer magazine appendices, event exclusives, and iconic Arts across all classic eras.',
     coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-001.jpg',
-    themeColor: 'from-rose-600 via-purple-600 to-amber-500',
-    featuredLRIGs: ['Tama', 'Piruluk', 'Remember', 'Suteko', 'Ril', 'Mel', 'Hanayo', 'Midoriko', 'Urith', 'Tawil', 'Umr'],
+    themeColor: 'from-amber-500 via-rose-500 to-indigo-600',
+    featuredLRIGs: ['Tama', 'Piruluk', 'Hanayo', 'Midoriko', 'Urith', 'Remember', 'Suteko', 'Ril', 'Mel', 'Carnival', 'Layla', 'Tawil', 'Umr'],
     wikiUrl: 'https://wixoss.fandom.com/wiki/Promotional',
+    takaratomyPages: [
+      { page: 1, url: 'https://www.takaratomy.co.jp/products/wixoss/card/card_list.php?keyword=&keyword_target=%E3%82%AB%E3%83%BC%E3%83%89No&product_no=PR' }
+    ],
     cards: WX_PR_ALL_CARDS
   }
 ];
@@ -3629,4 +3601,4 @@ export function openBoosterCase(
   return { boxes: allBoxes, allCards, godPackCount: targetGodPacks };
 }
 
-export { WX_PR_001_TO_100_CARDS };
+export { WX_PR_001_TO_100_CARDS, WX_PR_ALL_CARDS };
