@@ -1184,6 +1184,7 @@ export const Collection: React.FC<CollectionProps> = ({
             <span className="text-white/40 text-[10px] uppercase font-mono px-2 hidden sm:inline">Slots / Page:</span>
             {([
               { label: '50', value: 50 },
+              { label: '60', value: 60 },
               { label: '100', value: 100 },
               { label: '200', value: 200 },
               { label: 'All', value: 'all' as const },

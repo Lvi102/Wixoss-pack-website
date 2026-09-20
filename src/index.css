@@ -2,7 +2,17 @@
 
 /* ==========================================================================
    CSS HOLOGRAPHIC SHIMMER & FOIL ANIMATIONS (SR, UR, SEC, UAR, DiR, LR, LRe)
+   Configured from seconds to minutes (e.g. 1m - 3m ambient luxury sweep)
    ========================================================================== */
+
+:root {
+  --holo-sweep-duration: 120s;      /* 2 minutes */
+  --holo-ur-sweep-duration: 95s;     /* 1.6 minutes */
+  --holo-rainbow-duration: 150s;    /* 2.5 minutes */
+  --holo-sparkles-duration: 90s;    /* 1.5 minutes */
+  --holo-border-sr-duration: 120s;  /* 2 minutes */
+  --holo-border-ur-duration: 95s;   /* 1.6 minutes */
+}
 
 @keyframes holo-shimmer-sweep {
   0% {
@@ -122,8 +132,10 @@
     transparent 85%
   );
   mix-blend-mode: color-dodge;
-  animation: holo-shimmer-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: holo-shimmer-sweep var(--holo-sweep-duration, 120s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
   z-index: 25;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 /* Hyper Radiant Gold/Prismatic Shimmer Layer for UR, SEC, UAR, DiR */
@@ -146,8 +158,10 @@
     transparent 90%
   );
   mix-blend-mode: color-dodge;
-  animation: holo-ur-sweep 2.4s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+  animation: holo-ur-sweep var(--holo-ur-sweep-duration, 95s) cubic-bezier(0.35, 0, 0.25, 1) infinite;
   z-index: 26;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 /* Rainbow Diffraction Grating Bands */
@@ -171,8 +185,10 @@
   );
   background-size: 300% 300%;
   mix-blend-mode: color-dodge;
-  animation: holo-rainbow-bands 5s ease infinite;
+  animation: holo-rainbow-bands var(--holo-rainbow-duration, 150s) ease infinite;
   z-index: 22;
+  will-change: background-position, filter;
+  transform: translate3d(0, 0, 0);
 }
 
 /* Constellation Sparkles */
@@ -188,19 +204,34 @@
     radial-gradient(1.5px 1.5px at 60% 85%, rgba(255,255,255,0.9), transparent),
     radial-gradient(2.5px 2.5px at 45% 35%, rgba(255,245,180,1), transparent);
   background-size: 100% 100%;
-  animation: holo-prismatic-glint 2.2s ease-in-out infinite alternate;
+  animation: holo-prismatic-glint var(--holo-sparkles-duration, 90s) ease-in-out infinite alternate;
   mix-blend-mode: screen;
   z-index: 27;
 }
 
 /* Border Shimmer Accents */
 .holo-sr-border {
-  animation: holo-sr-border-pulse 3.5s ease-in-out infinite;
+  animation: holo-sr-border-pulse var(--holo-border-sr-duration, 120s) ease-in-out infinite;
 }
 
 .holo-ur-border {
-  animation: holo-ur-gold-burst 2.6s ease-in-out infinite;
+  animation: holo-ur-gold-burst var(--holo-border-ur-duration, 95s) ease-in-out infinite;
 }
+
+/* HoloCard OFF Mode: Completely hides all holographic prism, foil, shimmer and border glows */
+.holo-off .holo-rainbow-prism-layer,
+.holo-off .holo-shimmer-layer,
+.holo-off .holo-ur-shimmer-layer,
+.holo-off .holo-foil-sparkles,
+.holo-off [data-holo-glare="true"],
+.holo-off .holo-sr-border,
+.holo-off .holo-ur-border {
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+  visibility: hidden !important;
+}
+
 
 /* ==========================================================================
    BOOSTER PACK PEELING & DRAMATIC CARD REVEAL CSS ANIMATIONS
@@ -403,6 +434,8 @@
 .preserve-3d {
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 .backface-hidden {
@@ -414,13 +447,27 @@
 .card-face-front {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  will-change: transform;
   transform: rotateY(0deg) translateZ(1px);
 }
 
 .card-face-back {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  will-change: transform;
   transform: rotateY(180deg) translateZ(1px);
+}
+
+.will-change-transform {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.fps-60-boost,
+.fps-high-refresh-boost {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1200px;
 }
 
 @keyframes card-3d-hint-wiggle {

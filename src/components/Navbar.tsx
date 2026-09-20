@@ -1,7 +1,9 @@
-import React from 'react';
-import { Package, BookOpen, KeyRound, PieChart as PieIcon, Sliders } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Package, BookOpen, KeyRound, PieChart as PieIcon, Sliders, Sparkles, EyeOff } from 'lucide-react';
 import { UserAccount } from '../types/account';
 import { AVATAR_OPTIONS } from '../utils/accountManager';
+import { FpsIndicator } from './FpsIndicator';
+import { getStoredHoloEnabled, applyHoloAnimationSpeed } from '../utils/holoAnimationManager';
 
 export type NavTab = 'pack' | 'custom-pack' | 'collection';
 
@@ -44,6 +46,35 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   const currentAvatar = AVATAR_OPTIONS.find(a => a.id === account.avatarId) || AVATAR_OPTIONS[0];
+
+  const [isHoloOn, setIsHoloOn] = useState<boolean>(() => getStoredHoloEnabled());
+
+  useEffect(() => {
+    const handleHoloChange = (e: Event) => {
+      const customEvent = e as CustomEvent<boolean | string>;
+      if (typeof customEvent.detail === 'boolean') {
+        setIsHoloOn(customEvent.detail);
+      } else if (customEvent.detail === 'off') {
+        setIsHoloOn(false);
+      } else {
+        setIsHoloOn(getStoredHoloEnabled());
+      }
+    };
+    window.addEventListener('wixoss-holo-enabled-change', handleHoloChange);
+    window.addEventListener('wixoss-holo-speed-change', handleHoloChange);
+    return () => {
+      window.removeEventListener('wixoss-holo-enabled-change', handleHoloChange);
+      window.removeEventListener('wixoss-holo-speed-change', handleHoloChange);
+    };
+  }, []);
+
+  const toggleHolo = () => {
+    if (isHoloOn) {
+      applyHoloAnimationSpeed('off');
+    } else {
+      applyHoloAnimationSpeed('2min');
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#0D0D11]/95 backdrop-blur-md border-b border-white/[0.08] shadow-lg">
@@ -91,8 +122,32 @@ export const Navbar: React.FC<NavbarProps> = ({
           ))}
         </nav>
 
-        {/* RIGHT CONTROLS: PROBABILITY TRACKER & ACCOUNT */}
+        {/* RIGHT CONTROLS: HOLO TOGGLE, FPS METER, PROBABILITY TRACKER & ACCOUNT */}
         <div className="flex items-center space-x-2">
+          {/* Quick 1-Click HoloCard ON/OFF Switch */}
+          <button
+            id="navbar-holo-toggle"
+            onClick={toggleHolo}
+            className={`px-2.5 py-1 rounded-lg border text-xs font-mono font-bold flex items-center space-x-1.5 transition-all select-none ${
+              isHoloOn
+                ? 'bg-amber-500/10 text-amber-300 border-amber-500/30 hover:bg-amber-500/20 shadow-sm'
+                : 'bg-zinc-800/80 text-zinc-400 border-zinc-700 hover:text-white hover:border-zinc-500'
+            }`}
+            title={isHoloOn ? 'HoloCard Foil: ON (Click to turn OFF)' : 'HoloCard Foil: OFF (Click to turn ON)'}
+          >
+            {isHoloOn ? (
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            ) : (
+              <EyeOff className="w-3.5 h-3.5 text-rose-400" />
+            )}
+            <span className="hidden sm:inline font-sans text-[11px]">
+              {isHoloOn ? 'Holo ON' : 'Holo OFF'}
+            </span>
+          </button>
+
+          {/* 60 / 120 / 200 FPS Real-time Status Indicator & Holo Engine HUD */}
+          <FpsIndicator />
+
           {onOpenProbabilityTracker && (
             <button
               onClick={onOpenProbabilityTracker}

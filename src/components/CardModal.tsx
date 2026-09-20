@@ -4,7 +4,8 @@ import { HoloCard } from './HoloCard';
 import { getTakaratomyCardUrl, getCardImageUrl, getCardArtPlaceholder } from '../data/wixossSets';
 import { getCardExpValue } from '../utils/accountManager';
 import { playSound } from '../utils/audio';
-import { X, Sparkles, ExternalLink, RotateCw, Eye, ShieldCheck, Image as ImageIcon, Layers } from 'lucide-react';
+import { X, Sparkles, ExternalLink, RotateCw, Eye, ShieldCheck, Image as ImageIcon, Layers, EyeOff } from 'lucide-react';
+import { getStoredHoloEnabled, applyHoloAnimationSpeed } from '../utils/holoAnimationManager';
 
 interface CardModalProps {
   card: WixossCard | null;
@@ -21,6 +22,26 @@ export const CardModal: React.FC<CardModalProps> = ({
 }) => {
   const [isFlipped, setIsFlipped] = useState<boolean>(true); // true = front, false = back
   const [displayMode, setDisplayMode] = useState<'3d' | 'scan'>('3d'); // '3d' | 'scan'
+  const [isHoloOn, setIsHoloOn] = useState<boolean>(() => getStoredHoloEnabled());
+
+  useEffect(() => {
+    const handleHoloChange = (e: Event) => {
+      const customEvent = e as CustomEvent<boolean | string>;
+      if (typeof customEvent.detail === 'boolean') {
+        setIsHoloOn(customEvent.detail);
+      } else if (customEvent.detail === 'off') {
+        setIsHoloOn(false);
+      } else {
+        setIsHoloOn(getStoredHoloEnabled());
+      }
+    };
+    window.addEventListener('wixoss-holo-enabled-change', handleHoloChange);
+    window.addEventListener('wixoss-holo-speed-change', handleHoloChange);
+    return () => {
+      window.removeEventListener('wixoss-holo-enabled-change', handleHoloChange);
+      window.removeEventListener('wixoss-holo-speed-change', handleHoloChange);
+    };
+  }, []);
 
   // Reset to front face whenever card changes
   useEffect(() => {
@@ -67,8 +88,8 @@ export const CardModal: React.FC<CardModalProps> = ({
 
         {/* LEFT COLUMN: 3D CARD DISPLAY / FULL OFFICIAL SCAN & FLIP CONTROLS */}
         <div className="flex flex-col items-center justify-center shrink-0">
-          {/* DISPLAY MODE SWITCHER */}
-          <div className="mb-2.5 flex items-center p-0.5 bg-[#0D0D11] border border-white/[0.08] rounded-xl text-[11px] font-mono">
+          {/* DISPLAY MODE SWITCHER & HOLO TOGGLE */}
+          <div className="mb-2.5 flex items-center p-0.5 bg-[#0D0D11] border border-white/[0.08] rounded-xl text-[11px] font-mono gap-1">
             <button
               onClick={() => {
                 playSound.click();
@@ -96,6 +117,27 @@ export const CardModal: React.FC<CardModalProps> = ({
             >
               <ImageIcon className="w-3 h-3" />
               <span>Full Scan</span>
+            </button>
+            <div className="w-[1px] h-3.5 bg-white/15 mx-0.5" />
+            <button
+              id="btn-modal-toggle-holo"
+              onClick={() => {
+                playSound.click();
+                if (isHoloOn) {
+                  applyHoloAnimationSpeed('off');
+                } else {
+                  applyHoloAnimationSpeed('2min');
+                }
+              }}
+              className={`flex items-center gap-1 px-2 py-1 rounded-lg transition-all border ${
+                isHoloOn
+                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30'
+                  : 'bg-zinc-800/80 text-zinc-400 border-zinc-700 hover:text-white'
+              }`}
+              title={isHoloOn ? 'Holographic Foil: ON (Click to turn OFF)' : 'Holographic Foil: OFF (Click to turn ON)'}
+            >
+              {isHoloOn ? <Sparkles className="w-3 h-3 text-amber-400" /> : <EyeOff className="w-3 h-3 text-rose-400" />}
+              <span>{isHoloOn ? 'Foil ON' : 'Foil OFF'}</span>
             </button>
           </div>
 

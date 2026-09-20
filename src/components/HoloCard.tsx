@@ -3,6 +3,7 @@ import { WixossCard } from '../types/wixoss';
 import { CARD_BACK_IMAGE, getCardArtPlaceholder, getWikiCardImageUrl } from '../data/wixossSets';
 import { Sparkles, Flame, Zap } from 'lucide-react';
 import { playSound } from '../utils/audio';
+import { getStoredHoloEnabled } from '../utils/holoAnimationManager';
 
 interface HoloCardProps {
   card: WixossCard;
@@ -28,11 +29,16 @@ export const HoloCard: React.FC<HoloCardProps> = ({
   showFlipHint = false
 }) => {
   const [internalFlipped, setInternalFlipped] = useState<boolean>(isFlipped);
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
-  const [glarePos, setGlarePos] = useState({ x: 50, y: 50, opacity: 0 });
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  const cardInnerRef = useRef<HTMLDivElement>(null);
+  const glareRef = useRef<HTMLDivElement>(null);
+  const backGlareRef = useRef<HTMLDivElement>(null);
+
+  // 60 FPS frame interpolation state
+  const currentRef = useRef({ rX: 0, rY: 0, gX: 50, gY: 50, opacity: 0 });
+  const targetRef = useRef({ rX: 0, rY: 0, gX: 50, gY: 50, opacity: 0 });
+  const rafIdRef = useRef<number | null>(null);
 
   // Sync internal state when external isFlipped changes
   React.useEffect(() => {
@@ -40,6 +46,92 @@ export const HoloCard: React.FC<HoloCardProps> = ({
   }, [isFlipped]);
 
   const currentFlipped = isFlipped !== undefined ? isFlipped : internalFlipped;
+  const [isHoloActive, setIsHoloActive] = useState<boolean>(() => getStoredHoloEnabled());
+
+  React.useEffect(() => {
+    const handleHoloChange = (e: Event) => {
+      const customEvent = e as CustomEvent<boolean | string>;
+      if (typeof customEvent.detail === 'boolean') {
+        setIsHoloActive(customEvent.detail);
+      } else if (customEvent.detail === 'off') {
+        setIsHoloActive(false);
+      } else {
+        setIsHoloActive(getStoredHoloEnabled());
+      }
+    };
+    window.addEventListener('wixoss-holo-enabled-change', handleHoloChange);
+    window.addEventListener('wixoss-holo-speed-change', handleHoloChange);
+    return () => {
+      window.removeEventListener('wixoss-holo-enabled-change', handleHoloChange);
+      window.removeEventListener('wixoss-holo-speed-change', handleHoloChange);
+    };
+  }, []);
+
+  // 60 / 120 / 200 FPS high-refresh rate interpolation loop
+  const lastTickTimeRef = useRef<number>(performance.now());
+  const startHighRefreshLoop = () => {
+    if (rafIdRef.current !== null) return;
+    lastTickTimeRef.current = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTickTimeRef.current) / 1000));
+      lastTickTimeRef.current = now;
+
+      // Delta-time based spring dampening (exponential decay)
+      // Produces mathematically consistent easing across 60 FPS, 120 FPS (8.3ms), and 200 FPS (5.0ms)
+      const alpha = 1 - Math.exp(-22 * dt);
+
+      const curr = currentRef.current;
+      const targ = targetRef.current;
+
+      curr.rX += (targ.rX - curr.rX) * alpha;
+      curr.rY += (targ.rY - curr.rY) * alpha;
+      curr.gX += (targ.gX - curr.gX) * alpha;
+      curr.gY += (targ.gY - curr.gY) * alpha;
+      curr.opacity += (targ.opacity - curr.opacity) * alpha;
+
+      const baseRotation = currentFlipped ? 0 : 180;
+      if (cardInnerRef.current) {
+        cardInnerRef.current.style.transform = `rotateX(${curr.rX.toFixed(2)}deg) rotateY(${(baseRotation + curr.rY).toFixed(2)}deg) translate3d(0,0,0)`;
+      }
+      if (glareRef.current) {
+        glareRef.current.style.background = `radial-gradient(circle at ${curr.gX.toFixed(1)}% ${curr.gY.toFixed(1)}%, rgba(255,255,255,0.85) 0%, rgba(255,0,128,0.4) 30%, rgba(0,255,255,0.3) 60%, transparent 80%)`;
+        glareRef.current.style.opacity = `${Math.max(0, curr.opacity).toFixed(2)}`;
+      }
+      if (backGlareRef.current) {
+        backGlareRef.current.style.background = `radial-gradient(circle at ${curr.gX.toFixed(1)}% ${curr.gY.toFixed(1)}%, rgba(255,255,255,0.7) 0%, rgba(251,191,36,0.35) 35%, transparent 70%)`;
+        backGlareRef.current.style.opacity = `${Math.max(0, curr.opacity * 0.75).toFixed(2)}`;
+      }
+
+      const isMoving =
+        Math.abs(targ.rX - curr.rX) > 0.03 ||
+        Math.abs(targ.rY - curr.rY) > 0.03 ||
+        Math.abs(targ.opacity - curr.opacity) > 0.01;
+
+      if (isMoving) {
+        rafIdRef.current = requestAnimationFrame(tick);
+      } else {
+        rafIdRef.current = null;
+      }
+    };
+
+    rafIdRef.current = requestAnimationFrame(tick);
+  };
+
+  React.useEffect(() => {
+    const baseRotation = currentFlipped ? 0 : 180;
+    if (cardInnerRef.current && !isHovered) {
+      cardInnerRef.current.style.transform = `rotateX(0deg) rotateY(${baseRotation}deg) translate3d(0,0,0)`;
+    }
+  }, [currentFlipped, isHovered]);
+
+  React.useEffect(() => {
+    return () => {
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -50,15 +142,15 @@ export const HoloCard: React.FC<HoloCardProps> = ({
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rX = ((y - centerY) / centerY) * -12; // tilt angle
-    const rY = ((x - centerX) / centerX) * 12;
+    targetRef.current = {
+      rX: ((y - centerY) / centerY) * -12,
+      rY: ((x - centerX) / centerX) * 12,
+      gX: (x / rect.width) * 100,
+      gY: (y / rect.height) * 100,
+      opacity: 0.65
+    };
 
-    const glareX = (x / rect.width) * 100;
-    const glareY = (y / rect.height) * 100;
-
-    setRotateX(rX);
-    setRotateY(rY);
-    setGlarePos({ x: glareX, y: glareY, opacity: 0.65 });
+    startHighRefreshLoop();
   };
 
   const handleMouseEnter = () => {
@@ -67,9 +159,8 @@ export const HoloCard: React.FC<HoloCardProps> = ({
 
   const handleMouseLeave = () => {
     setIsHovered(false);
-    setRotateX(0);
-    setRotateY(0);
-    setGlarePos({ x: 50, y: 50, opacity: 0 });
+    targetRef.current = { rX: 0, rY: 0, gX: 50, gY: 50, opacity: 0 };
+    startHighRefreshLoop();
   };
 
   const handleCardClick = (e: React.MouseEvent) => {
@@ -307,9 +398,9 @@ export const HoloCard: React.FC<HoloCardProps> = ({
     SRP: { label: 'SRP', bg: 'bg-gradient-to-r from-amber-300 to-red-500 text-slate-950 font-black' }
   };
 
-  const isUltraRareOrHigher = ['UR', 'SEC', 'SCR', 'UAR', 'DiR', 'LRP', '???'].includes(card.rarity);
-  const isSuperRareOrHigher = ['SR', 'SSR', 'LR', 'SLR', 'FAR', 'P-ST', 'PI', 'LRe', 'SRP', 'UR', 'SEC', 'SCR', 'UAR', 'DiR', 'LRP', '???'].includes(card.rarity) || card.type === 'PIECE';
-  const hasHoloShimmer = isSuperRareOrHigher || card.isFoil;
+  const isUltraRareOrHigher = isHoloActive && ['UR', 'SEC', 'SCR', 'UAR', 'DiR', 'LRP', '???'].includes(card.rarity);
+  const isSuperRareOrHigher = isHoloActive && (['SR', 'SSR', 'LR', 'SLR', 'FAR', 'P-ST', 'PI', 'LRe', 'SRP', 'UR', 'SEC', 'SCR', 'UAR', 'DiR', 'LRP', '???'].includes(card.rarity) || card.type === 'PIECE');
+  const hasHoloShimmer = isHoloActive && (isSuperRareOrHigher || card.isFoil);
 
   return (
     <div
@@ -324,11 +415,12 @@ export const HoloCard: React.FC<HoloCardProps> = ({
     >
       {/* 3D ROTATING CONTAINER */}
       <div
-        className="w-full h-full relative preserve-3d"
+        ref={cardInnerRef}
+        className="w-full h-full relative preserve-3d will-change-transform"
         style={{
-          transform: `rotateX(${rotateX}deg) rotateY(${(currentFlipped ? 0 : 180) + rotateY}deg)`,
-          transition: isHovered && (rotateX !== 0 || rotateY !== 0)
-            ? 'transform 0.08s ease-out'
+          transform: `rotateX(0deg) rotateY(${currentFlipped ? 0 : 180}deg) translate3d(0,0,0)`,
+          transition: isHovered
+            ? 'none'
             : 'transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1)'
         }}
       >
@@ -355,13 +447,15 @@ export const HoloCard: React.FC<HoloCardProps> = ({
           {/* Prismatic Constellation Sparkles */}
           {hasHoloShimmer && <div className="holo-foil-sparkles" />}
 
-          {/* Interactive Mouse Tilt Holographic Specular Glare */}
+          {/* Interactive Mouse Tilt Holographic Specular Glare (60 FPS interpolated) */}
           {hasHoloShimmer && (
             <div
-              className="absolute inset-0 pointer-events-none z-20 mix-blend-color-dodge transition-opacity duration-150"
+              ref={glareRef}
+              data-holo-glare="true"
+              className="absolute inset-0 pointer-events-none z-20 mix-blend-color-dodge will-change-[opacity,background]"
               style={{
-                background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.85) 0%, rgba(255,0,128,0.4) 30%, rgba(0,255,255,0.3) 60%, transparent 80%)`,
-                opacity: glarePos.opacity > 0 ? glarePos.opacity : isUltraRareOrHigher ? 0.35 : 0.2
+                background: `radial-gradient(circle at 50% 50%, rgba(255,255,255,0.85) 0%, rgba(255,0,128,0.4) 30%, rgba(0,255,255,0.3) 60%, transparent 80%)`,
+                opacity: 0
               }}
             />
           )}
@@ -486,16 +580,20 @@ export const HoloCard: React.FC<HoloCardProps> = ({
             </div>
           </div>
           <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 via-transparent to-cyan-500/20 pointer-events-none" />
-          <div className="holo-rainbow-prism-layer opacity-40 pointer-events-none" />
+          {isHoloActive && <div className="holo-rainbow-prism-layer opacity-40 pointer-events-none" />}
           
-          {/* Subtle Glare On Back Face */}
-          <div
-            className="absolute inset-0 pointer-events-none z-20 mix-blend-color-dodge transition-opacity duration-150"
-            style={{
-              background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.7) 0%, rgba(251,191,36,0.35) 35%, transparent 70%)`,
-              opacity: glarePos.opacity > 0 ? glarePos.opacity * 0.75 : 0.2
-            }}
-          />
+          {/* Subtle Glare On Back Face (60 FPS interpolated) */}
+          {isHoloActive && (
+            <div
+              ref={backGlareRef}
+              data-holo-glare="true"
+              className="absolute inset-0 pointer-events-none z-20 mix-blend-color-dodge will-change-[opacity,background]"
+              style={{
+                background: `radial-gradient(circle at 50% 50%, rgba(255,255,255,0.7) 0%, rgba(251,191,36,0.35) 35%, transparent 70%)`,
+                opacity: 0
+              }}
+            />
+          )}
 
           <div className="absolute bottom-2.5 left-0 right-0 text-center z-20">
             <span className="px-2.5 py-1 text-[9px] font-mono font-bold tracking-widest text-amber-300 bg-slate-950/85 rounded-md border border-amber-400/50 uppercase shadow-lg">
