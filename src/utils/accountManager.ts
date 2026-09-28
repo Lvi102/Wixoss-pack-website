@@ -390,6 +390,10 @@ function createDefaultInitialAccount(): UserAccount {
     createdAt: now,
     lastActiveAt: now,
     collection: initialCollection,
+    cardAcquisitionDates: Object.keys(initialCollection).reduce((acc, id) => {
+      acc[id] = now;
+      return acc;
+    }, {} as Record<string, string>),
     stats: initialStats,
     hallOfFame: initialHof,
     transferCodeIssuedAt: now
@@ -501,6 +505,7 @@ export function createNewAccount(username: string = 'New Selector', avatarId: st
     createdAt: now,
     lastActiveAt: now,
     collection: {},
+    cardAcquisitionDates: {},
     stats: {
       totalPacksOpened: 0,
       totalBoxesOpened: 0,
@@ -641,6 +646,7 @@ export function exportAccountBackupToken(account: UserAccount): string {
     level: account.level,
     exp: account.exp,
     collection: account.collection,
+    cardAcquisitionDates: account.cardAcquisitionDates,
     stats: account.stats,
     hallOfFame: account.hallOfFame,
     exportedAt: new Date().toISOString()
@@ -690,6 +696,7 @@ export function importAccountBackupToken(tokenOrJson: string): { success: boolea
       createdAt: new Date().toISOString(),
       lastActiveAt: new Date().toISOString(),
       collection: payload.collection || {},
+      cardAcquisitionDates: payload.cardAcquisitionDates || {},
       stats: payload.stats,
       hallOfFame: payload.hallOfFame || [],
       transferCodeIssuedAt: new Date().toISOString()

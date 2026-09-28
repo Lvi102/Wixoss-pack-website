@@ -3,6 +3,7 @@ import { BoosterSet, WixossCard, BoosterEra } from '../types/wixoss';
 import { WIXOSS_BOOSTER_SETS, BOOSTER_ERAS, openBoosterPack, openBoosterBox, openBoosterCase, getWikiCardImageUrl, getCardArtPlaceholder, getPackCoverArtPlaceholder } from '../data/wixossSets';
 import { HoloCard } from './HoloCard';
 import { RarityDistributionChart } from './RarityDistributionChart';
+import { RecentPackHistory, RecentPackHistoryEntry } from './RecentPackHistory';
 import { playSound } from '../utils/audio';
 import confetti from 'canvas-confetti';
 import {
@@ -34,20 +35,13 @@ import {
   Filter,
   RotateCcw,
   ExternalLink,
-  Sliders
+  Sliders,
+  Zap,
+  FastForward
 } from 'lucide-react';
 
 export type SimulationMode = 'pack' | 'box' | 'case';
-
-export interface RecentPackHistoryEntry {
-  id: string;
-  packNumber: number;
-  timestamp: string;
-  set: BoosterSet;
-  cards: WixossCard[];
-  isGodPack: boolean;
-  topHit?: WixossCard;
-}
+export type { RecentPackHistoryEntry } from './RecentPackHistory';
 
 export interface RecentPullEntry {
   id: string;
@@ -234,6 +228,26 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
   // --- GOD PACK TESTING MODE ---
   const [isGodPackMode, setIsGodPackMode] = useState(false);
 
+  // --- QUICK OPEN MODE (SKIPS VISUAL PEELING ANIMATION FOR RAPID OPENING) ---
+  const [isQuickOpen, setIsQuickOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('wixoss_quick_open_mode') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleQuickOpen = () => {
+    const next = !isQuickOpen;
+    setIsQuickOpen(next);
+    playSound.click();
+    try {
+      localStorage.setItem('wixoss_quick_open_mode', String(next));
+    } catch {
+      // ignore
+    }
+  };
+
   // --- SINGLE PACK STATE ---
   const [packState, setPackState] = useState<'sealed' | 'tearing' | 'opened'>('sealed');
   const [openedCards, setOpenedCards] = useState<WixossCard[]>([]);
@@ -251,22 +265,9 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
     rarityCounts: Record<string, number>;
   } | null>(null);
 
-  // --- RECENT PACK HISTORY (LAST 10 PACKS) ---
+  // --- RECENT PACK HISTORY (LAST 50 PACKS) ---
   const [recentPackHistory, setRecentPackHistory] = useState<RecentPackHistoryEntry[]>([]);
-  const [selectedPackHistoryEntry, setSelectedPackHistoryEntry] = useState<RecentPackHistoryEntry | null>(null);
   const [packSequenceCount, setPackSequenceCount] = useState<number>(1);
-  const packHistoryScrollRef = useRef<HTMLDivElement>(null);
-
-  const scrollPackHistory = (direction: 'left' | 'right') => {
-    playSound.click();
-    if (packHistoryScrollRef.current) {
-      const scrollAmount = 360;
-      packHistoryScrollRef.current.scrollBy({
-        left: direction === 'left' ? -scrollAmount : scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   // --- RECENT PULLS LOG (SESSION HISTORY) ---
   const [recentPulls, setRecentPulls] = useState<RecentPullEntry[]>([]);
@@ -292,14 +293,68 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
   };
 
   // Single Pack Tear Handler
-  const handleTearOpen = () => {
-    if (packState !== 'sealed' || selectedSet.cards.length === 0) return;
+  const handleTearOpen = (forceQuick?: boolean) => {
+    if ((packState !== 'sealed' && packState !== 'opened') || selectedSet.cards.length === 0) return;
+
+    const quick = forceQuick !== undefined ? forceQuick : isQuickOpen;
+    const cards = openBoosterPack(selectedSet, undefined, isGodPackMode);
+    setOpenedCards(cards);
+
+    if (quick) {
+      // QUICK OPEN: Instantly bypass peeling animation, auto-reveal cards & register statistics
+      playSound.cardFlip();
+      setPackState('opened');
+      setFlippedCards(Array(cards.length).fill(true));
+
+      if (isGodPackMode) {
+        playSound.godPackFanfare();
+      } else {
+        const hasUltra = cards.some(c => ['SCR', 'SEC', 'UR', 'UAR', 'LRP', 'DiR'].includes(c.rarity));
+        const hasSuper = cards.some(c => ['SR', 'LR', 'PI', 'LRe'].includes(c.rarity) || c.type === 'PIECE');
+        if (hasUltra) {
+          playSound.superRareFanfare();
+        } else if (hasSuper) {
+          playSound.rareChime();
+        }
+      }
+
+      // Record opened cards in active collection (Free opening)
+      onCardsOpened(cards, 0);
+
+      // Record in Recent Pack History (Last 10 packs)
+      const topHit = getTopHitFromCards(cards);
+      const packHistoryItem: RecentPackHistoryEntry = {
+        id: `pack-history-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        packNumber: packSequenceCount,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        set: selectedSet,
+        cards: cards,
+        isGodPack: isGodPackMode,
+        topHit: topHit
+      };
+      setPackSequenceCount(prev => prev + 1);
+      setRecentPackHistory(prev => [packHistoryItem, ...prev].slice(0, 50));
+
+      // Record in Recent Pulls Session Log
+      const packTopHits = cards.filter(c => ['SCR', 'SEC', 'SR', 'LR', 'PI', 'LRe', 'UAR', 'UR', 'DiR', 'LRP', 'SRP'].includes(c.rarity) || c.type === 'PIECE');
+      const newEntry: RecentPullEntry = {
+        id: `pull-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        mode: 'pack',
+        setName: selectedSet.name,
+        setCode: selectedSet.code,
+        setCoverImage: selectedSet.coverImage,
+        isGodPack: isGodPackMode,
+        cards: cards,
+        topHits: packTopHits,
+        totalCount: cards.length
+      };
+      setRecentPulls(prev => [newEntry, ...prev].slice(0, 40));
+      return;
+    }
 
     playSound.packTear();
     setPackState('tearing');
-
-    const cards = openBoosterPack(selectedSet, undefined, isGodPackMode);
-    setOpenedCards(cards);
     setFlippedCards(Array(cards.length).fill(false));
 
     // Allow 1.3s for the dramatic foil peeling and card emerging animation
@@ -341,7 +396,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
         topHit: topHit
       };
       setPackSequenceCount(prev => prev + 1);
-      setRecentPackHistory(prev => [packHistoryItem, ...prev].slice(0, 10));
+      setRecentPackHistory(prev => [packHistoryItem, ...prev].slice(0, 50));
 
       // Record in Recent Pulls Session Log
       const packTopHits = cards.filter(c => ['SCR', 'SEC', 'SR', 'LR', 'PI', 'LRe', 'UAR', 'UR', 'DiR', 'LRP', 'SRP'].includes(c.rarity) || c.type === 'PIECE');
@@ -359,6 +414,65 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
       };
       setRecentPulls(prev => [newEntry, ...prev].slice(0, 40));
     }, 1300);
+  };
+
+  // Rapid Batch Opener for fast statistics gathering
+  const handleQuickOpenBatch = (packCount: number = 10) => {
+    if (selectedSet.cards.length === 0) return;
+    playSound.cardFlip();
+
+    const allBatchCards: WixossCard[] = [];
+    const newHistoryItems: RecentPackHistoryEntry[] = [];
+
+    for (let i = 0; i < packCount; i++) {
+      const pCards = openBoosterPack(selectedSet, undefined, isGodPackMode);
+      allBatchCards.push(...pCards);
+
+      const topHit = getTopHitFromCards(pCards);
+      newHistoryItems.push({
+        id: `pack-history-${Date.now()}-${i}-${Math.random().toString(36).substring(2, 6)}`,
+        packNumber: packSequenceCount + i,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        set: selectedSet,
+        cards: pCards,
+        isGodPack: isGodPackMode,
+        topHit: topHit
+      });
+    }
+
+    setPackSequenceCount(prev => prev + packCount);
+    setRecentPackHistory(prev => [...newHistoryItems.reverse(), ...prev].slice(0, 50));
+
+    // Show the last pack's cards in the active view
+    const lastPackCards = allBatchCards.slice(-selectedSet.cardsPerPack);
+    setOpenedCards(lastPackCards);
+    setFlippedCards(Array(lastPackCards.length).fill(true));
+    setPackState('opened');
+
+    // Register all cards in collection
+    onCardsOpened(allBatchCards, 0);
+
+    // Record in Recent Pulls Session Log
+    const batchTopHits = allBatchCards.filter(c => ['SCR', 'SEC', 'SR', 'LR', 'PI', 'LRe', 'UAR', 'UR', 'DiR', 'LRP', 'SRP'].includes(c.rarity) || c.type === 'PIECE');
+    const newEntry: RecentPullEntry = {
+      id: `pull-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      mode: 'pack',
+      setName: selectedSet.name,
+      setCode: selectedSet.code,
+      setCoverImage: selectedSet.coverImage,
+      isGodPack: isGodPackMode,
+      cards: allBatchCards,
+      topHits: batchTopHits,
+      totalCount: allBatchCards.length
+    };
+    setRecentPulls(prev => [newEntry, ...prev].slice(0, 40));
+
+    if (isGodPackMode) {
+      playSound.godPackFanfare();
+    } else {
+      playSound.rareChime();
+    }
   };
 
   const handleFlipCard = (index: number) => {
@@ -513,7 +627,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
         });
         setPackSequenceCount(prev => prev + packIdx);
       }
-      setRecentPackHistory(prev => [...newPackHistoryItems.reverse(), ...prev].slice(0, 10));
+      setRecentPackHistory(prev => [...newPackHistoryItems.reverse(), ...prev].slice(0, 50));
 
       // Record in Recent Pulls Session Log
       const newEntry: RecentPullEntry = {
@@ -547,10 +661,39 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
       } else {
         playSound.rareChime();
       }
-    }, 600);
+    }, isQuickOpen ? 80 : 600);
   };
 
   const allFlipped = flippedCards.length > 0 && flippedCards.every(f => f);
+
+  // Keyboard shortcut listener: Space or Enter to rapidly open packs
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName) || isSetModalOpen) {
+        return;
+      }
+
+      if (e.code === 'Space' || e.code === 'Enter') {
+        if (openMode === 'pack') {
+          e.preventDefault();
+          if (packState === 'sealed') {
+            handleTearOpen();
+          } else if (packState === 'opened') {
+            if (isQuickOpen) {
+              handleTearOpen(true);
+            } else if (!allFlipped) {
+              handleRevealAll();
+            } else {
+              handleResetPack();
+            }
+          }
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [openMode, packState, isQuickOpen, isSetModalOpen, allFlipped, selectedSet, isGodPackMode]);
 
   const totalRecentCards = recentPulls.reduce((sum, p) => sum + p.totalCount, 0);
   const totalRecentHits = recentPulls.reduce((sum, p) => sum + p.topHits.length, 0);
@@ -718,93 +861,176 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
         </div>
       )}
 
-      {/* GOD PACK MODE TESTING TOGGLE BANNER */}
-      <div
-        id="god-pack-banner"
-        className={`w-full p-3.5 rounded-2xl border transition-all duration-300 flex flex-col sm:flex-row items-center justify-between gap-4 ${
-          isGodPackMode
-            ? 'bg-amber-950/20 border-amber-400/50 shadow-md'
-            : 'bg-[#131318] border-white/[0.08]'
-        }`}
-      >
-        <div className="flex items-center space-x-3">
-          <div
-            className={`p-2 rounded-xl border transition-all ${
-              isGodPackMode
-                ? 'bg-amber-500/20 border-amber-400/50 text-amber-300'
-                : 'bg-white/[0.04] border-white/[0.08] text-white/40'
-            }`}
-          >
-            <Crown className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="flex items-center space-x-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-white">
-                God Pack Simulator Mode
-              </span>
-              {isGodPackMode ? (
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-amber-300" /> ACTIVE
-                </span>
-              ) : (
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.04] text-white/40 border border-white/[0.08]">
-                  Standard Mode
-                </span>
-              )}
+      {/* SIMULATOR QUICK CONTROLS: QUICK OPEN & GOD PACK MODE */}
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {/* QUICK OPEN TOGGLE BANNER */}
+        <div
+          id="quick-open-banner"
+          className={`p-3.5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 ${
+            isQuickOpen
+              ? 'bg-cyan-950/30 border-cyan-400/60 shadow-lg shadow-cyan-950/40 ring-1 ring-cyan-400/30'
+              : 'bg-[#131318] border-white/[0.08]'
+          }`}
+        >
+          <div className="flex items-center space-x-3 min-w-0">
+            <div
+              className={`p-2.5 rounded-xl border transition-all shrink-0 ${
+                isQuickOpen
+                  ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
+                  : 'bg-white/[0.04] border-white/[0.08] text-white/40'
+              }`}
+            >
+              <Zap className={`w-4 h-4 ${isQuickOpen ? 'fill-cyan-300 text-cyan-300 animate-pulse' : ''}`} />
             </div>
-            <p className="text-[11px] text-white/60 mt-0.5">
-              {isGodPackMode
-                ? 'Guaranteed 100% High-Rarity Holo Foil hits (UR, UAR, SCR, DiR, LRe, LR, SR, PI) in all pack slots.'
-                : 'Simulates genuine official Takara Tomy pack drop rates. Toggle ON for 100% rare foil tests.'}
-            </p>
+            <div className="min-w-0">
+              <div className="flex items-center space-x-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-white">
+                  Quick Open Mode
+                </span>
+                {isQuickOpen ? (
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 flex items-center gap-1">
+                    <Zap className="w-2.5 h-2.5 fill-cyan-300 text-cyan-300" /> FAST
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.04] text-white/40 border border-white/[0.08]">
+                    Animations ON
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-white/60 mt-0.5 truncate">
+                {isQuickOpen
+                  ? 'Peeling animation skipped. Instant opening & fast statistics gathering.'
+                  : 'Skip foil peeling animation to rapidly open packs for statistics.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-2.5 shrink-0">
+            {openMode === 'pack' && (
+              <button
+                type="button"
+                onClick={() => handleQuickOpenBatch(10)}
+                disabled={selectedSet.cards.length === 0}
+                className="px-2 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 hover:border-cyan-400/60 text-cyan-300 text-[10px] font-mono font-bold flex items-center gap-1 transition-all active:scale-95 disabled:opacity-40"
+                title="Rapidly roll 10 packs instantly for fast statistics"
+              >
+                <FastForward className="w-3 h-3 text-cyan-400" />
+                <span>x10</span>
+              </button>
+            )}
+            <button
+              id="quick-open-mode-toggle"
+              type="button"
+              role="switch"
+              aria-checked={isQuickOpen}
+              onClick={toggleQuickOpen}
+              className={`relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 transition-colors duration-200 ease-in-out focus:outline-none ${
+                isQuickOpen
+                  ? 'bg-cyan-500 border-cyan-400'
+                  : 'bg-zinc-800 border-white/20'
+              }`}
+              title="Toggle Quick Open mode"
+            >
+              <span
+                className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out mt-[2px] ml-[2px] flex items-center justify-center ${
+                  isQuickOpen ? 'translate-x-6 bg-cyan-50' : 'translate-x-0'
+                }`}
+              >
+                {isQuickOpen ? <Zap className="w-2.5 h-2.5 text-cyan-600 fill-cyan-500" /> : null}
+              </span>
+            </button>
           </div>
         </div>
 
-        <div className="flex items-center space-x-3 shrink-0">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-white/60 font-bold">
-            {isGodPackMode ? <span className="text-amber-300">GOD PACK ON</span> : 'STANDARD'}
-          </span>
-          <button
-            id="god-pack-mode-toggle"
-            type="button"
-            role="switch"
-            aria-checked={isGodPackMode}
-            onClick={() => {
-              const nextState = !isGodPackMode;
-              setIsGodPackMode(nextState);
-              if (nextState) {
-                playSound.godPackFanfare();
-                confetti({
-                  particleCount: 50,
-                  spread: 60,
-                  origin: { y: 0.3 },
-                  colors: ['#fbbf24', '#f59e0b', '#ec4899', '#ffffff']
-                });
-              } else {
-                playSound.click();
-              }
-            }}
-            className={`relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 transition-colors duration-200 ease-in-out focus:outline-none ${
-              isGodPackMode
-                ? 'bg-amber-500 border-amber-400'
-                : 'bg-zinc-800 border-white/20'
-            }`}
-          >
-            <span
-              className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out mt-[2px] ml-[2px] flex items-center justify-center ${
-                isGodPackMode ? 'translate-x-6 bg-amber-50' : 'translate-x-0'
+        {/* GOD PACK MODE TESTING TOGGLE BANNER */}
+        <div
+          id="god-pack-banner"
+          className={`p-3.5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 ${
+            isGodPackMode
+              ? 'bg-amber-950/25 border-amber-400/60 shadow-lg shadow-amber-950/40 ring-1 ring-amber-400/30'
+              : 'bg-[#131318] border-white/[0.08]'
+          }`}
+        >
+          <div className="flex items-center space-x-3 min-w-0">
+            <div
+              className={`p-2.5 rounded-xl border transition-all shrink-0 ${
+                isGodPackMode
+                  ? 'bg-amber-500/20 border-amber-400/50 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
+                  : 'bg-white/[0.04] border-white/[0.08] text-white/40'
               }`}
             >
-              {isGodPackMode ? <Flame className="w-2.5 h-2.5 text-amber-600 fill-amber-500" /> : null}
+              <Crown className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center space-x-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-white">
+                  God Pack Mode
+                </span>
+                {isGodPackMode ? (
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 flex items-center gap-1">
+                    <Sparkles className="w-3 h-3 text-amber-300" /> ACTIVE
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.04] text-white/40 border border-white/[0.08]">
+                    Standard Mode
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-white/60 mt-0.5 truncate">
+                {isGodPackMode
+                  ? 'Guaranteed 100% High-Rarity Holo Foil hits in all slots.'
+                  : 'Simulates genuine Takara Tomy official drop rates.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-3 shrink-0">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-white/60 font-bold hidden sm:inline">
+              {isGodPackMode ? <span className="text-amber-300">GOD PACK ON</span> : 'OFF'}
             </span>
-          </button>
+            <button
+              id="god-pack-mode-toggle"
+              type="button"
+              role="switch"
+              aria-checked={isGodPackMode}
+              onClick={() => {
+                const nextState = !isGodPackMode;
+                setIsGodPackMode(nextState);
+                if (nextState) {
+                  playSound.godPackFanfare();
+                  confetti({
+                    particleCount: 50,
+                    spread: 60,
+                    origin: { y: 0.3 },
+                    colors: ['#fbbf24', '#f59e0b', '#ec4899', '#ffffff']
+                  });
+                } else {
+                  playSound.click();
+                }
+              }}
+              className={`relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 transition-colors duration-200 ease-in-out focus:outline-none ${
+                isGodPackMode
+                  ? 'bg-amber-500 border-amber-400'
+                  : 'bg-zinc-800 border-white/20'
+              }`}
+            >
+              <span
+                className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out mt-[2px] ml-[2px] flex items-center justify-center ${
+                  isGodPackMode ? 'translate-x-6 bg-amber-50' : 'translate-x-0'
+                }`}
+              >
+                {isGodPackMode ? <Flame className="w-2.5 h-2.5 text-amber-600 fill-amber-500" /> : null}
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
       {/* BOOSTER SET SELECTION MODAL */}
       {isSetModalOpen && (() => {
-        // Calculate filtered sets and counts
+        // Calculate filtered sets and counts (omit standalone sets without pack)
         const allFilteredSets = WIXOSS_BOOSTER_SETS.filter(set => {
+          if (set.hasPack === false) return false;
           const matchesEra = selectedModalEra === 'all' || set.era === selectedModalEra;
           const matchesRarity = checkSetHasRarity(set, selectedRarityFilter);
           const matchesQuery = checkSetMatchesSearch(set, setSearchQuery);
@@ -874,8 +1100,8 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                   >
                     {SET_RARITY_FILTER_OPTIONS.map(opt => {
                       const count = opt.value === 'all'
-                        ? WIXOSS_BOOSTER_SETS.length
-                        : WIXOSS_BOOSTER_SETS.filter(s => checkSetHasRarity(s, opt.value)).length;
+                        ? WIXOSS_BOOSTER_SETS.filter(s => s.hasPack !== false).length
+                        : WIXOSS_BOOSTER_SETS.filter(s => s.hasPack !== false && checkSetHasRarity(s, opt.value)).length;
                       return (
                         <option key={opt.value} value={opt.value} className="bg-[#141418] text-white">
                           {opt.label} ({count} {count === 1 ? 'Set' : 'Sets'})
@@ -901,11 +1127,11 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                         : 'bg-white/[0.04] text-white/60 hover:text-white hover:bg-white/[0.08]'
                     }`}
                   >
-                    All Format ({WIXOSS_BOOSTER_SETS.filter(s => checkSetHasRarity(s, selectedRarityFilter) && checkSetMatchesSearch(s, setSearchQuery)).length})
+                    All Format ({WIXOSS_BOOSTER_SETS.filter(s => s.hasPack !== false && checkSetHasRarity(s, selectedRarityFilter) && checkSetMatchesSearch(s, setSearchQuery)).length})
                   </button>
                   {BOOSTER_ERAS.map(era => {
                     const count = WIXOSS_BOOSTER_SETS.filter(
-                      s => s.era === era && checkSetHasRarity(s, selectedRarityFilter) && checkSetMatchesSearch(s, setSearchQuery)
+                      s => s.hasPack !== false && s.era === era && checkSetHasRarity(s, selectedRarityFilter) && checkSetMatchesSearch(s, setSearchQuery)
                     ).length;
                     return (
                       <button
@@ -974,7 +1200,8 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                     .filter(era => selectedModalEra === 'all' || selectedModalEra === era)
                     .map(era => {
                       const eraSets = WIXOSS_BOOSTER_SETS.filter(
-                        s => s.era === era && 
+                        s => s.hasPack !== false &&
+                             s.era === era && 
                              checkSetHasRarity(s, selectedRarityFilter) && 
                              checkSetMatchesSearch(s, setSearchQuery)
                       );
@@ -1092,7 +1319,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               {/* MODAL FOOTER */}
               <div className="p-4 border-t border-white/[0.08] bg-[#0D0D11] flex items-center justify-between">
                 <span className="text-xs text-white/50 font-mono">
-                  Showing <strong className="text-white">{allFilteredSets.length}</strong> of {WIXOSS_BOOSTER_SETS.length} Sets
+                  Showing <strong className="text-white">{allFilteredSets.length}</strong> of {WIXOSS_BOOSTER_SETS.filter(s => s.hasPack !== false).length} Sets
                 </span>
                 <button
                   onClick={() => setIsSetModalOpen(false)}
@@ -1201,33 +1428,54 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                 </div>
               </div>
 
-              <button
-                onClick={handleTearOpen}
-                disabled={selectedSet.cards.length === 0}
-                className={`w-full max-w-[440px] py-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.3em] flex items-center justify-center space-x-2 transition-all transform ${
-                  selectedSet.cards.length === 0
-                    ? 'bg-slate-800/80 border border-white/10 text-white/40 cursor-not-allowed'
-                    : 'hover:scale-[1.02] active:scale-95 shadow-lg ' + (
-                        isGodPackMode
-                          ? 'bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black shadow-[0_0_35px_rgba(245,158,11,0.5)] border border-amber-200/50'
-                          : 'bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white shadow-[0_0_25px_rgba(217,70,239,0.4)]'
-                      )
-                }`}
-              >
-                {selectedSet.cards.length === 0 ? (
-                  <span>BOOSTER PACK REGISTERED (0 CARDS)</span>
-                ) : isGodPackMode ? (
-                  <>
-                    <Crown className="w-4 h-4 text-slate-950 animate-bounce" />
-                    <span>★ TEAR GOD PACK (100% HITS) ★</span>
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="w-4 h-4 text-white animate-spin" />
-                    <span>Tear & Peel 1 Pack (FREE)</span>
-                  </>
+              <div className="w-full max-w-[440px] flex flex-col items-center gap-2">
+                <button
+                  onClick={() => handleTearOpen()}
+                  disabled={selectedSet.cards.length === 0}
+                  className={`w-full py-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.3em] flex items-center justify-center space-x-2 transition-all transform ${
+                    selectedSet.cards.length === 0
+                      ? 'bg-slate-800/80 border border-white/10 text-white/40 cursor-not-allowed'
+                      : 'hover:scale-[1.02] active:scale-95 shadow-lg ' + (
+                          isGodPackMode
+                            ? 'bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black shadow-[0_0_35px_rgba(245,158,11,0.5)] border border-amber-200/50'
+                            : isQuickOpen
+                            ? 'bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-[0_0_25px_rgba(6,182,212,0.4)] border border-cyan-400/40'
+                            : 'bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white shadow-[0_0_25px_rgba(217,70,239,0.4)]'
+                        )
+                  }`}
+                  title={isQuickOpen ? "Open pack instantly (skips peeling animation) [Space/Enter]" : "Tear and peel pack"}
+                >
+                  {selectedSet.cards.length === 0 ? (
+                    <span>BOOSTER PACK REGISTERED (0 CARDS)</span>
+                  ) : isGodPackMode ? (
+                    <>
+                      <Crown className="w-4 h-4 text-slate-950 animate-bounce" />
+                      <span>★ {isQuickOpen ? 'QUICK OPEN GOD PACK' : 'TEAR GOD PACK'} (100% HITS) ★</span>
+                    </>
+                  ) : isQuickOpen ? (
+                    <>
+                      <Zap className="w-4 h-4 text-cyan-200 fill-cyan-300 animate-pulse" />
+                      <span>Quick Open 1 Pack (Instant)</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4 text-white animate-spin" />
+                      <span>Tear & Peel 1 Pack (FREE)</span>
+                    </>
+                  )}
+                </button>
+
+                {isQuickOpen && selectedSet.cards.length > 0 && (
+                  <button
+                    onClick={() => handleQuickOpenBatch(10)}
+                    className="w-full py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-400/30 text-cyan-300 hover:text-cyan-200 transition-all active:scale-95 shadow-sm"
+                    title="Instantly roll and add 10 packs to statistics"
+                  >
+                    <FastForward className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Quick Open 10 Packs (Batch Roll)</span>
+                  </button>
                 )}
-              </button>
+              </div>
             </div>
           )}
 
@@ -1345,35 +1593,71 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               )}
 
               <div className="w-full flex flex-wrap items-center justify-between gap-4 bg-[#141418] p-4 rounded-xl border border-white/10 shadow-xl">
-                <div className="flex items-center space-x-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     onClick={handleRevealAll}
                     disabled={allFlipped}
-                    className="px-5 py-2.5 rounded bg-white/5 hover:bg-white/10 border border-white/10 disabled:opacity-40 text-white font-bold text-xs uppercase tracking-widest flex items-center space-x-1.5 transition-all"
+                    className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 disabled:opacity-40 text-white font-bold text-xs uppercase tracking-widest flex items-center space-x-1.5 transition-all"
                   >
                     <Eye className="w-4 h-4" />
                     <span>Reveal All</span>
                   </button>
 
                   <button
-                    onClick={handleResetPack}
-                    className={`px-6 py-2.5 rounded font-bold text-xs uppercase tracking-widest flex items-center space-x-1.5 shadow-lg transition-all ${
+                    id="open-next-pack-btn"
+                    onClick={() => {
+                      if (isQuickOpen) {
+                        handleTearOpen(true);
+                      } else {
+                        handleResetPack();
+                      }
+                    }}
+                    className={`px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest flex items-center space-x-1.5 shadow-lg transition-all active:scale-95 ${
                       isGodPackMode
                         ? 'bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 shadow-amber-900/30'
+                        : isQuickOpen
+                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-cyan-900/30 border border-cyan-400/40'
                         : 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white shadow-fuchsia-900/20'
                     }`}
+                    title={isQuickOpen ? "Open next pack instantly [Space/Enter]" : "Tear next pack"}
                   >
-                    <RefreshCw className="w-4 h-4" />
-                    <span>{isGodPackMode ? 'Tear Next God Pack' : 'Tear Next Pack'}</span>
+                    {isQuickOpen ? <Zap className="w-4 h-4 text-cyan-200 fill-cyan-300" /> : <RefreshCw className="w-4 h-4" />}
+                    <span>
+                      {isGodPackMode
+                        ? (isQuickOpen ? 'Instant Next God Pack' : 'Tear Next God Pack')
+                        : (isQuickOpen ? 'Quick Open Next Pack' : 'Tear Next Pack')}
+                    </span>
                   </button>
+
+                  {isQuickOpen && (
+                    <>
+                      <button
+                        onClick={() => handleQuickOpenBatch(10)}
+                        className="px-3.5 py-2.5 rounded-xl bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-400/30 text-cyan-300 hover:text-cyan-200 text-xs font-mono font-bold flex items-center space-x-1 transition-all active:scale-95 shadow-sm"
+                        title="Instantly roll and add 10 packs to statistics"
+                      >
+                        <FastForward className="w-3.5 h-3.5" />
+                        <span>+10 Packs</span>
+                      </button>
+
+                      <button
+                        onClick={handleResetPack}
+                        className="px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-white/60 hover:text-white text-xs font-mono transition-all flex items-center space-x-1"
+                        title="Return to sealed pack preview"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Sealed</span>
+                      </button>
+                    </>
+                  )}
 
                   {onNavigateToCollection && (
                     <button
                       onClick={onNavigateToCollection}
-                      className="px-4 py-2.5 rounded bg-white/[0.06] hover:bg-white/15 border border-white/15 text-white/90 hover:text-white font-bold text-xs uppercase tracking-widest flex items-center space-x-1.5 transition-all shadow"
+                      className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/15 text-white/90 hover:text-white font-bold text-xs uppercase tracking-widest flex items-center space-x-1.5 transition-all shadow"
                     >
                       <BookOpen className="w-4 h-4 text-fuchsia-400" />
-                      <span>View in Collection</span>
+                      <span>Collection</span>
                     </button>
                   )}
                 </div>
@@ -1608,7 +1892,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               </h3>
               <p className="text-xs text-white/50 mt-1">
                 {isGodPackMode
-                  ? '👑 God Pack Mode Active: Generating 100% Super Rare and Ultra Rare foils across all packs in this simulation.'
+                  ? 'God Pack Mode Active: Generating 100% Super Rare and Ultra Rare foils across all packs in this simulation.'
                   : `Instantly roll authentic WIXOSS ${selectedSet.era} pack distribution, verify ${caseBoxCount}-box case ratios (${totalCasePacks} packs), and collect all cards into your binder.`}
               </p>
             </div>
@@ -1654,7 +1938,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                   isGodPackMode ? 'text-amber-300' : 'text-fuchsia-300'
                 }`}
               >
-                {isGodPackMode ? '👑 Simulating 100% God Pack Rolls & Rarity Drops...' : 'Simulating Pack Rolls & Rarity Drops...'}
+                {isGodPackMode ? 'Simulating 100% God Pack Rolls & Rarity Drops...' : 'Simulating Pack Rolls & Rarity Drops...'}
               </p>
             </div>
           )}
@@ -1749,311 +2033,12 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
         );
       })()}
 
-      {/* RECENT PACK HISTORY (LAST 10 PACKS SCROLLABLE SECTION) */}
-      <div id="recent-pack-history-section" className="w-full max-w-5xl bg-[#141418] rounded-2xl border border-white/10 p-5 sm:p-6 shadow-2xl space-y-4">
-        {/* SECTION HEADER */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-500/20 to-indigo-500/20 border border-fuchsia-500/30 flex items-center justify-center text-fuchsia-400 shrink-0 shadow-inner">
-              <Package className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h3 className="text-base font-bold uppercase tracking-wider text-white">Recent Pack History</h3>
-                <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] font-bold font-mono border border-indigo-500/30">
-                  {recentPackHistory.length === 0 ? '0/10 Packs' : `${recentPackHistory.length}/10 Stored`}
-                </span>
-                <span className="hidden sm:inline-flex text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-white/5 text-white/50 border border-white/10">
-                  Last 10 Packs
-                </span>
-              </div>
-              <p className="text-xs text-white/50">
-                Scroll through your last 10 opened booster packs. Click cards or pack cards to inspect your pulls in detail.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-2 self-start sm:self-auto">
-            {/* SCROLL BUTTONS */}
-            {recentPackHistory.length > 0 && (
-              <div className="flex items-center space-x-1">
-                <button
-                  type="button"
-                  onClick={() => scrollPackHistory('left')}
-                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition-colors"
-                  title="Scroll left"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollPackHistory('right')}
-                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition-colors"
-                  title="Scroll right"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            )}
-
-            {/* CLEAR BUTTON */}
-            {recentPackHistory.length > 0 && (
-              <button
-                type="button"
-                onClick={handleClearPackHistory}
-                className="px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 text-xs font-bold flex items-center space-x-1 transition-all"
-                title="Clear recent pack history"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Clear Packs</span>
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* SCROLLABLE LIST OF PACKS */}
-        {recentPackHistory.length === 0 ? (
-          <div className="py-8 px-4 text-center rounded-xl bg-white/[0.02] border border-dashed border-white/10 space-y-2">
-            <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-white/30">
-              <Package className="w-5 h-5" />
-            </div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">No Recent Packs Opened Yet</h4>
-            <p className="text-[11px] text-white/40 max-w-sm mx-auto">
-              Tear open a booster pack above to start logging your last 10 packs here for quick review.
-            </p>
-          </div>
-        ) : (
-          <div
-            ref={packHistoryScrollRef}
-            className="flex gap-4 overflow-x-auto pb-2 pt-1 no-scrollbar scroll-smooth snap-x"
-          >
-            {recentPackHistory.map((pack) => {
-              const hasUltra = pack.cards.some(c => ['UR', 'SEC', 'SCR', 'UAR', 'DiR', 'LRP'].includes(c.rarity));
-
-              return (
-                <div
-                  key={pack.id}
-                  className={`snap-start shrink-0 w-[295px] sm:w-[330px] rounded-xl border p-3.5 flex flex-col justify-between space-y-3 transition-all ${
-                    pack.isGodPack
-                      ? 'bg-gradient-to-b from-amber-950/20 via-[#111115] to-[#0E0E12] border-amber-500/35 shadow-[0_0_15px_rgba(245,158,11,0.06)]'
-                      : hasUltra
-                      ? 'bg-gradient-to-b from-fuchsia-950/20 via-[#111115] to-[#0E0E12] border-fuchsia-500/30'
-                      : 'bg-[#0E0E12] border-white/[0.08] hover:border-white/20'
-                  }`}
-                >
-                  {/* PACK HEADER ROW */}
-                  <div className="flex items-center justify-between gap-1.5">
-                    <div className="flex items-center space-x-1.5">
-                      <span className="px-2 py-0.5 rounded bg-fuchsia-500/20 border border-fuchsia-500/30 text-fuchsia-300 text-[10px] font-mono font-bold">
-                        Pack #{pack.packNumber}
-                      </span>
-                      {pack.isGodPack && (
-                        <span className="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[9px] font-mono font-black flex items-center gap-0.5">
-                          <Crown className="w-2.5 h-2.5 text-amber-400" />
-                          <span>GOD</span>
-                        </span>
-                      )}
-                      <span className="text-[10px] font-mono font-bold text-white/80">
-                        [{pack.set.code}]
-                      </span>
-                    </div>
-
-                    <div className="flex items-center space-x-1 text-[10px] font-mono text-white/40">
-                      <Clock className="w-3 h-3" />
-                      <span>{pack.timestamp}</span>
-                    </div>
-                  </div>
-
-                  {/* SET NAME & TOP HIT BANNER */}
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      {pack.set.coverImage && (
-                        <img
-                          src={pack.set.coverImage}
-                          alt={pack.set.name}
-                          referrerPolicy="no-referrer"
-                          className="w-4 h-7 aspect-[505/1007] object-cover rounded border border-white/10 shrink-0"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = getPackCoverArtPlaceholder(pack.set);
-                          }}
-                        />
-                      )}
-                      <div className="text-[11px] font-medium text-white/70 truncate">
-                        {pack.set.name}
-                      </div>
-                    </div>
-                    {pack.topHit && (
-                      <div className="flex items-center justify-between px-2 py-1 rounded bg-white/[0.03] border border-white/[0.06] text-[10px]">
-                        <span className="text-white/50 uppercase tracking-wider font-mono text-[9px] flex items-center gap-1">
-                          <Sparkle className="w-2.5 h-2.5 text-amber-400" />
-                          <span>Best Pull:</span>
-                        </span>
-                        <div className="flex items-center space-x-1 font-mono font-bold truncate max-w-[170px]">
-                          <span
-                            className={`px-1 py-0.2 rounded text-[9px] ${
-                              ['UR', 'SEC', 'SCR', 'UAR', 'DiR', 'LRP'].includes(pack.topHit.rarity)
-                                ? 'bg-amber-500/20 text-amber-300'
-                                : ['SR', 'LR', 'PI', 'LRe'].includes(pack.topHit.rarity)
-                                ? 'bg-fuchsia-500/20 text-fuchsia-300'
-                                : 'bg-white/10 text-white/70'
-                            }`}
-                          >
-                            {pack.topHit.rarity}
-                          </span>
-                          <span className="text-white truncate">{pack.topHit.name}</span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* 8 CARDS MINI GRID (4x2) */}
-                  <div className="grid grid-cols-4 gap-1.5 pt-1">
-                    {pack.cards.map((card, cIdx) => {
-                      const isHighRare = ['UR', 'SEC', 'SCR', 'UAR', 'DiR', 'LRP', 'SR', 'LR', 'PI', 'LRe'].includes(card.rarity);
-                      return (
-                        <div
-                          key={`${pack.id}-card-${card.id}-${cIdx}`}
-                          onClick={() => {
-                            playSound.click();
-                            onOpenCardDetails(card);
-                          }}
-                          className="group/card relative cursor-pointer flex flex-col items-center"
-                          title={`${card.name} (${card.code}) - Click to inspect`}
-                        >
-                          <div className="w-full aspect-[5/7] rounded overflow-hidden border border-white/10 group-hover/card:border-fuchsia-400 group-hover/card:scale-105 transition-all bg-[#09090C] relative shadow-sm">
-                            <img
-                              src={getWikiCardImageUrl(card)}
-                              alt={card.name}
-                              referrerPolicy="no-referrer"
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).src = getCardArtPlaceholder(card);
-                              }}
-                            />
-                            {isHighRare && (
-                              <div className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_4px_#fbbf24]" />
-                            )}
-                          </div>
-                          <span
-                            className={`mt-0.5 text-[8px] font-mono font-bold leading-none ${
-                              ['UR', 'SEC', 'SCR', 'UAR'].includes(card.rarity)
-                                ? 'text-amber-300'
-                                : ['SR', 'LR', 'PI'].includes(card.rarity)
-                                ? 'text-fuchsia-300'
-                                : 'text-white/40'
-                            }`}
-                          >
-                            {card.rarity}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* REVISIT PACK BUTTON */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playSound.click();
-                      setSelectedPackHistoryEntry(pack);
-                    }}
-                    className="w-full py-1.5 px-2.5 rounded-lg bg-white/[0.04] hover:bg-fuchsia-500/15 border border-white/[0.06] hover:border-fuchsia-500/30 text-white/70 hover:text-white text-[11px] font-bold flex items-center justify-center space-x-1.5 transition-all"
-                  >
-                    <Eye className="w-3 h-3 text-fuchsia-400" />
-                    <span>Revisit This Pack</span>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* REVISIT PACK MODAL (ALL 8 CARDS DETAILED VIEW) */}
-      {selectedPackHistoryEntry && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="bg-[#131318] border border-white/[0.08] rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl">
-            {/* MODAL HEADER */}
-            <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#0D0D11]">
-              <div className="flex items-center space-x-3">
-                <div className="p-2 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400">
-                  <Package className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="flex items-center space-x-2">
-                    <h3 className="text-base font-bold text-white uppercase tracking-wide">
-                      Pack #{selectedPackHistoryEntry.packNumber} Revisit
-                    </h3>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/25">
-                      {selectedPackHistoryEntry.set.code}
-                    </span>
-                    {selectedPackHistoryEntry.isGodPack && (
-                      <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-mono font-black flex items-center gap-1">
-                        <Crown className="w-3 h-3 text-amber-400" />
-                        <span>GOD PACK</span>
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs text-white/50">
-                    {selectedPackHistoryEntry.set.name} • Opened at {selectedPackHistoryEntry.timestamp} (8 Cards)
-                  </p>
-                </div>
-              </div>
-
-              <button
-                onClick={() => {
-                  playSound.click();
-                  setSelectedPackHistoryEntry(null);
-                }}
-                className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-white/70 hover:text-white transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* MODAL CARDS GRID */}
-            <div className="p-4 sm:p-6 overflow-y-auto max-h-[70vh] space-y-4">
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-3 justify-items-center">
-                {selectedPackHistoryEntry.cards.map((card, idx) => (
-                  <div
-                    key={`modal-${selectedPackHistoryEntry.id}-${card.id}-${idx}`}
-                    className="flex flex-col items-center group cursor-pointer"
-                    onClick={() => {
-                      playSound.click();
-                      onOpenCardDetails(card);
-                    }}
-                  >
-                    <div className="transform transition-transform group-hover:scale-105">
-                      <HoloCard
-                        card={card}
-                        isFlipped={true}
-                        size="sm"
-                      />
-                    </div>
-                    <div className="mt-1.5 text-center w-full">
-                      <span
-                        className={`inline-block text-[9px] font-mono font-bold px-1.5 py-0.2 rounded ${
-                          ['UR', 'SEC', 'SCR', 'UAR', 'DiR', 'LRP'].includes(card.rarity)
-                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                            : ['SR', 'LR', 'PI', 'LRe'].includes(card.rarity)
-                            ? 'bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30'
-                            : 'text-white/50 bg-white/5'
-                        }`}
-                      >
-                        {card.rarity}
-                      </span>
-                      <span className="block text-[9px] font-mono text-white/70 truncate mt-0.5 max-w-[90px]">
-                        {card.name}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* RECENT PACK HISTORY COMPONENT (LAST 50 PACKS WITH IMMEDIATE LUCK STREAK) */}
+      <RecentPackHistory
+        history={recentPackHistory}
+        onClearHistory={handleClearPackHistory}
+        onOpenCardDetails={onOpenCardDetails}
+      />
 
       {/* RECENT PULLS LOG (SESSION HISTORY) */}
       <div className="w-full max-w-5xl bg-[#141418] rounded-2xl border border-white/10 p-5 sm:p-6 shadow-2xl space-y-5">

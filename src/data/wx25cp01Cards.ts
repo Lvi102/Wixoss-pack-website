@@ -804,10 +804,10 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
     color: 'Black',
     rarity: 'SR',
     level: 3,
-    power: 8000,
+    power: 12000,
     signiClass: 'Blue Archive',
-    ability: '[Auto]: When this SIGNI attacks, if you have [Bond] with Aru, target 1 SIGNI on your opponent\'s field; it gets -8000 power until end of turn.\n[Enter] Black(1): Put 2 target SIGNI from your trash into your hand, then discard 1 card.',
-    lifeBurst: '[Life Burst]: Target 1 SIGNI on your opponent\'s field; it gets -10000 power until end of turn.',
+    ability: '[Auto] (Turn 1): When another <Blue Archive> SIGNI on your field attacks, put target up to three black <Blue Archive> SIGNI from your trash, and put them on the bottom of your deck in any order. Your opponent puts a number of cards from the top of their deck into the trash equal to twice the number of cards put into your deck this way.\n[Bond Auto]: When your opponent refreshes, [Ener Charge 1]',
+    lifeBurst: '[Life Burst]: Choose one. ① Target upped SIGNI on your opponent\'s field gets -15000 power until end of turn. ② Draw a card.',
     flavorText: '「ふふっ、完璧なハードボイルド潜入計画よ！」 ("Heheh, a flawless hard-boiled infiltration plan!")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: true,
@@ -816,16 +816,15 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
   {
     id: 'WX25-CP01-048',
     code: 'WX25-CP01-048',
-    name: 'Sorasaki Hina (Dress)',
+    name: 'Hina Sorasaki (Dress)',
     japaneseName: '空崎ヒナ(ドレス)',
     type: 'SIGNI',
     color: 'Black',
     rarity: 'SR',
     level: 3,
-    power: 8000,
+    power: 10000,
     signiClass: 'Blue Archive',
-    ability: '[Constant]: All of your Black SIGNI get +2000 power.\n[Auto]: When an opponent\'s SIGNI is vanished, you may pay Black(1). If you do, crush 1 of your opponent\'s Life Cloth.\n[Enter]: Target 1 SIGNI on your opponent\'s field gets -7000 power until end of turn.',
-    lifeBurst: '[Life Burst]: Vanish target opponent\'s SIGNI. Draw 1 card.',
+    ability: '[Action] Black(1) (Down): This SIGNI gain "[Auto]: At the beginning of your attack phase, if all SIGNI on your field are <Blue Archive> SIGNI, target SIGNI on your opponent\'s field, and it gets -15000 power until end of turn." until end of turn.\n[Bond Auto]: At the beginning of your attack phase, up this SIGNI.',
     flavorText: '「先生のためなら……このドレスでも戦える。」 ("If it is for Sensei... I can fight even in this dress.")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: true,
@@ -834,20 +833,19 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
   {
     id: 'WX25-CP01-049',
     code: 'WX25-CP01-049',
-    name: 'Ryuuge Kisaki',
-    japaneseName: '竜華キサキ',
+    name: 'Hanuma Makoto',
+    japaneseName: '羽沼マコト',
     type: 'SIGNI',
     color: 'Black',
     rarity: 'SR',
     level: 3,
-    power: 8000,
+    power: 10000,
     signiClass: 'Blue Archive',
-    ability: '[Enter]: Look at your opponent\'s hand. Choose 1 card from among them and discard it.\n[Action] Black(2), Down: Target 1 SIGNI on your opponent\'s field; it gets -12000 power until end of turn.',
-    lifeBurst: '[Life Burst]: Target 1 SIGNI on your opponent\'s field; it gets -12000 power until end of turn.',
-    flavorText: '「玄竜門門主、竜華キサキ。先生、よろしく頼む。」 ("Head of Genryumon, Ryuuge Kisaki. Sensei, I count on you.")',
+    ability: '[Auto]: At the beginning of your attack phase, you may put two <Blue Archive> cards from your Ener Zone into the trash. If you do, all SIGNI on the field get -1000 power for each SIGNI on the field until end of turn. (This includes both players\' SIGNI)\n[Action] (Turn 1) Put the top three cards of your deck into the trash: All other <Blue Archive> SIGNI on your field get +3000 power until end of turn.\n[Bond Enter] Black(1): Add target level two or less black SIGNI from your trash to your hand.',
+    flavorText: '「キヒヒッ！撃て！……あれ？ ぎゃ、逆？」 ("Kihihi! Shoot! ...Huh? Wh-which way?!")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: true,
-    wikiUrl: 'https://wixoss.fandom.com/wiki/Ryuuge_Kisaki'
+    wikiUrl: 'https://wixoss.fandom.com/wiki/Hanuma_Makoto'
   },
   {
     id: 'WX25-CP01-050',
@@ -1182,36 +1180,37 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
   {
     id: 'WX25-CP01-069',
     code: 'WX25-CP01-069',
-    name: 'Kiryuu Kikyou',
+    name: 'Kiryu Kiryukyo',
     japaneseName: '桐生キキョウ',
     type: 'SIGNI',
     color: 'Green',
-    rarity: 'R',
-    level: 2,
-    power: 5000,
+    rarity: 'SR',
+    level: 3,
+    power: 12000,
     signiClass: 'Blue Archive',
-    ability: '[Enter]: Put the top card of your deck into your Ener Zone.\n[Action] Green(1): 1 of your Green SIGNI gets +3000 power until end of turn.',
+    ability: '[Auto]: At the beginning of your attack phase, if all SIGNI on your field are <Blue Archive> SIGNI, [Ener Charge 1].\n[Auto]: At the beginning of your attack phase, target other green <Blue Archive> SIGNI on your field, and it gets +5000 power and gain, "[Constant]: This SIGNI cannot newly gain abilities by your opponent\'s effects." until end of turn.\n[Bond Auto] (Down): [Ener Charge 1]',
+    lifeBurst: '[Life Burst]: Vanish target SIGNI on your opponent\'s field with power 7000 or more.',
     flavorText: '「作戦立案は完璧よ。あとは指示通りに動きなさい。」 ("The operational strategy is flawless. Now follow orders precisely.")',
     artCredit: 'Blue Archive Official / Yostar',
-    isFoil: false,
+    isFoil: true,
     wikiUrl: 'https://wixoss.fandom.com/wiki/Kiryuu_Kikyou'
   },
   {
     id: 'WX25-CP01-070',
     code: 'WX25-CP01-070',
-    name: 'Kiryuu Renge',
+    name: 'Fuwa Renge',
     japaneseName: '不破レンゲ',
     type: 'SIGNI',
     color: 'Green',
     rarity: 'R',
-    level: 2,
-    power: 5000,
+    level: 3,
+    power: 10000,
     signiClass: 'Blue Archive',
-    ability: '[Enter] Green(1): Vanish target SIGNI on your opponent\'s field with power 5000 or less.',
+    ability: '[Auto] (Your Turn) (Turn 1): When a card is put into your Ener Zone, this SIGNI gets +5000 power until end of turn.\n[Auto]: When this SIGNI attacks, if all SIGNI on your field are <Blue Archive> SIGNI, you may pay Green(1) Colorless(1). If you do, this SIGNI gains [Lancer] until end of turn. If this SIGNI has power 15000 or more, this SIGNI gains [S Lancer] until end of turn instead.\n[Bond Constant]: [Shadow–(Level three or more SIGNI)].',
     flavorText: '「正義と青春の炎を燃やせ！」 ("Ignite the flame of justice and youth!")',
     artCredit: 'Blue Archive Official / Yostar',
     isFoil: false,
-    wikiUrl: 'https://wixoss.fandom.com/wiki/Kiryuu_Renge'
+    wikiUrl: 'https://wixoss.fandom.com/wiki/Fuwa_Renge'
   },
 
   // =========================================================================
@@ -1305,18 +1304,18 @@ export const WX25_CP01_BASE_CARDS: WixossCard[] = [
   {
     id: 'WX25-CP01-076',
     code: 'WX25-CP01-076',
-    name: 'Renkawa Cherino (Hot Springs)',
-    japaneseName: '連河チェリノ(温泉)',
+    name: 'Renkawa Cherino',
+    japaneseName: '連河チェリノ',
     type: 'SIGNI',
     color: 'Green',
-    rarity: 'C',
-    level: 2,
-    power: 5000,
+    rarity: 'SR',
+    level: 3,
+    power: 12000,
     signiClass: 'Blue Archive',
-    ability: '[Enter]: [Ener Charge 2].\n[Action] Green(1): Target 1 of your Green SIGNI gets +3000 power until end of turn.',
-    flavorText: '「ハッハッハ！ 温泉で温まった我がヒゲを見よ！」 ("Hahaha! Behold my mustache warmed by the hot spring!")',
+    ability: '[Auto]: At the beginning of your attack phase, target SIGNI on your opponent\'s field, and you may put a number of <Blue Archive> cards from your Ener Zone into the trash equal to that SIGNI\'s level. If you do, vanish that SIGNI.\n[Auto]: At the end of your turn, [Ener Charge 1]\n[Bond Auto]: At the beginning of your attack phase, if there are three or more different <Blue Archive> SIGNI on your field, [Ener Charge 1].',
+    flavorText: '「ハッハッハ！ 我が偉大なる威厳の前にひれ伏すがよい！」 ("Hahaha! Bow before my great dignity!")',
     artCredit: 'Blue Archive Official / Yostar',
-    isFoil: false,
+    isFoil: true,
     wikiUrl: 'https://wixoss.fandom.com/wiki/Renkawa_Cherino'
   },
   {
@@ -1885,8 +1884,8 @@ export const WX25_CP01_SEC_CARDS: WixossCard[] = [
 ];
 
 // =========================================================================
-// --- SPECIAL SUPER RARE (SSR) - 3D BLUE FOIL VARIANTS (038S - 050S) ---
-// All 13 Super Rare SIGNIs have official SSR 3D blue foil versions!
+// --- SPECIAL SUPER RARE (SSR) - SPECIAL BLUE FOIL VARIANTS (038S - 050S) ---
+// All 13 Super Rare SIGNIs have official SSR special blue foil versions!
 // =========================================================================
 export const WX25_CP01_SSR_CARDS: WixossCard[] = WX25_CP01_BASE_CARDS
   .filter(card => card.rarity === 'SR')
@@ -1896,11 +1895,11 @@ export const WX25_CP01_SSR_CARDS: WixossCard[] = WX25_CP01_BASE_CARDS
       ...card,
       id: ssrCode,
       code: ssrCode,
-      name: `${card.name} (SSR 3D Blue Foil)`,
+      name: `${card.name} (SSR Special Blue Foil)`,
       japaneseName: `${card.japaneseName}【SSR】`,
       rarity: 'SSR' as const,
       isFoil: true,
-      flavorText: card.flavorText ? `${card.flavorText} [Special Blue 3D Foil]` : '[Special Blue 3D Foil]'
+      flavorText: card.flavorText ? `${card.flavorText} [Special Blue Foil]` : '[Special Blue Foil]'
     };
   });
 

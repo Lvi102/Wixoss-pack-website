@@ -12,6 +12,7 @@ export interface UserAccount {
   createdAt: string;             // ISO Date
   lastActiveAt: string;          // ISO Date
   collection: Record<string, number>; // cardId -> quantity
+  cardAcquisitionDates?: Record<string, string>; // cardId -> ISO Date string of first acquisition
   stats: PlayerStats;
   hallOfFame: WixossCard[];      // Top pulled cards
   transferCodeIssuedAt?: string; // When last transfer code was generated
@@ -26,6 +27,7 @@ export interface AccountTransferPayload {
   level: number;
   exp: number;
   collection: Record<string, number>;
+  cardAcquisitionDates?: Record<string, string>;
   stats: PlayerStats;
   hallOfFame: WixossCard[];
   exportedAt: string;

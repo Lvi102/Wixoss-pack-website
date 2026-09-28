@@ -452,7 +452,7 @@ export const DEFAULT_CUSTOM_PACK_PRESETS: CustomPackConfig[] = [
   },
   {
     id: 'preset-lrig-climax',
-    name: '👑 Pure LRIG Climax Pack',
+    name: 'Pure LRIG Climax Pack',
     description: 'High-energy 8-card booster featuring only LRIG avatars with premier holographic LR, SLR, DiR, and Secret finishes',
     cardsPerPack: 100,
     cardPoolSize: 100,

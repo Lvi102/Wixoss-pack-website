@@ -1,11 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { WixossCard } from '../types/wixoss';
-import { HoloCard } from './HoloCard';
-import { getTakaratomyCardUrl, getCardImageUrl, getCardArtPlaceholder } from '../data/wixossSets';
+import { getTakaratomyCardUrl, getCardImageUrl, getCardArtPlaceholder, getCardBoosterSet, getPackCoverArtPlaceholder } from '../data/wixossSets';
 import { getCardExpValue } from '../utils/accountManager';
-import { playSound } from '../utils/audio';
-import { X, Sparkles, ExternalLink, RotateCw, Eye, ShieldCheck, Image as ImageIcon, Layers, EyeOff } from 'lucide-react';
-import { getStoredHoloEnabled, applyHoloAnimationSpeed } from '../utils/holoAnimationManager';
+import { X, Sparkles, ExternalLink, ShieldCheck } from 'lucide-react';
 
 interface CardModalProps {
   card: WixossCard | null;
@@ -20,44 +17,11 @@ export const CardModal: React.FC<CardModalProps> = ({
   ownedCount = 0,
   onUpdateQuantity
 }) => {
-  const [isFlipped, setIsFlipped] = useState<boolean>(true); // true = front, false = back
-  const [displayMode, setDisplayMode] = useState<'3d' | 'scan'>('3d'); // '3d' | 'scan'
-  const [isHoloOn, setIsHoloOn] = useState<boolean>(() => getStoredHoloEnabled());
-
-  useEffect(() => {
-    const handleHoloChange = (e: Event) => {
-      const customEvent = e as CustomEvent<boolean | string>;
-      if (typeof customEvent.detail === 'boolean') {
-        setIsHoloOn(customEvent.detail);
-      } else if (customEvent.detail === 'off') {
-        setIsHoloOn(false);
-      } else {
-        setIsHoloOn(getStoredHoloEnabled());
-      }
-    };
-    window.addEventListener('wixoss-holo-enabled-change', handleHoloChange);
-    window.addEventListener('wixoss-holo-speed-change', handleHoloChange);
-    return () => {
-      window.removeEventListener('wixoss-holo-enabled-change', handleHoloChange);
-      window.removeEventListener('wixoss-holo-speed-change', handleHoloChange);
-    };
-  }, []);
-
-  // Reset to front face whenever card changes
-  useEffect(() => {
-    setIsFlipped(true);
-    setDisplayMode('3d');
-  }, [card?.id]);
-
-  // Keyboard shortcut listener (Space, F, or Arrow keys to flip card, Escape to close)
+  // Keyboard shortcut listener (Escape to close)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
-      } else if (e.key === ' ' || e.key === 'f' || e.key === 'F') {
-        e.preventDefault();
-        playSound.cardFlip();
-        setIsFlipped(prev => !prev);
       }
     };
 
@@ -66,11 +30,6 @@ export const CardModal: React.FC<CardModalProps> = ({
   }, [onClose]);
 
   if (!card) return null;
-
-  const handleToggleFlip = () => {
-    playSound.cardFlip();
-    setIsFlipped(prev => !prev);
-  };
 
   const officialImageUrl = getCardImageUrl(card);
 
@@ -86,118 +45,36 @@ export const CardModal: React.FC<CardModalProps> = ({
           <X className="w-5 h-5" />
         </button>
 
-        {/* LEFT COLUMN: 3D CARD DISPLAY / FULL OFFICIAL SCAN & FLIP CONTROLS */}
+        {/* LEFT COLUMN: OFFICIAL CARD SCAN */}
         <div className="flex flex-col items-center justify-center shrink-0">
-          {/* DISPLAY MODE SWITCHER & HOLO TOGGLE */}
-          <div className="mb-2.5 flex items-center p-0.5 bg-[#0D0D11] border border-white/[0.08] rounded-xl text-[11px] font-mono gap-1">
-            <button
-              onClick={() => {
-                playSound.click();
-                setDisplayMode('3d');
-              }}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all ${
-                displayMode === '3d'
-                  ? 'bg-fuchsia-600/30 text-fuchsia-200 border border-fuchsia-500/40 font-bold'
-                  : 'text-white/50 hover:text-white'
-              }`}
-            >
-              <Layers className="w-3 h-3" />
-              <span>3D Card</span>
-            </button>
-            <button
-              onClick={() => {
-                playSound.click();
-                setDisplayMode('scan');
-              }}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all ${
-                displayMode === 'scan'
-                  ? 'bg-amber-500/30 text-amber-200 border border-amber-500/40 font-bold'
-                  : 'text-white/50 hover:text-white'
-              }`}
-            >
-              <ImageIcon className="w-3 h-3" />
-              <span>Full Scan</span>
-            </button>
-            <div className="w-[1px] h-3.5 bg-white/15 mx-0.5" />
-            <button
-              id="btn-modal-toggle-holo"
-              onClick={() => {
-                playSound.click();
-                if (isHoloOn) {
-                  applyHoloAnimationSpeed('off');
-                } else {
-                  applyHoloAnimationSpeed('2min');
-                }
-              }}
-              className={`flex items-center gap-1 px-2 py-1 rounded-lg transition-all border ${
-                isHoloOn
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30'
-                  : 'bg-zinc-800/80 text-zinc-400 border-zinc-700 hover:text-white'
-              }`}
-              title={isHoloOn ? 'Holographic Foil: ON (Click to turn OFF)' : 'Holographic Foil: OFF (Click to turn ON)'}
-            >
-              {isHoloOn ? <Sparkles className="w-3 h-3 text-amber-400" /> : <EyeOff className="w-3 h-3 text-rose-400" />}
-              <span>{isHoloOn ? 'Foil ON' : 'Foil OFF'}</span>
-            </button>
+          <div className="mb-2.5 flex items-center justify-between w-full max-w-[220px] px-1 text-[11px] font-mono">
+            <span className="flex items-center gap-1.5 text-amber-300 font-semibold">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              Takara Tomy Scan
+            </span>
+            <span className="text-white/40 text-[10px]">
+              Official Card
+            </span>
           </div>
 
-          {displayMode === '3d' ? (
-            <div className="relative group">
-              <HoloCard
-                card={card}
-                size="lg"
-                isFlipped={isFlipped}
-                onFlip={handleToggleFlip}
-                interactiveFlip={true}
-              />
-              {/* Hover Flip Hint Overlay */}
-              <div className="absolute top-2 right-2 z-30 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity bg-black/70 backdrop-blur px-2 py-0.5 rounded-md border border-white/20 text-[9px] font-mono text-white/80 flex items-center gap-1">
-                <RotateCw className="w-2.5 h-2.5 text-fuchsia-400 animate-spin" /> Click to Flip
-              </div>
+          {/* OFFICIAL CARD SCAN DISPLAY */}
+          <div
+            className="w-[220px] h-[308px] rounded-xl overflow-hidden border-2 border-amber-500/40 shadow-2xl bg-black flex items-center justify-center relative select-none"
+          >
+            <img
+              src={officialImageUrl}
+              alt={card.name}
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                e.currentTarget.src = getCardArtPlaceholder(card);
+              }}
+              className="w-full h-full object-contain"
+            />
+            <div className="absolute bottom-2 inset-x-2 px-2 py-0.5 rounded bg-black/85 backdrop-blur border border-white/10 text-[9px] font-mono text-amber-300 text-center flex items-center justify-center gap-1">
+              <ShieldCheck className="w-3 h-3 text-emerald-400" />
+              Takara Tomy Official Scan
             </div>
-          ) : (
-            <div className="w-[210px] h-[294px] rounded-xl overflow-hidden border-2 border-amber-500/50 shadow-2xl bg-black flex items-center justify-center relative group">
-              <img
-                src={officialImageUrl}
-                alt={card.name}
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  e.currentTarget.src = getCardArtPlaceholder(card);
-                }}
-                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute bottom-2 inset-x-2 px-2 py-0.5 rounded bg-black/85 backdrop-blur border border-white/10 text-[9px] font-mono text-amber-300 text-center flex items-center justify-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-emerald-400" /> Takara Tomy Scan
-              </div>
-            </div>
-          )}
-
-          {/* 3D FLIP BUTTON & STATUS PILL (visible in 3d mode) */}
-          {displayMode === '3d' && (
-            <div className="mt-3 w-full flex flex-col items-center gap-1.5">
-              <button
-                onClick={handleToggleFlip}
-                className={`w-full max-w-[210px] py-1.5 px-3 rounded-xl border text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 ${
-                  isFlipped
-                    ? 'bg-fuchsia-600/20 hover:bg-fuchsia-600/30 text-fuchsia-200 border-fuchsia-500/40 shadow-fuchsia-950/40'
-                    : 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border-amber-400/40 shadow-amber-950/40'
-                }`}
-                title="Click or press Space / F to flip card"
-              >
-                <RotateCw className={`w-3.5 h-3.5 ${!isFlipped ? 'rotate-180' : ''} transition-transform duration-500`} />
-                <span>{isFlipped ? 'Flip to Back Face' : 'Flip to Front Face'}</span>
-              </button>
-
-              <div className="flex items-center gap-2 text-[10px] text-white/40 font-mono">
-                <span className="flex items-center gap-1">
-                  <Eye className="w-3 h-3 text-fuchsia-400" />
-                  {isFlipped ? 'Viewing Front Face' : 'Viewing Official Back'}
-                </span>
-                <span>•</span>
-                <span className="text-white/30">[Space / F to Flip]</span>
-              </div>
-            </div>
-          )}
+          </div>
         </div>
 
         {/* RIGHT COLUMN: CARD DETAILS */}
@@ -227,6 +104,39 @@ export const CardModal: React.FC<CardModalProps> = ({
             </div>
 
             {/* QUICK STATS BADGES */}
+            {(() => {
+              const boosterSet = getCardBoosterSet(card);
+              if (!boosterSet) return null;
+              return (
+                <div className="mt-2.5 flex items-center space-x-2.5 p-2 rounded-xl bg-[#0D0D11] border border-white/[0.08] shadow-sm">
+                  <div className="relative w-5 h-9 aspect-[505/1007] rounded overflow-hidden border border-white/20 bg-black shrink-0 shadow">
+                    <img
+                      src={boosterSet.coverImage}
+                      alt={boosterSet.name}
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = getPackCoverArtPlaceholder(boosterSet);
+                      }}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center space-x-1.5">
+                      <span className="text-[9px] font-mono text-fuchsia-400 font-bold uppercase tracking-wider">Booster Pack</span>
+                      {boosterSet.era && (
+                        <span className="text-[8px] font-mono px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                          {boosterSet.era}
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-xs font-semibold text-white truncate">
+                      {boosterSet.code} • {boosterSet.name}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+
             <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-mono">
               <span className="px-2 py-0.5 rounded-md bg-[#0D0D11] border border-white/[0.08] text-white/60">
                 Type: <strong className="text-white">{card.type}</strong>

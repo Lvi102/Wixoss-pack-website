@@ -15,6 +15,7 @@ import {
   WX_PR_101_TO_474_CARDS,
   WX_PR_ALL_CARDS
 } from './pr001to474Cards';
+import { WX_SP_01_TO_39_CARDS } from './sp01to39Cards';
 
 // Official Takara Tomy Card Image Map & Resolver (100% Authentic, Zero AI Artwork)
 import officialCardImageMapRaw from './officialCardImageMap.json';
@@ -152,9 +153,12 @@ export function getCardImageUrl(card: WixossCard): string {
     return `https://www.takaratomy.co.jp/products/wixoss/img/card/PR/${code}.jpg`;
   }
 
-  // 6. Special Pack SP01 cards
-  if (code.startsWith('SP01-')) {
-    return `https://www.takaratomy.co.jp/products/wixoss/img/card/SP01/${code}.jpg`;
+  // 6. Special Pack SP cards (SP01, SP-01, SP02, etc.)
+  const spMatch = code.match(/^SP-?(\d{2})(?:-(\d{3}))?/i);
+  if (spMatch) {
+    const spNum = spMatch[1];
+    const cardNum = spMatch[2] || '001';
+    return `https://www.takaratomy.co.jp/products/wixoss/img/card/SP${spNum}/SP${spNum}-${cardNum}.jpg`;
   }
 
   // 7. Starter Deck WD cards (WD01, WD02, etc.)
@@ -2911,10 +2915,47 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
       { page: 1, url: 'https://www.takaratomy.co.jp/products/wixoss/card/card_list.php?keyword=&keyword_target=%E3%82%AB%E3%83%BC%E3%83%89No&product_no=PR' }
     ],
     cards: WX_PR_ALL_CARDS
+  },
+  {
+    id: 'wx-sp',
+    code: 'SP',
+    name: 'WIXOSS Special Promo Archive (SP01 ~ SP39)',
+    subName: 'Special Promo Series (Without Pack)',
+    era: 'Promotional Pack',
+    releaseDate: '2014-08-27',
+    packPrice: 0,
+    boxPrice: 0,
+    cardsPerPack: 1,
+    packsPerBox: 1,
+    boxesPerCase: 1,
+    description: 'The complete official WIXOSS Special Promotional series spanning SP01 through SP39 (SP-01 ~ SP-39)! Featuring spec selectors (Rūko, Hitoe, Iona, Akira, Fumio, Suzuko, Chinatsu), Blu-ray/DVD appendices, movie bonuses, Congratulation Packs, and 10th Anniversary commemorative cards without standard booster packs.',
+    coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/SP01/SP01-001.jpg',
+    themeColor: 'from-amber-500 via-purple-600 to-cyan-500',
+    featuredLRIGs: ['Tama', 'Yuzuki', 'Urith', 'Piruluk', 'Anne', 'Midoriko', 'Suzuko', 'Chinatsu', 'Ril', 'Mel', 'Carnival', 'Nanashi', 'Guzuko', 'Layla', 'Donna', 'Mayu'],
+    wikiUrl: 'https://wixoss.fandom.com/wiki/Promotional',
+    hasPack: false,
+    cards: WX_SP_01_TO_39_CARDS
   }
 ];
 
-export { WX25_CP01_BLUE_ARCHIVE_ALL_CARDS };
+export { WX25_CP01_BLUE_ARCHIVE_ALL_CARDS, WX_SP_01_TO_39_CARDS };
+
+export function getCardBoosterSet(card?: WixossCard | null): BoosterSet | undefined {
+  if (!card) return undefined;
+  const setDirect = WIXOSS_BOOSTER_SETS.find(s => s.cards.some(c => c.id === card.id));
+  if (setDirect) return setDirect;
+  const code = (card.code || '').toUpperCase();
+  if (code.startsWith('WX01-') || code.startsWith('WX-01')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx-01');
+  if (code.startsWith('WXK-P01') || code.startsWith('WXK-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wxk-p01');
+  if (code.startsWith('WXDI-P01')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wxdi-p01');
+  if (code.startsWith('WXDI-P08') || code.startsWith('WXDI-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wxdi-p08');
+  if (code.startsWith('WX24-P1') || code.startsWith('WX24-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx24-p1');
+  if (code.startsWith('WX26-P1') || code.startsWith('WX26-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx26-p1');
+  if (code.startsWith('WX25-CP01') || code.startsWith('WX25-CP1') || code.startsWith('WX25-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx25-cp01');
+  if (code.startsWith('PR-') || code.startsWith('PR')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx-pr');
+  if (code.startsWith('SP-') || code.startsWith('SP0') || code.startsWith('SP1') || code.startsWith('SP2') || code.startsWith('SP3')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx-sp');
+  return undefined;
+}
 
 export function getTakaratomyCardUrl(card: WixossCard): string {
   if (card.takaratomyUrl) return card.takaratomyUrl;

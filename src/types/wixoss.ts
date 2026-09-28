@@ -20,7 +20,8 @@ export type CardRarity =
   | '???'  // Phantom Secret Rare (???)
   | 'LRP'  // LRIG Rare Parallel
   | 'SRP'  // Super Rare Parallel
-  | 'PR';  // Promotional Card
+  | 'PR'   // Promotional Card
+  | 'SP';  // Special Promotional Card (SP Series)
 
 export type CardType = 'LRIG' | 'SIGNI' | 'SPELL' | 'ARTS' | 'PIECE' | 'COIN' | 'TOKEN' | 'RESONA' | 'KEY';
 
@@ -247,7 +248,7 @@ export interface BoosterSet {
   id: string;
   code: string;           // e.g. "WXDi-P01"
   name: string;           // e.g. "PRISMATIC DIVA"
-  subName: string;        // e.g. "Expand Your Stage!"
+  subName?: string;       // e.g. "Expand Your Stage!"
   era: BoosterEra;        // 'All Star' | 'Key' | 'Diva Base' | 'Diva 10 Anniversary'
   releaseDate: string;
   packPrice: number;      // Price per pack ($3.99)
@@ -262,6 +263,7 @@ export interface BoosterSet {
   wikiUrl?: string;
   takaratomyPages?: { page: number; url: string }[];
   cards: WixossCard[];
+  hasPack?: boolean;      // When false, indicates this card set has NO booster pack in PackOpener
 }
 
 export interface CollectionItem {

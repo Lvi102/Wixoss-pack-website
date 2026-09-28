@@ -2518,7 +2518,6 @@ export const CustomPackBuilder: React.FC<CustomPackBuilderProps> = ({
                       }}
                       size="md"
                       showFlipHint={!isFlipped}
-                      interactiveFlip={true}
                     />
                   </div>
 

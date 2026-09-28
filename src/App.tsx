@@ -43,12 +43,17 @@ export default function App() {
   const handleCardsOpened = (cards: WixossCard[], cost: number) => {
     setAccount(prev => {
       const updatedCollection = { ...prev.collection };
+      const updatedAcquisitionDates = { ...(prev.cardAcquisitionDates || {}) };
+      const now = new Date().toISOString();
       const updatedRarityCounts = {
         ...(prev.stats.rarityCounts || deriveRarityCountsFromCollection(prev.collection))
       };
 
       cards.forEach(c => {
         updatedCollection[c.id] = (updatedCollection[c.id] || 0) + 1;
+        if (!updatedAcquisitionDates[c.id]) {
+          updatedAcquisitionDates[c.id] = now;
+        }
         if (c.rarity) {
           updatedRarityCounts[c.rarity] = (updatedRarityCounts[c.rarity] || 0) + 1;
         }
@@ -81,6 +86,7 @@ export default function App() {
       return {
         ...prev,
         collection: updatedCollection,
+        cardAcquisitionDates: updatedAcquisitionDates,
         stats: updatedStats,
         hallOfFame: updatedHof
       };
@@ -91,12 +97,17 @@ export default function App() {
   const handleMassCardsOpened = (cards: WixossCard[], totalCost: number) => {
     setAccount(prev => {
       const updatedCollection = { ...prev.collection };
+      const updatedAcquisitionDates = { ...(prev.cardAcquisitionDates || {}) };
+      const now = new Date().toISOString();
       const updatedRarityCounts = {
         ...(prev.stats.rarityCounts || deriveRarityCountsFromCollection(prev.collection))
       };
 
       cards.forEach(c => {
         updatedCollection[c.id] = (updatedCollection[c.id] || 0) + 1;
+        if (!updatedAcquisitionDates[c.id]) {
+          updatedAcquisitionDates[c.id] = now;
+        }
         if (c.rarity) {
           updatedRarityCounts[c.rarity] = (updatedRarityCounts[c.rarity] || 0) + 1;
         }
@@ -132,6 +143,7 @@ export default function App() {
       return {
         ...prev,
         collection: updatedCollection,
+        cardAcquisitionDates: updatedAcquisitionDates,
         stats: updatedStats,
         hallOfFame: updatedHof
       };
@@ -141,14 +153,20 @@ export default function App() {
   const handleUpdateCardQuantity = (cardId: string, count: number) => {
     setAccount(prev => {
       const updatedCollection = { ...prev.collection };
+      const updatedAcquisitionDates = { ...(prev.cardAcquisitionDates || {}) };
       if (count <= 0) {
         delete updatedCollection[cardId];
+        delete updatedAcquisitionDates[cardId];
       } else {
         updatedCollection[cardId] = count;
+        if (!updatedAcquisitionDates[cardId]) {
+          updatedAcquisitionDates[cardId] = new Date().toISOString();
+        }
       }
       return {
         ...prev,
-        collection: updatedCollection
+        collection: updatedCollection,
+        cardAcquisitionDates: updatedAcquisitionDates
       };
     });
   };
@@ -156,6 +174,7 @@ export default function App() {
   const handleResetCollection = (options?: { resetStats?: boolean; setId?: string }) => {
     setAccount(prev => {
       let updatedCollection: Record<string, number> = {};
+      const updatedAcquisitionDates = { ...(prev.cardAcquisitionDates || {}) };
 
       if (options?.setId && options.setId !== 'all') {
         const setToReset = WIXOSS_BOOSTER_SETS.find(s => s.id === options.setId);
@@ -163,9 +182,13 @@ export default function App() {
         updatedCollection = { ...prev.collection };
         for (const id of cardIdsToRemove) {
           delete updatedCollection[id];
+          delete updatedAcquisitionDates[id];
         }
       } else {
         updatedCollection = {};
+        for (const id of Object.keys(updatedAcquisitionDates)) {
+          delete updatedAcquisitionDates[id];
+        }
       }
 
       const updatedRarityCounts = deriveRarityCountsFromCollection(updatedCollection);
@@ -188,6 +211,7 @@ export default function App() {
       return {
         ...prev,
         collection: updatedCollection,
+        cardAcquisitionDates: updatedAcquisitionDates,
         hallOfFame: options?.resetStats ? [] : prev.hallOfFame,
         stats: updatedStats
       };
@@ -235,6 +259,7 @@ export default function App() {
         {activeTab === 'collection' && (
           <Collection
             collection={collection}
+            acquisitionDates={account.cardAcquisitionDates}
             onOpenCardDetails={setInspectedCard}
             onUpdateQuantity={handleUpdateCardQuantity}
             onResetCollection={handleResetCollection}
