@@ -15,7 +15,7 @@ import {
   WX_PR_101_TO_474_CARDS,
   WX_PR_ALL_CARDS
 } from './pr001to474Cards';
-import { WX_SP_01_TO_39_CARDS } from './sp01to39Cards';
+import { WX_SP_01_TO_39_CARDS } from './SPAllStarCard';
 
 // Official Takara Tomy Card Image Map & Resolver (100% Authentic, Zero AI Artwork)
 import officialCardImageMapRaw from './officialCardImageMap.json';
