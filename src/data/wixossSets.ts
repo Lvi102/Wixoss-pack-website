@@ -2919,7 +2919,7 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
   {
     id: 'wx-sp',
     code: 'SP',
-    name: 'WIXOSS Special Promo Archive (SP01 ~ SP39)',
+    name: 'WIXOSS Special Promo Archive (SP01 ~ SP38)',
     subName: 'Special Promo Series (Without Pack)',
     era: 'Promotional Pack',
     releaseDate: '2014-08-27',
@@ -2928,7 +2928,7 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     cardsPerPack: 1,
     packsPerBox: 1,
     boxesPerCase: 1,
-    description: 'The complete official WIXOSS Special Promotional series spanning SP01 through SP39 (SP-01 ~ SP-39)! Featuring spec selectors (Rūko, Hitoe, Iona, Akira, Fumio, Suzuko, Chinatsu), Blu-ray/DVD appendices, movie bonuses, Congratulation Packs, and 10th Anniversary commemorative cards without standard booster packs.',
+    description: 'The complete official WIXOSS Special Promotional series spanning SP01 through SP38 (SP-01 ~ SP-38)! Featuring spec selectors (Rūko, Hitoe, Iona, Akira, Fumio, Suzuko, Chinatsu), Blu-ray/DVD appendices, movie bonuses, Congratulation Packs, and 10th Anniversary commemorative cards without standard booster packs.',
     coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/SP01/SP01-001.jpg',
     themeColor: 'from-amber-500 via-purple-600 to-cyan-500',
     featuredLRIGs: ['Tama', 'Yuzuki', 'Urith', 'Piruluk', 'Anne', 'Midoriko', 'Suzuko', 'Chinatsu', 'Ril', 'Mel', 'Carnival', 'Nanashi', 'Guzuko', 'Layla', 'Donna', 'Mayu'],

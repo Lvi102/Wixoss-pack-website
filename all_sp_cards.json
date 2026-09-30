@@ -1,0 +1,4844 @@
+[
+  {
+    "code": "SP01-001",
+    "name": "Tama, Full Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-002",
+    "name": "Tama, Waxing Gibbous Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-003",
+    "name": "Tama, Half Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-004",
+    "name": "Tama, Waxing Crescent Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-005",
+    "name": "Tama, New Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-006",
+    "name": "Rococo Boundary",
+    "color": "White",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-007",
+    "name": "Eibon",
+    "color": "White",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-008",
+    "name": "Baroque Defense",
+    "color": "White",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-009",
+    "name": "Spirit Salvage",
+    "color": "White",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-010",
+    "name": "Modern Boundary",
+    "color": "White",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-011",
+    "name": "Romail, Helmet Armor",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-012",
+    "name": "Caliburn, Greatsword",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-013",
+    "name": "Tlet, Gauntlet",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-014",
+    "name": "Flamber, Medium Sword",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-015",
+    "name": "Kukri, Small Sword",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-016",
+    "name": "Bonya, Small Bow",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-017",
+    "name": "Get Bible",
+    "color": "White",
+    "type": "SPELL",
+    "level": 4,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-018",
+    "name": "Servant D",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-019",
+    "name": "Servant O",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP01-020",
+    "name": "Jetting Knowledge",
+    "color": "Colorless",
+    "type": "SPELL",
+    "level": 4,
+    "set": "SP-01 spec selector: R\u016bko Kominato",
+    "setNum": 1
+  },
+  {
+    "code": "SP02-001",
+    "name": "Yuzuki Four",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-002",
+    "name": "Yuzuki Three",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-003",
+    "name": "Yuzuki Two",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-004",
+    "name": "Yuzuki One",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-005",
+    "name": "Yuzuki Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-006",
+    "name": "Firefly Sparks",
+    "color": "Red",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-007",
+    "name": "Back Against the Flame",
+    "color": "Red",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-008",
+    "name": "Burning Stone Flame",
+    "color": "Red",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-009",
+    "name": "One Rule, Two Birds",
+    "color": "Red",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-010",
+    "name": "See Through the Fiery Ambition",
+    "color": "Red",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-011",
+    "name": "Volcano, Natural Crystal",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-012",
+    "name": "Silvan, Natural Crystal",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-013",
+    "name": "Garnet, Natural Crystal",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-014",
+    "name": "Bronda, Natural Crystal",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-015",
+    "name": "Iron, Natural Crystal",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-016",
+    "name": "Amethyst, Natural Crystal",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-017",
+    "name": "Roaring Fire Pillar",
+    "color": "Red",
+    "type": "SPELL",
+    "level": 4,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-018",
+    "name": "Servant D",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-019",
+    "name": "Servant O",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP02-020",
+    "name": "Jetting Knowledge",
+    "color": "Colorless",
+    "type": "SPELL",
+    "level": 4,
+    "set": "SP-02 spec selector: Hitoe Uemura",
+    "setNum": 2
+  },
+  {
+    "code": "SP03-001",
+    "name": "Urith, Jailer Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-002",
+    "name": "Urith, Enma of Eternal Hell",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-003",
+    "name": "Urith, Fatal Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-004",
+    "name": "Urith, Burning Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-005",
+    "name": "Urith, Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-006",
+    "name": "Moment Punish",
+    "color": "Black",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-007",
+    "name": "Eternal Punish",
+    "color": "Black",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-008",
+    "name": "Grave Out",
+    "color": "Black",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-009",
+    "name": "Grave Gut",
+    "color": "Black",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-010",
+    "name": "Thousand Punish",
+    "color": "Black",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-011",
+    "name": "Metsum, Fallen Cannon Girl",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-012",
+    "name": "Beelze, Symbol of Wasteful Evil",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-013",
+    "name": "Carry, Fallen Cannon Girl",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-014",
+    "name": "Cosmo, Symbol of Immorality",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-015",
+    "name": "Little Oni, Symbol of Lesser Sin",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-016",
+    "name": "Succu, Fallen Cannon Girl",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-017",
+    "name": "Servant D",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-018",
+    "name": "Servant O",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-019",
+    "name": "Hole Dark",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP03-020",
+    "name": "Recalled Blessing",
+    "color": "Colorless",
+    "type": "SPELL",
+    "level": 4,
+    "set": "SP-03 spec selector: Iona Urazoe",
+    "setNum": 3
+  },
+  {
+    "code": "SP04-001",
+    "name": "Tamayorihime, New Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP04-002",
+    "name": "Hanayo, Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP04-003",
+    "name": "Code Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP04-004",
+    "name": "Midoriko, Battle Girl",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP04-005",
+    "name": "Urith, Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP04-006",
+    "name": "Hastall, Medium Spear",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP04-007",
+    "name": "Mithril, Natural Crystal",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP04-008",
+    "name": "TREASURE",
+    "color": "Blue",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP04-009",
+    "name": "Reinforcement",
+    "color": "Green",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP04-010",
+    "name": "Alma, Lesser Sin of Gravekeepers",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP08-001",
+    "name": "Yuzuki Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP08-002",
+    "name": "Milulun Nought",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP08-003",
+    "name": "Eldora\u00d7Mark 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP08-004",
+    "name": "Ann, Marvel of Miracles",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP08-005",
+    "name": "Iona, Zero/Maiden",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP08-006",
+    "name": "Fracturing Lust",
+    "color": "Red",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP08-007",
+    "name": "ATTRACTION",
+    "color": "Blue",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP08-008",
+    "name": "PLUS RUSH",
+    "color": "Blue",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP08-009",
+    "name": "Germinate",
+    "color": "Green",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP08-010",
+    "name": "Slash Miracle",
+    "color": "Black",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 4
+  },
+  {
+    "code": "SP05-001",
+    "name": "Tamayorihime, New Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-002",
+    "name": "Hanayo, Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-003",
+    "name": "Code Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-004",
+    "name": "Midoriko, Battle Girl",
+    "color": "Green",
+    "type": "LRIG",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-005",
+    "name": "Urith, Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-006",
+    "name": "Eldora-Mark 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-007",
+    "name": "Rococo Boundary",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-008",
+    "name": "Xeno Multiple",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-009",
+    "name": "Back Against the Flame",
+    "color": "Red",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-010",
+    "name": "Don't Move",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-011",
+    "name": "Follow Blindly",
+    "color": "Green",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-012",
+    "name": "Eternal Punish",
+    "color": "Black",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-013",
+    "name": "Servant Q",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-014",
+    "name": "Servant T",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-015",
+    "name": "Servant D",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP05-016",
+    "name": "Servant O",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": null,
+    "set": "Selector spread WIXOSS Card Gum ~Collector's Assort~",
+    "setNum": 5
+  },
+  {
+    "code": "SP06-001",
+    "name": "Milulun Zepto",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-002",
+    "name": "Milulun Femto",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-003",
+    "name": "Milulun Pico",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-004",
+    "name": "Milulun Nano",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-005",
+    "name": "Milulun Nought",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-006",
+    "name": "Don't Move",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-007",
+    "name": "Fortune Five",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-008",
+    "name": "Mind Mines",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-009",
+    "name": "Chemical Flash",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-010",
+    "name": "Welcome Draw",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-011",
+    "name": "Ni, Natural Element",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-012",
+    "name": "Mn, Natural Element",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-013",
+    "name": "Th, Natural Element",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-014",
+    "name": "Ti, Natural Element",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-015",
+    "name": "F, Natural Element",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-016",
+    "name": "S, Natural Element",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-017",
+    "name": "Cl, Natural Element",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-018",
+    "name": "Servant Q",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-019",
+    "name": "Servant O2",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP06-020",
+    "name": "Encompassing Knowledge",
+    "color": "Colorless",
+    "type": "SPELL",
+    "level": 4,
+    "set": "SP-06 spec selector: Akira Aoi",
+    "setNum": 6
+  },
+  {
+    "code": "SP07-001",
+    "name": "Ann =Fourth=, Blessing of Revelation",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-002",
+    "name": "Ann =Third=, Trusting Oracle",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-003",
+    "name": "Ann =Second=, Value of Excess Knowledge",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-004",
+    "name": "Ann =First=, Creation of the Imagination",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-005",
+    "name": "Ann, Marvel of Miracles",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-006",
+    "name": "Follow Blindly",
+    "color": "Green",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-007",
+    "name": "Golden Opportunity",
+    "color": "Green",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-008",
+    "name": "Different Strokes",
+    "color": "Green",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-009",
+    "name": "Divine Grace",
+    "color": "Green",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-010",
+    "name": "Swift Divine Punishment",
+    "color": "Green",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-011",
+    "name": "Marche, Mysterious Fairytale",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-012",
+    "name": "Maki-e, Approximation of Tradition",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-013",
+    "name": "Colla, Opposing Methodology",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-014",
+    "name": "Ameco, Generous Light and Dark",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-015",
+    "name": "Surrelis, Unresolved Deviation",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-016",
+    "name": "Origami, Uniform Requirements",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-017",
+    "name": "Puri, Innocuous Match",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-018",
+    "name": "Servant D",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-019",
+    "name": "Servant O2",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP07-020",
+    "name": "Encompassing Knowledge",
+    "color": "Colorless",
+    "type": "SPELL",
+    "level": 4,
+    "set": "SP-07 spec selector: Fumio Futase",
+    "setNum": 7
+  },
+  {
+    "code": "SP04-001",
+    "name": "Tamayorihime, New Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP04-002",
+    "name": "Hanayo, Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP04-003",
+    "name": "Code Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP04-004",
+    "name": "Midoriko, Battle Girl",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP04-005",
+    "name": "Urith, Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP04-006",
+    "name": "Hastall, Medium Spear",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP04-007",
+    "name": "Mithril, Natural Crystal",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP04-008",
+    "name": "TREASURE",
+    "color": "Blue",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP04-009",
+    "name": "Reinforcement",
+    "color": "Green",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP04-010",
+    "name": "Alma, Lesser Sin of Gravekeepers",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP08-001",
+    "name": "Yuzuki Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP08-002",
+    "name": "Milulun Nought",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP08-003",
+    "name": "Eldora\u00d7Mark 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP08-004",
+    "name": "Ann, Marvel of Miracles",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP08-005",
+    "name": "Iona, Zero/Maiden",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP08-006",
+    "name": "Fracturing Lust",
+    "color": "Red",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP08-007",
+    "name": "ATTRACTION",
+    "color": "Blue",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP08-008",
+    "name": "PLUS RUSH",
+    "color": "Blue",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP08-009",
+    "name": "Germinate",
+    "color": "Green",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP08-010",
+    "name": "Slash Miracle",
+    "color": "Black",
+    "type": "SPELL",
+    "level": null,
+    "set": "Everyone's Lottery",
+    "setNum": 8
+  },
+  {
+    "code": "SP09-001",
+    "name": "Tama (card)",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "3D LRIG Cards Set of 5",
+    "setNum": 9
+  },
+  {
+    "code": "SP09-002",
+    "name": "Hanayo (card)",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "3D LRIG Cards Set of 5",
+    "setNum": 9
+  },
+  {
+    "code": "SP09-003",
+    "name": "Piruluk (card)",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "3D LRIG Cards Set of 5",
+    "setNum": 9
+  },
+  {
+    "code": "SP09-004",
+    "name": "Midoriko (card)",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "3D LRIG Cards Set of 5",
+    "setNum": 9
+  },
+  {
+    "code": "SP09-005",
+    "name": "Urith (card)",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "3D LRIG Cards Set of 5",
+    "setNum": 9
+  },
+  {
+    "code": "SP10-001",
+    "name": "Surrounded by Fire",
+    "color": "Red",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Eldora & Yuzuki",
+    "setNum": 10
+  },
+  {
+    "code": "SP10-002",
+    "name": "Burst Rush",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Eldora & Yuzuki",
+    "setNum": 10
+  },
+  {
+    "code": "SP10-003",
+    "name": "Svarog, Phantom Dragon Queen",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "Selector's Pack Vol. Eldora & Yuzuki",
+    "setNum": 10
+  },
+  {
+    "code": "SP10-004",
+    "name": "Vouivre, Phantom Dragon",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Selector's Pack Vol. Eldora & Yuzuki",
+    "setNum": 10
+  },
+  {
+    "code": "SP10-005",
+    "name": "Immoral Plunder",
+    "color": "Red",
+    "type": "SPELL",
+    "level": null,
+    "set": "Selector's Pack Vol. Eldora & Yuzuki",
+    "setNum": 10
+  },
+  {
+    "code": "SP10-006",
+    "name": "Namakozu, Water Phantom Queen",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "Selector's Pack Vol. Eldora & Yuzuki",
+    "setNum": 10
+  },
+  {
+    "code": "SP10-007",
+    "name": "Haigyo, Water Phantom",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Selector's Pack Vol. Eldora & Yuzuki",
+    "setNum": 10
+  },
+  {
+    "code": "SP10-008",
+    "name": "DYNAMITE",
+    "color": "Blue",
+    "type": "SPELL",
+    "level": null,
+    "set": "Selector's Pack Vol. Eldora & Yuzuki",
+    "setNum": 10
+  },
+  {
+    "code": "SP11-001",
+    "name": "Baroque Defense",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-002",
+    "name": "Soap Summon",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-003",
+    "name": "Back Against the Flame",
+    "color": "Red",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-004",
+    "name": "Lit Situation",
+    "color": "Red",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-005",
+    "name": "Don't Move",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-006",
+    "name": "Welcome Draw",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-007",
+    "name": "Surprise With Me",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-008",
+    "name": "Swift Divine Punishment",
+    "color": "Green",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-009",
+    "name": "Over and Over Again",
+    "color": "Green",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-010",
+    "name": "Dark Matter",
+    "color": "Black",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-011",
+    "name": "Death Colossao",
+    "color": "Black",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP11-012",
+    "name": "Bloody Slash",
+    "color": "Black",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Christmas",
+    "setNum": 11
+  },
+  {
+    "code": "SP12-001",
+    "name": "Tamayorihime, New Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-002",
+    "name": "Hanayo, Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-003",
+    "name": "Code Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-004",
+    "name": "Midoriko, Battle Girl",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-005",
+    "name": "Urith, Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-006",
+    "name": "Eldora\u00d7Mark 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-007",
+    "name": "Yuzuki Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-008",
+    "name": "Iona, Zero/Maiden",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-009",
+    "name": "Ann, Marvel of Miracles",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-010",
+    "name": "Milulun Nought",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-011",
+    "name": "Umr-Noll, Wielder of the Key of Creation",
+    "color": "Black",
+    "type": "KEY",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-012",
+    "name": "Remember, Star-Reading Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-013",
+    "name": "Tawil-Noll, Prolonged of Life",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-014",
+    "name": "Sashe Nouvelle, Eternal Messenger",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-015",
+    "name": "Myu-Hatch",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP12-016",
+    "name": "Aiyai\u2605Bet",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack",
+    "setNum": 12
+  },
+  {
+    "code": "SP13-001",
+    "name": "Tamayorihime, New Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-001",
+    "name": "Tamayorihime, New Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-002",
+    "name": "Yuki, Miko of Falling in Love",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-002",
+    "name": "Yuki, Miko of Falling in Love",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-003",
+    "name": "Hanayo, Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-003",
+    "name": "Hanayo, Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-004",
+    "name": "Code Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-004",
+    "name": "Code Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-005",
+    "name": "Midoriko, Battle Girl",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-005",
+    "name": "Midoriko, Battle Girl",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-006",
+    "name": "Urith, Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP13-006",
+    "name": "Urith, Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack New Year Fortune Ver.",
+    "setNum": 13
+  },
+  {
+    "code": "SP14-001",
+    "name": "Code Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Piruluk Illustration Book",
+    "setNum": 14
+  },
+  {
+    "code": "SP14-002",
+    "name": "TRICK OR TREAT",
+    "color": "Blue",
+    "type": "SPELL",
+    "level": null,
+    "set": "Piruluk Illustration Book",
+    "setNum": 14
+  },
+  {
+    "code": "SP15-001",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP15-002",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP15-003",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP15-004",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP15-005",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP15-006",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP15-007",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP15-008",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP15-009",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP15-010",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP19-001",
+    "name": "Tama, Waxing Crescent Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP19-002",
+    "name": "Hanayo One",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP19-003",
+    "name": "Code Piruluk K",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP19-004",
+    "name": "Midoriko, First Girl (SP19)",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP19-005",
+    "name": "Urith, Burning Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 15
+  },
+  {
+    "code": "SP16-001",
+    "name": "Eldora\u00d7Mark 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack Party Ver.",
+    "setNum": 16
+  },
+  {
+    "code": "SP16-002",
+    "name": "Yuzuki Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack Party Ver.",
+    "setNum": 16
+  },
+  {
+    "code": "SP16-003",
+    "name": "Ann, Marvel of Miracles",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack Party Ver.",
+    "setNum": 16
+  },
+  {
+    "code": "SP16-004",
+    "name": "Milulun Nought",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack Party Ver.",
+    "setNum": 16
+  },
+  {
+    "code": "SP16-005",
+    "name": "Umr-Noll, Wielder of the Key of Creation",
+    "color": "Black",
+    "type": "KEY",
+    "level": 0,
+    "set": "Selector's Pack Party Ver.",
+    "setNum": 16
+  },
+  {
+    "code": "SP16-006",
+    "name": "Tawil-Noll, Prolonged of Life",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Selector's Pack Party Ver.",
+    "setNum": 16
+  },
+  {
+    "code": "SP17-001",
+    "name": "Soap Wave",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Umr & Tawil",
+    "setNum": 17
+  },
+  {
+    "code": "SP17-002",
+    "name": "Ancient Wave",
+    "color": "Black",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol. Umr & Tawil",
+    "setNum": 17
+  },
+  {
+    "code": "SP17-003",
+    "name": "Tobiel, Sun Staff of Midsummer",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "Selector's Pack Vol. Umr & Tawil",
+    "setNum": 17
+  },
+  {
+    "code": "SP17-004",
+    "name": "Code Anti Nyarctho",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "Selector's Pack Vol. Umr & Tawil",
+    "setNum": 17
+  },
+  {
+    "code": "SP17-005",
+    "name": "Code Anti Hastur",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Selector's Pack Vol. Umr & Tawil",
+    "setNum": 17
+  },
+  {
+    "code": "SP17-006",
+    "name": "\u2020Valkyrie\u2020, Unforgettable Phantom Funeral",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Selector's Pack Vol. Umr & Tawil",
+    "setNum": 17
+  },
+  {
+    "code": "SP18-001",
+    "name": "Tamayorihime, New Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Summer LRIG Pack Vol.1",
+    "setNum": 18
+  },
+  {
+    "code": "SP18-002",
+    "name": "Yuki, Miko of Falling in Love",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Summer LRIG Pack Vol.1",
+    "setNum": 18
+  },
+  {
+    "code": "SP18-003",
+    "name": "Hanayo, Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Summer LRIG Pack Vol.1",
+    "setNum": 18
+  },
+  {
+    "code": "SP18-004",
+    "name": "Code Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Summer LRIG Pack Vol.1",
+    "setNum": 18
+  },
+  {
+    "code": "SP18-005",
+    "name": "Ann, Marvel of Miracles",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Summer LRIG Pack Vol.1",
+    "setNum": 18
+  },
+  {
+    "code": "SP18-006",
+    "name": "Umr-Noll, Wielder of the Key of Creation",
+    "color": "Black",
+    "type": "KEY",
+    "level": 0,
+    "set": "Summer LRIG Pack Vol.1",
+    "setNum": 18
+  },
+  {
+    "code": "SP15-001",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP15-002",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP15-003",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP15-004",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP15-005",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP15-006",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP15-007",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP15-008",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP15-009",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP15-010",
+    "name": "Selector (card)",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP19-001",
+    "name": "Tama, Waxing Crescent Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP19-002",
+    "name": "Hanayo One",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP19-003",
+    "name": "Code Piruluk K",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP19-004",
+    "name": "Midoriko, First Girl (SP19)",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP19-005",
+    "name": "Urith, Burning Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Selector destructed WIXOSS",
+    "setNum": 19
+  },
+  {
+    "code": "SP20-001",
+    "name": "Dona START",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-002",
+    "name": "Ril, Memory of Innocence",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-003",
+    "name": "Aya! 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-004",
+    "name": "Mel - Ready",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-005",
+    "name": "Mama\u26650",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-006",
+    "name": "Nanashi, Part Zero",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-007",
+    "name": "Sashe Nouvelle, Eternal Messenger",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-008",
+    "name": "Carnival -0-",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-009",
+    "name": "Allos Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-010",
+    "name": "Aiyai\u2605Bet",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-011",
+    "name": "Myu-Hatch",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP20-012",
+    "name": "Guzuko, Useless Princess",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Winter LRIG Pack",
+    "setNum": 20
+  },
+  {
+    "code": "SP21-001",
+    "name": "Dona START",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Lostorage Tour",
+    "setNum": 21
+  },
+  {
+    "code": "SP21-002",
+    "name": "Ril, Memory of Innocence",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Lostorage Tour",
+    "setNum": 21
+  },
+  {
+    "code": "SP21-003",
+    "name": "Aya! 0",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Lostorage Tour",
+    "setNum": 21
+  },
+  {
+    "code": "SP21-004",
+    "name": "Mel - Ready",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Lostorage Tour",
+    "setNum": 21
+  },
+  {
+    "code": "SP21-005",
+    "name": "Nanashi, Part Zero",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Lostorage Tour",
+    "setNum": 21
+  },
+  {
+    "code": "SP22-001",
+    "name": "Servant Q",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "Lostorage League",
+    "setNum": 22
+  },
+  {
+    "code": "SP22-002",
+    "name": "Servant T",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Lostorage League",
+    "setNum": 22
+  },
+  {
+    "code": "SP22-003",
+    "name": "Servant D",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Lostorage League",
+    "setNum": 22
+  },
+  {
+    "code": "SP22-004",
+    "name": "Servant O",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "Lostorage League",
+    "setNum": 22
+  },
+  {
+    "code": "SP23-001",
+    "name": "Ril, Memory of Desperation",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-002",
+    "name": "Ril, Memory of the Blue Sky",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-003",
+    "name": "Ril, Memory of Shaking",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-004",
+    "name": "Ril, Fragmented Memory",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-005",
+    "name": "Ril, Memory of Innocence",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-006",
+    "name": "Flameless Isolation",
+    "color": "Red",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-007",
+    "name": "Mighty Flash",
+    "color": "Red",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-008",
+    "name": "Instant Breath, Explosive Strangeness",
+    "color": "Red",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-009",
+    "name": "Serious Charring Dance",
+    "color": "Red",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-010",
+    "name": "Burning and Simmering Tension",
+    "color": "Red",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-011",
+    "name": "Goku, Western Monkey of the Sage's Stone",
+    "color": "Red",
+    "type": "KEY",
+    "level": 4,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-012",
+    "name": "Lancelot, Lake Cavalry of the Round Table",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-013",
+    "name": "Sanzo, Tibetan of the Golden Mountain",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-014",
+    "name": "Gawain, War Hawk of the Round Table",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-015",
+    "name": "Hakkai, Western Boar of the Piercing Hoe",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-016",
+    "name": "Percival, First Spear of the Round Table",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-017",
+    "name": "Sagojo, Western River of the Hitodama",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-018",
+    "name": "Servant D",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-019",
+    "name": "Servant O",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP23-020",
+    "name": "One Swing of the Divine Current",
+    "color": "Red",
+    "type": "SPELL",
+    "level": 4,
+    "set": "SP-23 spec selector: Suzuko Homura",
+    "setNum": 23
+  },
+  {
+    "code": "SP24-001",
+    "name": "Mel-Ange",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-002",
+    "name": "Mel-Daiquiri",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-003",
+    "name": "Mel-Mojito",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-004",
+    "name": "Mel-Spumoni",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-005",
+    "name": "Mel - Ready",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-006",
+    "name": "Many Battles",
+    "color": "Green",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-007",
+    "name": "Trial and Error",
+    "color": "Green",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-008",
+    "name": "Life Free from Worldly Cares",
+    "color": "Green",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-009",
+    "name": "Waitless Wait",
+    "color": "Green",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-010",
+    "name": "Introduction, Development, Twist, Conclusion",
+    "color": "Green",
+    "type": "ARTS",
+    "level": 1,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-011",
+    "name": "Code Eat Hambur",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-012",
+    "name": "Code Eat Tendo",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-013",
+    "name": "Code Eat Curry",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-014",
+    "name": "Code Eat Oyako",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-015",
+    "name": "Code Eat Ketchu",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-016",
+    "name": "Code Eat Gyudo",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-017",
+    "name": "Code Eat Mayo",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-018",
+    "name": "Servant D",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-019",
+    "name": "Servant O",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP24-020",
+    "name": "Shred",
+    "color": "Red",
+    "type": "SPELL",
+    "level": 4,
+    "set": "SP-24 spec selector: Chinatsu Morikawa",
+    "setNum": 24
+  },
+  {
+    "code": "SP25-001",
+    "name": "Crisis Chance",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Congratulation Pack Vol.3",
+    "setNum": 25
+  },
+  {
+    "code": "SP25-002",
+    "name": "Crisis Chance",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Congratulation Pack Vol.3",
+    "setNum": 25
+  },
+  {
+    "code": "SP25-003",
+    "name": "Crisis Chance",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Congratulation Pack Vol.3",
+    "setNum": 25
+  },
+  {
+    "code": "SP25-004",
+    "name": "Crisis Chance",
+    "color": "Colorless",
+    "type": "ARTS",
+    "level": null,
+    "set": "Congratulation Pack Vol.3",
+    "setNum": 25
+  },
+  {
+    "code": "SP26-001",
+    "name": "Twirling",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "Lostorage incited WIXOSS Blu-ray/DVD",
+    "setNum": 26
+  },
+  {
+    "code": "SP26-002",
+    "name": "Anti Ability",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "Lostorage incited WIXOSS Blu-ray/DVD",
+    "setNum": 26
+  },
+  {
+    "code": "SP26-003",
+    "name": "Countless Bullet",
+    "color": "Black",
+    "type": "ARTS",
+    "level": null,
+    "set": "Lostorage incited WIXOSS Blu-ray/DVD",
+    "setNum": 26
+  },
+  {
+    "code": "SP26-004",
+    "name": "Insider Salvage",
+    "color": "Black",
+    "type": "ARTS",
+    "level": null,
+    "set": "Lostorage incited WIXOSS Blu-ray/DVD",
+    "setNum": 26
+  },
+  {
+    "code": "SP26-005",
+    "name": "Peace Sign",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Lostorage incited WIXOSS Blu-ray/DVD",
+    "setNum": 26
+  },
+  {
+    "code": "SP26-006",
+    "name": "Left Hope",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Lostorage incited WIXOSS Blu-ray/DVD",
+    "setNum": 26
+  },
+  {
+    "code": "SP26-007",
+    "name": "Cataclysmic Majesty",
+    "color": "Red",
+    "type": "ARTS",
+    "level": null,
+    "set": "Lostorage incited WIXOSS Blu-ray/DVD",
+    "setNum": 26
+  },
+  {
+    "code": "SP26-008",
+    "name": "Embers of Extreme Force",
+    "color": "Red",
+    "type": "ARTS",
+    "level": null,
+    "set": "Lostorage incited WIXOSS Blu-ray/DVD",
+    "setNum": 26
+  },
+  {
+    "code": "SP27-001",
+    "name": "Third Destiny",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-002",
+    "name": "Ostrich, Phantom Beast",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-003",
+    "name": "\u2020Baccarat\u2020, Wretched Play",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-004",
+    "name": "Spartan, Greatshield",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-005",
+    "name": "Ayu, Water Phantom",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-006",
+    "name": "Furfur, Sprinting Demon Deer",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-007",
+    "name": "Douzan, Oil Viper of Mino",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-008",
+    "name": "Cactus, Natural Plant",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-009",
+    "name": "Succubus, Succubus of Pleasurable Sleep",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-010",
+    "name": "Flash of Fire and Electricity",
+    "color": "Red",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-011",
+    "name": "Markab, Natural Planet",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-012",
+    "name": "\u00a7Thetis\u00a7, Prophecy of Tragedy",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-013",
+    "name": "Benzaiten, Phantom Spirit",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-014",
+    "name": "Otohime, Medium Water Trap",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-015",
+    "name": "Code Eat Tonkatsu",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-016",
+    "name": "Duel Stationery",
+    "color": "Green",
+    "type": "ARTS",
+    "level": null,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-017",
+    "name": "\u2261Helios\u2261, Driver of the Sun",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP27-018",
+    "name": "Drei-Lamia",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Selector's Pack Vol.15+",
+    "setNum": 27
+  },
+  {
+    "code": "SP28-001",
+    "name": "Third Destiny",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-002",
+    "name": "Ostrich, Phantom Beast",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-003",
+    "name": "\u2020Baccarat\u2020, Wretched Play",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-004",
+    "name": "Spartan, Greatshield",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-005",
+    "name": "Ayu, Water Phantom",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-006",
+    "name": "Furfur, Sprinting Demon Deer",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-007",
+    "name": "Douzan, Oil Viper of Mino",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-008",
+    "name": "Cactus, Natural Plant",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-009",
+    "name": "Succubus, Succubus of Pleasurable Sleep",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-010",
+    "name": "Flash of Fire and Electricity",
+    "color": "Red",
+    "type": "ARTS",
+    "level": null,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-011",
+    "name": "Markab, Natural Planet",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-012",
+    "name": "\u00a7Thetis\u00a7, Prophecy of Tragedy",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-013",
+    "name": "Benzaiten, Phantom Spirit",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-014",
+    "name": "Otohime, Medium Water Trap",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-015",
+    "name": "Code Eat Tonkatsu",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-016",
+    "name": "Duel Stationery",
+    "color": "Green",
+    "type": "ARTS",
+    "level": null,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-017",
+    "name": "\u2261Helios\u2261, Driver of the Sun",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP28-018",
+    "name": "Drei-Lamia",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "WIXOSS Fun Pack (SP-28)",
+    "setNum": 28
+  },
+  {
+    "code": "SP29-001",
+    "name": "Dona START",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2017 WIXOSS Battle Chocolate",
+    "setNum": 29
+  },
+  {
+    "code": "SP29-002",
+    "name": "Ril, Memory of Innocence",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2017 WIXOSS Battle Chocolate",
+    "setNum": 29
+  },
+  {
+    "code": "SP29-003",
+    "name": "Carnival -0-",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2017 WIXOSS Battle Chocolate",
+    "setNum": 29
+  },
+  {
+    "code": "SP29-004",
+    "name": "Aya! 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2017 WIXOSS Battle Chocolate",
+    "setNum": 29
+  },
+  {
+    "code": "SP29-005",
+    "name": "Allos Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2017 WIXOSS Battle Chocolate",
+    "setNum": 29
+  },
+  {
+    "code": "SP29-006",
+    "name": "Mel - Ready",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2017 WIXOSS Battle Chocolate",
+    "setNum": 29
+  },
+  {
+    "code": "SP29-007",
+    "name": "Mama\u26650",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2017 WIXOSS Battle Chocolate",
+    "setNum": 29
+  },
+  {
+    "code": "SP29-008",
+    "name": "Nanashi, Part Zero",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2017 WIXOSS Battle Chocolate",
+    "setNum": 29
+  },
+  {
+    "code": "SP29-009",
+    "name": "Guzuko, Useless Princess",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2017 WIXOSS Battle Chocolate",
+    "setNum": 29
+  },
+  {
+    "code": "SP30-001",
+    "name": "Dona START",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack Vol.4",
+    "setNum": 30
+  },
+  {
+    "code": "SP30-002",
+    "name": "Ril, Memory of Innocence",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack Vol.4",
+    "setNum": 30
+  },
+  {
+    "code": "SP30-003",
+    "name": "Carnival -0-",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack Vol.4",
+    "setNum": 30
+  },
+  {
+    "code": "SP30-004",
+    "name": "Aya! 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack Vol.4",
+    "setNum": 30
+  },
+  {
+    "code": "SP30-005",
+    "name": "Allos Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack Vol.4",
+    "setNum": 30
+  },
+  {
+    "code": "SP30-006",
+    "name": "Mel - Ready",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack Vol.4",
+    "setNum": 30
+  },
+  {
+    "code": "SP30-007",
+    "name": "Mama\u26650",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack Vol.4",
+    "setNum": 30
+  },
+  {
+    "code": "SP30-008",
+    "name": "Nanashi, Part Zero",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack Vol.4",
+    "setNum": 30
+  },
+  {
+    "code": "SP30-009",
+    "name": "Guzuko, Useless Princess",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Congratulation Pack Vol.4",
+    "setNum": 30
+  },
+  {
+    "code": "SP31-001",
+    "name": "Tansar Three, Natural Planet",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Congratulation Pack Vol.5+",
+    "setNum": 31
+  },
+  {
+    "code": "SP31-002",
+    "name": "Three Swords",
+    "color": "Green",
+    "type": "SPELL",
+    "level": null,
+    "set": "Congratulation Pack Vol.5+",
+    "setNum": 31
+  },
+  {
+    "code": "SP31-003",
+    "name": "Cerberun, Three-Headed Barrage",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Congratulation Pack Vol.5+",
+    "setNum": 31
+  },
+  {
+    "code": "SP31-004",
+    "name": "Akechi, Ruler of Three Days",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Congratulation Pack Vol.5+",
+    "setNum": 31
+  },
+  {
+    "code": "SP31-005",
+    "name": "THREE OUT",
+    "color": "Blue",
+    "type": "SPELL",
+    "level": null,
+    "set": "Congratulation Pack Vol.5+",
+    "setNum": 31
+  },
+  {
+    "code": "SP31-006",
+    "name": "Servant T3",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Congratulation Pack Vol.5+",
+    "setNum": 31
+  },
+  {
+    "code": "SP31-007",
+    "name": "Code Anti Mage",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "Congratulation Pack Vol.5+",
+    "setNum": 31
+  },
+  {
+    "code": "SP31-008",
+    "name": "Spirit Salvage",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Congratulation Pack Vol.5+",
+    "setNum": 31
+  },
+  {
+    "code": "SP31-009",
+    "name": "Daihouika, Water Phantom Queen",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "Congratulation Pack Vol.5+",
+    "setNum": 31
+  },
+  {
+    "code": "SP32-001",
+    "name": "Nyalove, Ultimate Fist",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-002",
+    "name": "Code Labyrinth Quin",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-003",
+    "name": "Snow Queen, Phantom Spirit Queen",
+    "color": "White",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-004",
+    "name": "Odanobu, Great Demon of Pride",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-005",
+    "name": "Gustaft, Center Ballista",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-006",
+    "name": "Iris Agate, Natural Crystal",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-007",
+    "name": "\u2261Garnet Star\u2261, Natural Planet Queen",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-008",
+    "name": "Mu\u0161\u1e2bu\u0161\u0161u, Phantom Dragon Queen",
+    "color": "Red",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-009",
+    "name": "Honeytra, Super Trap",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-010",
+    "name": "Ne, Natural Element Queen",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-011",
+    "name": "Code Love Heart CMR",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 5,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-012",
+    "name": "Demenigisu, Deep Water Phantom Queen",
+    "color": "Blue",
+    "type": "SIGNI",
+    "level": 5,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-013",
+    "name": "Contempora, Inexplicable Superboast",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-014",
+    "name": "Schr\u00f6de, Mysterious Box of Logical Wisdom",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-015",
+    "name": "Baobaboon, Natural Plant Flower Queen",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 5,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-016",
+    "name": "Code Order Wedding",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-017",
+    "name": "Hare, Phantom Beast",
+    "color": "Green",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-018",
+    "name": "Luciferl, Fallen Talented Woman",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-019",
+    "name": "\u2020Arcgain\u2020, Archangel of a Thousand Sufferings",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-020",
+    "name": "Vier-Rikabuto",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-021",
+    "name": "\u2020Nihoningyo\u2020, Death Play Queen",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-022",
+    "name": "Influ, Natural Bacteria Queen",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-023",
+    "name": "Code Anti Yog-Sothoth",
+    "color": "Black",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-024",
+    "name": "Arachne Pider, Black Phantom Insect",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-025",
+    "name": "Servant Q",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-026",
+    "name": "Servant Q3",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-027",
+    "name": "Servant Q2",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-028",
+    "name": "Servant T",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-029",
+    "name": "Servant T3",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-030",
+    "name": "Servant T2",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-031",
+    "name": "Servant D",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-032",
+    "name": "Servant D3",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-033",
+    "name": "Servant D2",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-034",
+    "name": "Servant O",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-035",
+    "name": "Servant O3",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-036",
+    "name": "Servant O2",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP32-037",
+    "name": "The Spinner",
+    "color": "Colorless",
+    "type": "LRIG",
+    "level": 5,
+    "set": "SP-32 Selector Selection",
+    "setNum": 32
+  },
+  {
+    "code": "SP33-001",
+    "name": "WHITE LRIG",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-002",
+    "name": "Tamayorihime, Half Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-003",
+    "name": "Tamayorihime, Crescent Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-004",
+    "name": "Yuki, Miko of Binding Love",
+    "color": "White",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-005",
+    "name": "Yuki, Miko of Reincarnation",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-006",
+    "name": "Tawil-Tv\u00e5, Prolonged of Life",
+    "color": "White",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-007",
+    "name": "Tawil-Ett, Prolonged of Life",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-008",
+    "name": "Sashe Quartier, Eternal Messenger",
+    "color": "White",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-009",
+    "name": "Sashe Crois, Eternal Messenger",
+    "color": "White",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-010",
+    "name": "RED LRIG",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-011",
+    "name": "Hanayo Two",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-012",
+    "name": "Hanayo One",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-013",
+    "name": "Yuzuki Two, Regretful Flame",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-014",
+    "name": "Yuzuki One, the Flame",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-015",
+    "name": "BLUE LRIG",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-016",
+    "name": "Code Piruluk M",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-017",
+    "name": "Code Piruluk K",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-018",
+    "name": "Eldora\u00d7Mark II",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-019",
+    "name": "Eldora\u00d7Mark I",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-020",
+    "name": "Milulun Pico",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-021",
+    "name": "Milulun Nano",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-022",
+    "name": "GREEN LRIG",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-023",
+    "name": "Midoriko, Second Girl",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-024",
+    "name": "Midoriko, First Girl",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-025",
+    "name": "Ann =Second=, Value of Excess Knowledge",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-026",
+    "name": "Ann =First=, Creation of the Imagination",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-027",
+    "name": "Aiyai\u2605Dia",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-028",
+    "name": "Aiyai\u2605Club",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-029",
+    "name": "BLACK LRIG",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-030",
+    "name": "Urith, Fatal Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-031",
+    "name": "Urith, Burning Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-032",
+    "name": "Umr-Tv\u00e5, Wielder of the Key of Chaos",
+    "color": "Black",
+    "type": "KEY",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-033",
+    "name": "Umr-Ett, Wielder of the Key of Chaos",
+    "color": "Black",
+    "type": "KEY",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-034",
+    "name": "Myu-Pupa",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-035",
+    "name": "Myu-Larva",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-036",
+    "name": "Hanare, Dark One of Coming Dreams",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 2,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP33-037",
+    "name": "Hanare, Dark One of Residual Regrets",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 1,
+    "set": "Base LRIG Campaign",
+    "setNum": 33
+  },
+  {
+    "code": "SP34-001",
+    "name": "Tawil-Noll, Prolonged of Life",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-002",
+    "name": "Dona START",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-003",
+    "name": "Yuzuki Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-004",
+    "name": "Allos Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-005",
+    "name": "Aya! 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-006",
+    "name": "Mel - Ready",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-007",
+    "name": "Urith, Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-008",
+    "name": "Nanashi, Part Zero",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-009",
+    "name": "Tamayorihime, New Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-010",
+    "name": "Ril, Memory of Innocence",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-011",
+    "name": "Carnival -0-",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-012",
+    "name": "Eldora-Mark 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-013",
+    "name": "Mama\u26650",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-014",
+    "name": "Umr-Noll, Wielder of the Key of Creation",
+    "color": "Black",
+    "type": "KEY",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-015",
+    "name": "Myu-Hatch",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP34-016",
+    "name": "Guzuko, Useless Princess",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "WIXOSS Limited supply set Vol.2,Vol.3",
+    "setNum": 34
+  },
+  {
+    "code": "SP35-001",
+    "name": "Layla-Neutral",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-002",
+    "name": "Allos Piruluk",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-003",
+    "name": "Midoriko, Battle Girl (Lostorage)",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-004",
+    "name": "Guzuko, Useless Princess",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-005",
+    "name": "Tamayorihime, New Moon Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-006",
+    "name": "Remember, Next Dream Miko",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-007",
+    "name": "Ril, Memory of Innocence",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-008",
+    "name": "Carnival \u20200\u2020",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-009",
+    "name": "Mugen (card)",
+    "color": "Colorless",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-010",
+    "name": "Eldora Boot",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-011",
+    "name": "Yuki, Flower Bud Miko",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-012",
+    "name": "Yuzuki Zero, Claw and Fang",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-013",
+    "name": "Hanayo, Zero",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-014",
+    "name": "Milulun Nought",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-015",
+    "name": "Ann, Marvel of Miracles",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-016",
+    "name": "Urith, Enma",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-017",
+    "name": "Dona START",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-018",
+    "name": "Aya! 0",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-019",
+    "name": "Mel - Ready",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-020",
+    "name": "Mama\u26650",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-021",
+    "name": "Nanashi, Part Zero",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-022",
+    "name": "Sashe Nouvelle, Eternal Messenger",
+    "color": "White",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-023",
+    "name": "Aiyai\u2605Bet",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-024",
+    "name": "Umr-Noll, Wielder of the Key of Creation",
+    "color": "Black",
+    "type": "KEY",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-025",
+    "name": "Myu-Hatch",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-026",
+    "name": "Alfou, Black-Clothed Bride",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-027",
+    "name": "Hanare, Dark One",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP35-028",
+    "name": "Liwat-Noll, Closed Messenger",
+    "color": "Colorless",
+    "type": "LRIG",
+    "level": 0,
+    "set": "2019 Valentine's Pack",
+    "setNum": 35
+  },
+  {
+    "code": "SP36-001",
+    "name": "Tama's Flame",
+    "color": "Red",
+    "type": "ARTS",
+    "level": null,
+    "set": "5th ANNIVERSARY Five Strong Promo Cards",
+    "setNum": 36
+  },
+  {
+    "code": "SP36-002",
+    "name": "Servant Q3",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 4,
+    "set": "5th ANNIVERSARY Five Strong Promo Cards",
+    "setNum": 36
+  },
+  {
+    "code": "SP36-003",
+    "name": "Servant T3",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 3,
+    "set": "5th ANNIVERSARY Five Strong Promo Cards",
+    "setNum": 36
+  },
+  {
+    "code": "SP36-004",
+    "name": "Servant D3",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 2,
+    "set": "5th ANNIVERSARY Five Strong Promo Cards",
+    "setNum": 36
+  },
+  {
+    "code": "SP36-005",
+    "name": "Servant O3",
+    "color": "Colorless",
+    "type": "SIGNI",
+    "level": 1,
+    "set": "5th ANNIVERSARY Five Strong Promo Cards",
+    "setNum": 36
+  },
+  {
+    "code": "SP37-001",
+    "name": "Peace Sign",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Legend ARTS Pack",
+    "setNum": 37
+  },
+  {
+    "code": "SP37-002",
+    "name": "Cthulhu Abyss",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "Legend ARTS Pack",
+    "setNum": 37
+  },
+  {
+    "code": "SP37-003",
+    "name": "Anti Ability",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "Legend ARTS Pack",
+    "setNum": 37
+  },
+  {
+    "code": "SP37-004",
+    "name": "Ice Flame Shoot",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "Legend ARTS Pack",
+    "setNum": 37
+  },
+  {
+    "code": "SP37-005",
+    "name": "Sea and Sky Becoming One Blue",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "Legend ARTS Pack",
+    "setNum": 37
+  },
+  {
+    "code": "SP37-006",
+    "name": "Dark Cognate",
+    "color": "Black",
+    "type": "ARTS",
+    "level": null,
+    "set": "Legend ARTS Pack",
+    "setNum": 37
+  },
+  {
+    "code": "SP38-001",
+    "name": "Cross Tenth Grow!",
+    "color": "White",
+    "type": "ARTS",
+    "level": null,
+    "set": "WIXOSS 10th Anniversary Book",
+    "setNum": 38
+  },
+  {
+    "code": "SP38-002",
+    "name": "Blazing Heat Violent Technique",
+    "color": "Red",
+    "type": "ARTS",
+    "level": null,
+    "set": "WIXOSS 10th Anniversary Book",
+    "setNum": 38
+  },
+  {
+    "code": "SP38-003",
+    "name": "Lock Ten Count",
+    "color": "Blue",
+    "type": "ARTS",
+    "level": null,
+    "set": "WIXOSS 10th Anniversary Book",
+    "setNum": 38
+  },
+  {
+    "code": "SP38-004",
+    "name": "Ten Years Becoming Ancient History",
+    "color": "Green",
+    "type": "ARTS",
+    "level": null,
+    "set": "WIXOSS 10th Anniversary Book",
+    "setNum": 38
+  },
+  {
+    "code": "SP38-005",
+    "name": "Dark Tempest",
+    "color": "Black",
+    "type": "ARTS",
+    "level": null,
+    "set": "WIXOSS 10th Anniversary Book",
+    "setNum": 38
+  },
+  {
+    "code": "SP38-006",
+    "name": "Mayu, Genesis Key Miko",
+    "color": "White",
+    "type": "KEY",
+    "level": null,
+    "set": "WIXOSS 10th Anniversary Book",
+    "setNum": 38
+  },
+  {
+    "code": "SP38-007",
+    "name": "Victim Memories",
+    "color": "Colorless",
+    "type": "SPELL",
+    "level": null,
+    "set": "WIXOSS 10th Anniversary Book",
+    "setNum": 38
+  },
+  {
+    "code": "SP38-008",
+    "name": "Hanayo Two Altered, Roaring Flame",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 2,
+    "set": "WIXOSS 10th Anniversary Book",
+    "setNum": 38
+  },
+  {
+    "code": "SP39-001",
+    "name": "Mayu, Genesis Key Miko (selector stirred)",
+    "color": "White",
+    "type": "KEY",
+    "level": null,
+    "set": "SP-39 selector stirred WIXOSS Special Pack",
+    "setNum": 39
+  },
+  {
+    "code": "SP39-002",
+    "name": "Tama, Sun Miko (Mayu's Room)",
+    "color": "White",
+    "type": "LRIG",
+    "level": 4,
+    "set": "SP-39 selector stirred WIXOSS Special Pack",
+    "setNum": 39
+  },
+  {
+    "code": "SP39-003",
+    "name": "Hanayo Four (Mayu's Room)",
+    "color": "Red",
+    "type": "LRIG",
+    "level": 4,
+    "set": "SP-39 selector stirred WIXOSS Special Pack",
+    "setNum": 39
+  },
+  {
+    "code": "SP39-004",
+    "name": "Piruluk \u03a9 (Mayu's Room)",
+    "color": "Blue",
+    "type": "LRIG",
+    "level": 4,
+    "set": "SP-39 selector stirred WIXOSS Special Pack",
+    "setNum": 39
+  },
+  {
+    "code": "SP39-005",
+    "name": "Midoriko, Four Heavens (Mayu's Room)",
+    "color": "Green",
+    "type": "LRIG",
+    "level": 4,
+    "set": "SP-39 selector stirred WIXOSS Special Pack",
+    "setNum": 39
+  },
+  {
+    "code": "SP39-006",
+    "name": "Urith, Queen of Hell Enma (Mayu's Room)",
+    "color": "Black",
+    "type": "LRIG",
+    "level": 4,
+    "set": "SP-39 selector stirred WIXOSS Special Pack",
+    "setNum": 39
+  }
+]

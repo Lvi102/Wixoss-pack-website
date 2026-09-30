@@ -233,7 +233,7 @@ const RARITY_FILTER_OPTIONS: RarityOption[] = [
   {
     id: 'SP',
     label: 'SP',
-    fullName: 'Special Promo (SP01 ~ SP39)',
+    fullName: 'Special Promo (SP01 ~ SP38)',
     group: 'special',
     badgeStyle: 'border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-950/40',
     activeStyle: 'bg-gradient-to-r from-cyan-600 via-indigo-600 to-purple-500 border-cyan-200 text-white shadow-xl shadow-cyan-500/40 font-black ring-2 ring-cyan-400'
