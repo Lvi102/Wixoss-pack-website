@@ -486,3 +486,46 @@
   animation: card-3d-hint-wiggle 1.2s ease-in-out;
 }
 
+/* Pack Opener Premium Foil Effects */
+@keyframes pack-foil-shine {
+  0% {
+    transform: translateX(-150%) skewX(-25deg);
+  }
+  50%, 100% {
+    transform: translateX(250%) skewX(-25deg);
+  }
+}
+
+.pack-ambient-foil-glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12) 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.12) 70%,
+    transparent
+  );
+  pointer-events: none;
+  animation: pack-foil-shine 5s ease-in-out infinite;
+  mix-blend-mode: overlay;
+}
+
+@keyframes tear-guideline-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scaleX(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.tear-indicator-line {
+  animation: tear-guideline-pulse 2s ease-in-out infinite;
+}

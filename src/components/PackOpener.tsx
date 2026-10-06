@@ -701,49 +701,60 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
   return (
     <div className="flex flex-col items-center justify-center w-full space-y-5">
       {/* BOOSTER SET & OPENING MODE SELECTOR BAR */}
-      <div className="w-full bg-[#131318] p-4 sm:p-5 rounded-2xl border border-white/[0.08] shadow-xl flex flex-col md:flex-row items-center justify-between gap-5">
+      <div className="w-full bg-[#111116] p-4 sm:p-5 rounded-2xl border border-white/[0.08] shadow-2xl flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden">
+        {/* Subtle background ambient glow of set */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-fuchsia-600/[0.04] rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+
         {/* LEFT: SET INFORMATION */}
-        <div className="flex items-center space-x-3.5 w-full md:w-auto">
-          <img
-            src={selectedSet.coverImage}
-            alt={selectedSet.name}
-            referrerPolicy="no-referrer"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = getPackCoverArtPlaceholder(selectedSet);
-            }}
-            className="h-24 aspect-[505/1007] object-cover rounded-lg border border-white/10 shadow-md shrink-0"
-          />
-          <div>
-            <div className="flex items-center space-x-1.5 mb-0.5">
-              <span className="text-[10px] uppercase tracking-wider text-fuchsia-400 font-bold">
-                Active Set
+        <div className="flex items-center space-x-4 w-full md:w-auto relative z-10">
+          <div className="relative group shrink-0">
+            <img
+              src={selectedSet.coverImage}
+              alt={selectedSet.name}
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = getPackCoverArtPlaceholder(selectedSet);
+              }}
+              className="h-24 aspect-[505/1007] object-cover rounded-xl border border-white/15 shadow-xl transition-transform duration-300 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-white/10 pointer-events-none" />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center space-x-2 text-[11px] mb-1">
+              <span className="font-mono font-bold uppercase tracking-wider text-fuchsia-400">
+                {selectedSet.code}
               </span>
+              <span className="text-white/30" aria-hidden="true">·</span>
               {selectedSet.era && (
-                <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="text-indigo-300 font-medium font-mono text-[10px] tracking-wide">
                   {selectedSet.era}
                 </span>
               )}
             </div>
-            <h2 className="text-lg font-bold tracking-wide uppercase text-white">{selectedSet.name}</h2>
-            <p className="text-xs text-white/50">
-              {selectedSet.subName} • <span className="text-emerald-400 font-medium">Free Simulator</span>
-            </p>
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white truncate max-w-sm sm:max-w-md md:max-w-lg">
+              {selectedSet.name}
+            </h2>
+            <div className="flex items-center gap-2 text-xs text-white/50 mt-0.5">
+              <span className="truncate max-w-[240px] sm:max-w-xs">{selectedSet.subName}</span>
+              <span className="text-white/20" aria-hidden="true">/</span>
+              <span className="font-mono text-white/60 shrink-0">{selectedSet.cards.length} Cards in Set</span>
+            </div>
           </div>
         </div>
 
         {/* RIGHT: MODE SWITCHER & SEPARATE SET SELECTOR BUTTON */}
-        <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-start md:justify-end">
+        <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-start md:justify-end relative z-10">
           {/* OPENING MODE TABS */}
-          <div className="flex items-center bg-[#0D0D11] border border-white/[0.08] p-1 rounded-xl shrink-0">
+          <div className="flex items-center bg-[#09090D] border border-white/[0.08] p-1 rounded-xl shrink-0 shadow-inner">
             <button
               onClick={() => {
                 setOpenMode('pack');
                 playSound.click();
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide flex items-center space-x-1.5 transition-all ${
                 openMode === 'pack'
-                  ? 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-sm'
-                  : 'text-white/60 hover:text-white'
+                  ? 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-md shadow-fuchsia-900/30'
+                  : 'text-white/60 hover:text-white hover:bg-white/[0.04]'
               }`}
             >
               <Package className="w-3.5 h-3.5" />
@@ -755,10 +766,10 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                 setOpenMode('box');
                 playSound.click();
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide flex items-center space-x-1.5 transition-all ${
                 openMode === 'box'
-                  ? 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-sm'
-                  : 'text-white/60 hover:text-white'
+                  ? 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-md shadow-fuchsia-900/30'
+                  : 'text-white/60 hover:text-white hover:bg-white/[0.04]'
               }`}
             >
               <Box className="w-3.5 h-3.5" />
@@ -770,15 +781,15 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                 setOpenMode('case');
                 playSound.click();
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide flex items-center space-x-1.5 transition-all ${
                 openMode === 'case'
-                  ? 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-sm'
-                  : 'text-white/60 hover:text-white'
+                  ? 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-md shadow-fuchsia-900/30'
+                  : 'text-white/60 hover:text-white hover:bg-white/[0.04]'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
               <span>
-                Case ({selectedSet.boxesPerCase || (selectedSet.era === 'All Star' || selectedSet.era === 'Key' ? 18 : 16)}B • {(selectedSet.boxesPerCase || (selectedSet.era === 'All Star' || selectedSet.era === 'Key' ? 18 : 16)) * (selectedSet.packsPerBox || 14)}P)
+                Case ({selectedSet.boxesPerCase || (selectedSet.era === 'All Star' || selectedSet.era === 'Key' ? 18 : 16)}B)
               </span>
             </button>
           </div>
@@ -790,26 +801,13 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                 playSound.click();
                 onNavigateToCustomPack();
               }}
-              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600/20 to-indigo-600/20 hover:from-fuchsia-600/40 hover:to-indigo-600/40 border border-fuchsia-500/40 hover:border-fuchsia-400 text-fuchsia-200 hover:text-white font-bold text-xs flex items-center space-x-1.5 transition-all shadow-sm shrink-0"
+              className="px-3 py-2 rounded-xl bg-fuchsia-500/10 hover:bg-fuchsia-500/20 border border-fuchsia-500/30 hover:border-fuchsia-400 text-fuchsia-300 hover:text-white font-medium text-xs flex items-center space-x-1.5 transition-all shadow-sm shrink-0"
               title="Create custom packs: configure card count, card types, rarities and artists"
             >
               <Sliders className="w-3.5 h-3.5 text-fuchsia-400" />
-              <span>Custom Pack</span>
+              <span className="hidden sm:inline">Custom Pack</span>
             </button>
           )}
-
-          {/* SEARCH & FIND BOOSTER SETS BUTTON */}
-          <button
-            onClick={() => {
-              playSound.click();
-              setIsSetModalOpen(true);
-            }}
-            className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-fuchsia-500/40 text-white/80 hover:text-white font-medium text-xs flex items-center space-x-1.5 transition-all shadow-sm shrink-0"
-            title="Search sets & filter by card rarity"
-          >
-            <Search className="w-3.5 h-3.5 text-fuchsia-400" />
-            <span className="hidden sm:inline">Find Sets</span>
-          </button>
 
           {/* DEDICATED SEPARATE 'CHANGE BOOSTER SET' BUTTON */}
           <button
@@ -817,11 +815,11 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               playSound.click();
               setIsSetModalOpen(true);
             }}
-            className="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-fuchsia-500/40 text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all shadow-sm shrink-0"
+            className="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] hover:border-fuchsia-500/50 text-white font-semibold text-xs tracking-wide flex items-center space-x-2 transition-all shadow-sm shrink-0 active:scale-95"
           >
             <FolderOpen className="w-3.5 h-3.5 text-fuchsia-400" />
-            <span>Set: <strong className="text-fuchsia-300 ml-0.5">{selectedSet.code}</strong></span>
-            <ChevronDown className="w-3 h-3 text-white/50 ml-0.5" />
+            <span>Set: <strong className="text-fuchsia-300 font-mono ml-0.5">{selectedSet.code}</strong></span>
+            <ChevronDown className="w-3 h-3 text-white/50" />
           </button>
         </div>
       </div>
@@ -868,15 +866,15 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
           id="quick-open-banner"
           className={`p-3.5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 ${
             isQuickOpen
-              ? 'bg-cyan-950/30 border-cyan-400/60 shadow-lg shadow-cyan-950/40 ring-1 ring-cyan-400/30'
-              : 'bg-[#131318] border-white/[0.08]'
+              ? 'bg-cyan-950/20 border-cyan-500/40 shadow-lg shadow-cyan-950/30'
+              : 'bg-[#111116] border-white/[0.08]'
           }`}
         >
           <div className="flex items-center space-x-3 min-w-0">
             <div
               className={`p-2.5 rounded-xl border transition-all shrink-0 ${
                 isQuickOpen
-                  ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
+                  ? 'bg-cyan-500/15 border-cyan-400/40 text-cyan-300'
                   : 'bg-white/[0.04] border-white/[0.08] text-white/40'
               }`}
             >
@@ -884,38 +882,32 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
             </div>
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-white">
+                <span className="text-xs font-semibold tracking-wide text-white">
                   Quick Open Mode
                 </span>
-                {isQuickOpen ? (
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 flex items-center gap-1">
-                    <Zap className="w-2.5 h-2.5 fill-cyan-300 text-cyan-300" /> FAST
-                  </span>
-                ) : (
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.04] text-white/40 border border-white/[0.08]">
-                    Animations ON
-                  </span>
-                )}
+                <span className={`text-[10px] font-mono tracking-wider ${isQuickOpen ? 'text-cyan-300 font-bold' : 'text-white/40'}`}>
+                  {isQuickOpen ? '· Instant' : '· Animated'}
+                </span>
               </div>
-              <p className="text-[11px] text-white/60 mt-0.5 truncate">
+              <p className="text-[11px] text-white/50 mt-0.5 truncate">
                 {isQuickOpen
-                  ? 'Peeling animation skipped. Instant opening & fast statistics gathering.'
-                  : 'Skip foil peeling animation to rapidly open packs for statistics.'}
+                  ? 'Peeling animation bypassed for instant pack & statistics rolling.'
+                  : 'Realistic foil peeling animation on tear.'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2.5 shrink-0">
+          <div className="flex items-center space-x-2 shrink-0">
             {openMode === 'pack' && (
               <button
                 type="button"
                 onClick={() => handleQuickOpenBatch(10)}
                 disabled={selectedSet.cards.length === 0}
-                className="px-2 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 hover:border-cyan-400/60 text-cyan-300 text-[10px] font-mono font-bold flex items-center gap-1 transition-all active:scale-95 disabled:opacity-40"
+                className="px-2.5 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 hover:border-cyan-400 text-cyan-300 text-[11px] font-mono font-bold flex items-center gap-1 transition-all active:scale-95 disabled:opacity-40"
                 title="Rapidly roll 10 packs instantly for fast statistics"
               >
                 <FastForward className="w-3 h-3 text-cyan-400" />
-                <span>x10</span>
+                <span>+10</span>
               </button>
             )}
             <button
@@ -924,7 +916,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               role="switch"
               aria-checked={isQuickOpen}
               onClick={toggleQuickOpen}
-              className={`relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 transition-colors duration-200 ease-in-out focus:outline-none ${
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 transition-colors duration-200 ease-in-out focus:outline-none ${
                 isQuickOpen
                   ? 'bg-cyan-500 border-cyan-400'
                   : 'bg-zinc-800 border-white/20'
@@ -933,7 +925,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
             >
               <span
                 className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out mt-[2px] ml-[2px] flex items-center justify-center ${
-                  isQuickOpen ? 'translate-x-6 bg-cyan-50' : 'translate-x-0'
+                  isQuickOpen ? 'translate-x-5 bg-cyan-50' : 'translate-x-0'
                 }`}
               >
                 {isQuickOpen ? <Zap className="w-2.5 h-2.5 text-cyan-600 fill-cyan-500" /> : null}
@@ -947,15 +939,15 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
           id="god-pack-banner"
           className={`p-3.5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 ${
             isGodPackMode
-              ? 'bg-amber-950/25 border-amber-400/60 shadow-lg shadow-amber-950/40 ring-1 ring-amber-400/30'
-              : 'bg-[#131318] border-white/[0.08]'
+              ? 'bg-amber-950/20 border-amber-500/40 shadow-lg shadow-amber-950/30'
+              : 'bg-[#111116] border-white/[0.08]'
           }`}
         >
           <div className="flex items-center space-x-3 min-w-0">
             <div
               className={`p-2.5 rounded-xl border transition-all shrink-0 ${
                 isGodPackMode
-                  ? 'bg-amber-500/20 border-amber-400/50 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.4)]'
+                  ? 'bg-amber-500/15 border-amber-400/40 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.3)]'
                   : 'bg-white/[0.04] border-white/[0.08] text-white/40'
               }`}
             >
@@ -963,20 +955,14 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
             </div>
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-white">
+                <span className="text-xs font-semibold tracking-wide text-white">
                   God Pack Mode
                 </span>
-                {isGodPackMode ? (
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-amber-300" /> ACTIVE
-                  </span>
-                ) : (
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.04] text-white/40 border border-white/[0.08]">
-                    Standard Mode
-                  </span>
-                )}
+                <span className={`text-[10px] font-mono tracking-wider ${isGodPackMode ? 'text-amber-300 font-bold' : 'text-white/40'}`}>
+                  {isGodPackMode ? '· 100% Foils' : '· Official Rates'}
+                </span>
               </div>
-              <p className="text-[11px] text-white/60 mt-0.5 truncate">
+              <p className="text-[11px] text-white/50 mt-0.5 truncate">
                 {isGodPackMode
                   ? 'Guaranteed 100% High-Rarity Holo Foil hits in all slots.'
                   : 'Simulates genuine Takara Tomy official drop rates.'}
@@ -985,9 +971,6 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
           </div>
 
           <div className="flex items-center space-x-3 shrink-0">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-white/60 font-bold hidden sm:inline">
-              {isGodPackMode ? <span className="text-amber-300">GOD PACK ON</span> : 'OFF'}
-            </span>
             <button
               id="god-pack-mode-toggle"
               type="button"
@@ -1008,15 +991,16 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                   playSound.click();
                 }
               }}
-              className={`relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 transition-colors duration-200 ease-in-out focus:outline-none ${
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 transition-colors duration-200 ease-in-out focus:outline-none ${
                 isGodPackMode
                   ? 'bg-amber-500 border-amber-400'
                   : 'bg-zinc-800 border-white/20'
               }`}
+              title="Toggle God Pack mode"
             >
               <span
                 className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out mt-[2px] ml-[2px] flex items-center justify-center ${
-                  isGodPackMode ? 'translate-x-6 bg-amber-50' : 'translate-x-0'
+                  isGodPackMode ? 'translate-x-5 bg-amber-50' : 'translate-x-0'
                 }`}
               >
                 {isGodPackMode ? <Flame className="w-2.5 h-2.5 text-amber-600 fill-amber-500" /> : null}
@@ -1341,31 +1325,34 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               {/* REALISTIC FOIL BOOSTER PACK WITH SERRATED CRIMP & TEAR STRIP (SIZE 505x1007) */}
               <div
                 onClick={selectedSet.cards.length === 0 ? undefined : handleTearOpen}
-                className={`group relative w-[340px] sm:w-[390px] md:w-[440px] max-w-[90vw] aspect-[505/1007] rounded-2xl ${
+                className={`group relative w-[320px] sm:w-[380px] md:w-[420px] max-w-[90vw] aspect-[505/1007] rounded-2xl ${
                   selectedSet.cards.length === 0 ? 'cursor-default' : 'cursor-pointer'
-                } select-none overflow-hidden border-2 transition-all duration-300 hover:scale-[1.02] bg-slate-950 flex flex-col justify-between ${
+                } select-none overflow-hidden border-2 transition-all duration-300 hover:scale-[1.015] bg-slate-950 flex flex-col justify-between shadow-2xl ${
                   isGodPackMode
-                    ? 'border-amber-400/80 shadow-[0_0_60px_rgba(245,158,11,0.5)] hover:shadow-[0_0_90px_rgba(245,158,11,0.8)]'
-                    : 'border-fuchsia-500/60 shadow-[0_0_50px_rgba(217,70,239,0.3)] hover:shadow-[0_0_80px_rgba(217,70,239,0.6)]'
+                    ? 'border-amber-400/80 shadow-[0_0_60px_rgba(245,158,11,0.4)] hover:shadow-[0_0_80px_rgba(245,158,11,0.7)]'
+                    : 'border-fuchsia-500/50 shadow-[0_0_50px_rgba(217,70,239,0.25)] hover:shadow-[0_0_75px_rgba(217,70,239,0.5)]'
                 }`}
               >
+                {/* AMBIENT RUNNING FOIL LIGHT SWEEP */}
+                <div className="pack-ambient-foil-glare z-25" />
+
                 {/* TOP SERRATED FOIL CRIMP */}
-                <div className="h-8 w-full pack-crimp-top flex items-center justify-between px-4 z-30 shrink-0">
-                  <span className="text-[9px] font-mono uppercase tracking-widest text-white/40">
-                    {isGodPackMode ? 'WX-GOD-FOIL SEAL' : 'WX-FOIL SEAL'}
+                <div className="h-8 w-full pack-crimp-top flex items-center justify-between px-4 z-30 shrink-0 border-b border-black/40">
+                  <span className="text-[9px] font-mono tracking-widest text-white/50">
+                    {isGodPackMode ? 'WX-GOD-FOIL SEAL' : 'OFFICIAL FOIL SEAL'}
                   </span>
-                  <div className="flex space-x-1.5">
-                    <div className={`w-2 h-2 rounded-full animate-ping ${isGodPackMode ? 'bg-amber-400' : 'bg-fuchsia-400/40'}`} />
-                    <div className={`w-2 h-2 rounded-full ${isGodPackMode ? 'bg-yellow-300' : 'bg-indigo-400/40'}`} />
+                  <div className="flex space-x-1.5 items-center">
+                    <div className={`w-1.5 h-1.5 rounded-full ${isGodPackMode ? 'bg-amber-400 animate-ping' : 'bg-fuchsia-400/70'}`} />
+                    <div className={`w-1.5 h-1.5 rounded-full ${isGodPackMode ? 'bg-yellow-300' : 'bg-indigo-400/70'}`} />
                   </div>
                 </div>
 
                 {/* TEAR HERE PERFORATION STRIP */}
                 <div
-                  className={`relative z-20 py-2.5 px-4 border-y border-dashed flex items-center justify-between transition-colors ${
+                  className={`relative z-20 py-2.5 px-4 border-y border-dashed flex items-center justify-between transition-colors shadow-md ${
                     isGodPackMode
-                      ? 'bg-gradient-to-r from-amber-950/90 via-yellow-950/90 to-amber-950/90 border-amber-400/70 text-amber-200'
-                      : 'bg-gradient-to-r from-fuchsia-950/90 via-indigo-950/90 to-fuchsia-950/90 border-fuchsia-400/50 text-fuchsia-200 group-hover:border-fuchsia-300'
+                      ? 'bg-gradient-to-r from-amber-950/95 via-yellow-950/95 to-amber-950/95 border-amber-400/70 text-amber-200'
+                      : 'bg-gradient-to-r from-fuchsia-950/95 via-indigo-950/95 to-fuchsia-950/95 border-fuchsia-400/40 text-fuchsia-200 group-hover:border-fuchsia-300'
                   }`}
                 >
                   <div className="flex items-center space-x-2 font-bold text-xs uppercase tracking-[0.2em]">
@@ -1377,13 +1364,13 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                     ) : (
                       <>
                         <Sparkles className="w-4 h-4 text-fuchsia-400 animate-spin" />
-                        <span className="animate-pulse">PEEL / TEAR OPEN</span>
+                        <span className="tracking-widest">TEAR & PEEL OPEN</span>
                       </>
                     )}
                   </div>
                   <div className="flex items-center space-x-1.5 font-mono text-[10px]">
-                    <span className={isGodPackMode ? 'text-amber-200' : 'text-white/70'}>PULL</span>
-                    <span className={`font-black animate-bounce ${isGodPackMode ? 'text-amber-400' : 'text-fuchsia-400'}`}>▶▶</span>
+                    <span className={isGodPackMode ? 'text-amber-200' : 'text-white/60'}>PULL</span>
+                    <span className={`font-black ${isGodPackMode ? 'text-amber-400' : 'text-fuchsia-400'} group-hover:translate-x-1 transition-transform`}>▶▶</span>
                   </div>
                 </div>
 
@@ -1404,26 +1391,26 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                   <div className={`holo-shimmer-layer transition-opacity ${isGodPackMode ? 'opacity-80 group-hover:opacity-100' : 'opacity-50 group-hover:opacity-100'}`} />
 
                   {/* Glass Gloss Reflex Diagonal */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
                   {/* Pack Overlay Badge */}
-                  <div className="absolute bottom-4 inset-x-4 bg-[#0F0F12]/90 backdrop-blur-md p-3 rounded-xl border border-white/10 text-center shadow-lg">
-                    <span className={`text-[11px] font-mono font-bold block uppercase tracking-widest ${isGodPackMode ? 'text-amber-300' : 'text-fuchsia-400'}`}>
+                  <div className="absolute bottom-4 inset-x-4 bg-[#0A0A0E]/85 backdrop-blur-md px-4 py-3 rounded-xl border border-white/10 text-center shadow-lg">
+                    <span className={`text-[10px] font-mono font-bold block uppercase tracking-widest ${isGodPackMode ? 'text-amber-300' : 'text-fuchsia-400'}`}>
                       {isGodPackMode ? '★ GUARANTEED 100% HIGH RARITY ★' : 'Official WIXOSS Booster Pack (505x1007)'}
                     </span>
-                    <span className="text-xs sm:text-sm text-white/90 font-bold">
-                      {isGodPackMode ? `${selectedSet.cardsPerPack || 8} Ultra & Super Foils Inside` : `${selectedSet.cardsPerPack} Cards Per Pack • ${selectedSet.name}`}
+                    <span className="text-xs sm:text-sm text-white/95 font-semibold mt-0.5 block">
+                      {isGodPackMode ? `${selectedSet.cardsPerPack || 8} Ultra & Super Foils Inside` : `${selectedSet.cardsPerPack} Cards Per Pack · ${selectedSet.name}`}
                     </span>
                   </div>
                 </div>
 
                 {/* BOTTOM SERRATED FOIL CRIMP */}
-                <div className="h-8 w-full pack-crimp-bottom flex items-center justify-between px-4 z-30 shrink-0">
+                <div className="h-8 w-full pack-crimp-bottom flex items-center justify-between px-4 z-30 shrink-0 border-t border-black/40">
                   <span className="text-[9px] font-mono text-white/40">
                     {isGodPackMode ? 'GOD TIER SIMULATION' : `${selectedSet.era.toUpperCase()} ERA`}
                   </span>
-                  <span className={`text-[9px] font-mono font-bold ${isGodPackMode ? 'text-amber-400' : 'text-emerald-400'}`}>
-                    {isGodPackMode ? '100% FOIL HITS' : '100% UNTOUCHED'}
+                  <span className={`text-[9px] font-mono font-medium ${isGodPackMode ? 'text-amber-400' : 'text-emerald-400'}`}>
+                    {isGodPackMode ? '100% FOIL HITS' : 'AUTHENTIC SEAL'}
                   </span>
                 </div>
               </div>
@@ -1592,14 +1579,14 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                 </div>
               )}
 
-              <div className="w-full flex flex-wrap items-center justify-between gap-4 bg-[#141418] p-4 rounded-xl border border-white/10 shadow-xl">
-                <div className="flex flex-wrap items-center gap-2.5">
+              <div className="w-full flex flex-wrap items-center justify-between gap-3 bg-[#111116] p-3 sm:p-4 rounded-2xl border border-white/[0.08] shadow-xl">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={handleRevealAll}
                     disabled={allFlipped}
-                    className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 disabled:opacity-40 text-white font-bold text-xs uppercase tracking-widest flex items-center space-x-1.5 transition-all"
+                    className="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 disabled:opacity-40 text-white font-medium text-xs tracking-wide flex items-center space-x-1.5 transition-all"
                   >
-                    <Eye className="w-4 h-4" />
+                    <Eye className="w-4 h-4 text-fuchsia-400" />
                     <span>Reveal All</span>
                   </button>
 
@@ -1612,20 +1599,20 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                         handleResetPack();
                       }
                     }}
-                    className={`px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest flex items-center space-x-1.5 shadow-lg transition-all active:scale-95 ${
+                    className={`px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 shadow-md transition-all active:scale-95 ${
                       isGodPackMode
                         ? 'bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 shadow-amber-900/30'
                         : isQuickOpen
-                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-cyan-900/30 border border-cyan-400/40'
-                        : 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white shadow-fuchsia-900/20'
+                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-cyan-900/30 border border-cyan-400/30'
+                        : 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white shadow-fuchsia-900/30'
                     }`}
                     title={isQuickOpen ? "Open next pack instantly [Space/Enter]" : "Tear next pack"}
                   >
                     {isQuickOpen ? <Zap className="w-4 h-4 text-cyan-200 fill-cyan-300" /> : <RefreshCw className="w-4 h-4" />}
                     <span>
                       {isGodPackMode
-                        ? (isQuickOpen ? 'Instant Next God Pack' : 'Tear Next God Pack')
-                        : (isQuickOpen ? 'Quick Open Next Pack' : 'Tear Next Pack')}
+                        ? (isQuickOpen ? 'Next God Pack' : 'Tear Next God Pack')
+                        : (isQuickOpen ? 'Quick Next Pack' : 'Tear Next Pack')}
                     </span>
                   </button>
 
@@ -1633,16 +1620,16 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                     <>
                       <button
                         onClick={() => handleQuickOpenBatch(10)}
-                        className="px-3.5 py-2.5 rounded-xl bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-400/30 text-cyan-300 hover:text-cyan-200 text-xs font-mono font-bold flex items-center space-x-1 transition-all active:scale-95 shadow-sm"
+                        className="px-3 py-2 rounded-xl bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-400/30 text-cyan-300 hover:text-cyan-200 text-xs font-mono font-bold flex items-center space-x-1 transition-all active:scale-95 shadow-sm"
                         title="Instantly roll and add 10 packs to statistics"
                       >
                         <FastForward className="w-3.5 h-3.5" />
-                        <span>+10 Packs</span>
+                        <span>+10</span>
                       </button>
 
                       <button
                         onClick={handleResetPack}
-                        className="px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-white/60 hover:text-white text-xs font-mono transition-all flex items-center space-x-1"
+                        className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-white/60 hover:text-white text-xs font-mono transition-all flex items-center space-x-1"
                         title="Return to sealed pack preview"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
@@ -1654,17 +1641,17 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                   {onNavigateToCollection && (
                     <button
                       onClick={onNavigateToCollection}
-                      className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/15 text-white/90 hover:text-white font-bold text-xs uppercase tracking-widest flex items-center space-x-1.5 transition-all shadow"
+                      className="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-white/80 hover:text-white font-medium text-xs tracking-wide flex items-center space-x-1.5 transition-all shadow-sm"
                     >
-                      <BookOpen className="w-4 h-4 text-fuchsia-400" />
+                      <BookOpen className="w-3.5 h-3.5 text-fuchsia-400" />
                       <span>Collection</span>
                     </button>
                   )}
                 </div>
 
-                <div className="flex items-center space-x-2 bg-[#0F0F12] px-4 py-2 rounded border border-white/10">
-                  <span className="text-[10px] text-white/40 uppercase tracking-widest">Cards in Pack:</span>
-                  <span className={`text-sm font-mono font-bold ${isGodPackMode ? 'text-amber-300' : 'text-fuchsia-400'}`}>
+                <div className="flex items-center space-x-2 text-xs text-white/50 font-mono">
+                  <span>Pack contents:</span>
+                  <span className={`font-bold ${isGodPackMode ? 'text-amber-300' : 'text-fuchsia-400'}`}>
                     {openedCards.length} Cards
                   </span>
                 </div>
@@ -1692,18 +1679,18 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                       highlightRarity={true}
                     />
                     {flippedCards[idx] && (
-                      <div className="flex items-center space-x-1">
+                      <div className="flex items-center space-x-1 mt-1">
                         {['UR', 'SEC', 'UAR', 'DiR', 'LRP'].includes(card.rarity) ? (
-                          <span className="text-[10px] font-mono font-black text-amber-300 uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 animate-pulse flex items-center gap-1 shadow-[0_0_12px_rgba(251,191,36,0.6)]">
-                            <Sparkles className="w-3 h-3 text-amber-300 animate-spin" /> {card.rarity} PULL!
+                          <span className="text-[10px] font-mono font-bold text-amber-300 uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 flex items-center gap-1 shadow-sm">
+                            <Sparkles className="w-3 h-3 text-amber-300" /> {card.rarity} PULL
                           </span>
                         ) : ['SR', 'LR', 'PI', 'LRe', 'SRP'].includes(card.rarity) || card.type === 'PIECE' ? (
-                          <span className="text-[10px] font-mono font-bold text-fuchsia-300 uppercase tracking-widest px-2 py-0.5 rounded bg-fuchsia-500/10 border border-fuchsia-400/30 flex items-center gap-1 shadow-[0_0_8px_rgba(236,72,153,0.3)]">
+                          <span className="text-[10px] font-mono font-semibold text-fuchsia-300 uppercase tracking-wider px-2 py-0.5 rounded bg-fuchsia-500/10 border border-fuchsia-400/25 flex items-center gap-1">
                             <Sparkles className="w-3 h-3 text-fuchsia-400" /> {card.rarity}
                           </span>
                         ) : (
-                          <span className="text-[10px] font-mono font-bold text-white/50 uppercase tracking-wider">
-                            {card.code} • {card.rarity}
+                          <span className="text-[10px] font-mono text-white/50 tracking-wide">
+                            {card.code} · {card.rarity}
                           </span>
                         )}
                       </div>
