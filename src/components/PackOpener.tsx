@@ -37,7 +37,8 @@ import {
   ExternalLink,
   Sliders,
   Zap,
-  FastForward
+  FastForward,
+  Lock
 } from 'lucide-react';
 
 export type SimulationMode = 'pack' | 'box' | 'case';
@@ -204,6 +205,8 @@ interface PackOpenerProps {
   globalRarityCounts?: Record<string, number>;
   totalLifetimePacks?: number;
   onOpenProbabilityTracker?: () => void;
+  playerLevel?: number;
+  onOpenAccountModal?: () => void;
 }
 
 export const PackOpener: React.FC<PackOpenerProps> = ({
@@ -216,7 +219,9 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
   onNavigateToCustomPack,
   globalRarityCounts,
   totalLifetimePacks,
-  onOpenProbabilityTracker
+  onOpenProbabilityTracker,
+  playerLevel = 1,
+  onOpenAccountModal
 }) => {
   // Opening Mode: Single Pack, 1 Box, or 1 Case
   const [openMode, setOpenMode] = useState<SimulationMode>('pack');
@@ -273,6 +278,8 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
   const [recentPulls, setRecentPulls] = useState<RecentPullEntry[]>([]);
   const [recentPullsFilter, setRecentPullsFilter] = useState<'all' | 'pack' | 'box' | 'case' | 'hits_only'>('all');
   const [expandedPullIds, setExpandedPullIds] = useState<Record<string, boolean>>({});
+  const isCurrentSetLocked = Boolean(selectedSet.requiredLevel && playerLevel < selectedSet.requiredLevel);
+  const isSetLocked = (set: BoosterSet) => Boolean(set.requiredLevel && playerLevel < set.requiredLevel);
 
   const toggleExpandPull = (id: string) => {
     playSound.click();
@@ -294,6 +301,10 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
   // Single Pack Tear Handler
   const handleTearOpen = (forceQuick?: boolean) => {
+    if (isCurrentSetLocked) {
+      playSound.click();
+      return;
+    }
     if ((packState !== 'sealed' && packState !== 'opened') || selectedSet.cards.length === 0) return;
 
     const quick = forceQuick !== undefined ? forceQuick : isQuickOpen;
@@ -418,7 +429,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
   // Rapid Batch Opener for fast statistics gathering
   const handleQuickOpenBatch = (packCount: number = 10) => {
-    if (selectedSet.cards.length === 0) return;
+    if (isCurrentSetLocked || selectedSet.cards.length === 0) return;
     playSound.cardFlip();
 
     const allBatchCards: WixossCard[] = [];
@@ -528,7 +539,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
   // Mass Box / Case Simulator Handler
   const handleOpenBoxOrCase = (type: 'box' | 'case') => {
-    if (selectedSet.cards.length === 0) return;
+    if (isCurrentSetLocked || selectedSet.cards.length === 0) return;
     playSound.click();
     setIsSimulating(true);
 
@@ -724,6 +735,14 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               <span className="font-mono font-bold uppercase tracking-wider text-fuchsia-400">
                 {selectedSet.code}
               </span>
+              {isCurrentSetLocked && (
+                <>
+                  <span className="text-white/30" aria-hidden="true">·</span>
+                  <span className="text-amber-300 font-medium font-mono text-[10px] tracking-wide flex items-center gap-1 bg-amber-500/15 px-2 py-0.5 rounded border border-amber-500/30">
+                    <Lock className="w-2.5 h-2.5" /> Requires Lv.{selectedSet.requiredLevel}
+                  </span>
+                </>
+              )}
               <span className="text-white/30" aria-hidden="true">·</span>
               {selectedSet.era && (
                 <span className="text-indigo-300 font-medium font-mono text-[10px] tracking-wide">
@@ -758,7 +777,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               }`}
             >
               <Package className="w-3.5 h-3.5" />
-              <span>Pack (8C)</span>
+              <span>Pack ({selectedSet.cardsPerPack || 8}C)</span>
             </button>
 
             <button
@@ -855,6 +874,41 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               <span>Wiki Set Page</span>
               <ExternalLink className="w-3.5 h-3.5 ml-1" />
             </a>
+          )}
+        </div>
+      )}
+
+      {/* LOCKED BOOSTER PACK BANNER */}
+      {isCurrentSetLocked && (
+        <div className="w-full p-4.5 rounded-2xl bg-amber-950/30 border border-amber-500/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-amber-200 shadow-xl shadow-amber-950/20">
+          <div className="flex items-center space-x-3.5">
+            <div className="p-3 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 shrink-0">
+              <Lock className="w-6 h-6 text-amber-300" />
+            </div>
+            <div>
+              <div className="flex items-center space-x-2">
+                <span className="text-sm font-bold text-white tracking-wide">
+                  {selectedSet.name} ({selectedSet.code}) Locked
+                </span>
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 flex items-center gap-1">
+                  <Lock className="w-3 h-3" /> Requires Level {selectedSet.requiredLevel}
+                </span>
+              </div>
+              <p className="text-xs text-amber-200/80 mt-1">
+                You are currently <strong className="text-white">Selector Level {playerLevel}</strong>. Gain EXP by opening booster packs and acquiring cards to reach <strong className="text-amber-300">Level {selectedSet.requiredLevel}</strong> and unlock this pack!
+              </p>
+            </div>
+          </div>
+          {onOpenAccountModal && (
+            <button
+              onClick={() => {
+                playSound.click();
+                onOpenAccountModal();
+              }}
+              className="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 hover:text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-2 transition-all shrink-0 active:scale-95"
+            >
+              <span>View Selector Level ({playerLevel}/{selectedSet.requiredLevel})</span>
+            </button>
           )}
         </div>
       )}
@@ -1244,9 +1298,16 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                                   <div className="flex flex-col justify-between flex-1 min-w-0">
                                     <div>
                                       <div className="flex items-center justify-between gap-1 mb-1">
-                                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/25">
-                                          {set.code}
-                                        </span>
+                                        <div className="flex items-center gap-1.5">
+                                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/25">
+                                            {set.code}
+                                          </span>
+                                          {isSetLocked(set) && (
+                                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1">
+                                              <Lock className="w-2.5 h-2.5" /> Lv.{set.requiredLevel}
+                                            </span>
+                                          )}
+                                        </div>
                                         {isSelected && (
                                           <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 flex items-center gap-1">
                                             <Check className="w-3 h-3" /> Selected
@@ -1393,13 +1454,31 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                   {/* Glass Gloss Reflex Diagonal */}
                   <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
+                  {/* LOCKED OVERLAY IF CURRENT SET IS LOCKED */}
+                  {isCurrentSetLocked && (
+                    <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-20">
+                      <div className="p-3.5 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 mb-3 shadow-lg animate-pulse">
+                        <Lock className="w-8 h-8 text-amber-300" />
+                      </div>
+                      <span className="text-sm font-bold text-white uppercase tracking-wider block">
+                        LOCKED PACK
+                      </span>
+                      <span className="text-xs text-amber-300 font-semibold font-mono mt-1 block">
+                        Requires Selector Level {selectedSet.requiredLevel}
+                      </span>
+                      <span className="text-[11px] text-white/50 mt-1 block max-w-[200px]">
+                        Current Level: {playerLevel} / {selectedSet.requiredLevel}
+                      </span>
+                    </div>
+                  )}
+
                   {/* Pack Overlay Badge */}
                   <div className="absolute bottom-4 inset-x-4 bg-[#0A0A0E]/85 backdrop-blur-md px-4 py-3 rounded-xl border border-white/10 text-center shadow-lg">
-                    <span className={`text-[10px] font-mono font-bold block uppercase tracking-widest ${isGodPackMode ? 'text-amber-300' : 'text-fuchsia-400'}`}>
-                      {isGodPackMode ? '★ GUARANTEED 100% HIGH RARITY ★' : 'Official WIXOSS Booster Pack (505x1007)'}
+                    <span className={`text-[10px] font-mono font-bold block uppercase tracking-widest ${isCurrentSetLocked ? 'text-amber-300' : isGodPackMode ? 'text-amber-300' : 'text-fuchsia-400'}`}>
+                      {isCurrentSetLocked ? `🔒 LOCKED · REQUIRES LEVEL ${selectedSet.requiredLevel}` : isGodPackMode ? '★ GUARANTEED 100% HIGH RARITY ★' : 'Official WIXOSS Booster Pack (505x1007)'}
                     </span>
                     <span className="text-xs sm:text-sm text-white/95 font-semibold mt-0.5 block">
-                      {isGodPackMode ? `${selectedSet.cardsPerPack || 8} Ultra & Super Foils Inside` : `${selectedSet.cardsPerPack} Cards Per Pack · ${selectedSet.name}`}
+                      {isCurrentSetLocked ? `Reach Selector Level ${selectedSet.requiredLevel} to unlock` : isGodPackMode ? `${selectedSet.cardsPerPack || 8} Ultra & Super Foils Inside` : `${selectedSet.cardsPerPack} Cards Per Pack · ${selectedSet.name}`}
                     </span>
                   </div>
                 </div>
@@ -1418,9 +1497,9 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               <div className="w-full max-w-[440px] flex flex-col items-center gap-2">
                 <button
                   onClick={() => handleTearOpen()}
-                  disabled={selectedSet.cards.length === 0}
+                  disabled={selectedSet.cards.length === 0 || isCurrentSetLocked}
                   className={`w-full py-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.3em] flex items-center justify-center space-x-2 transition-all transform ${
-                    selectedSet.cards.length === 0
+                    selectedSet.cards.length === 0 || isCurrentSetLocked
                       ? 'bg-slate-800/80 border border-white/10 text-white/40 cursor-not-allowed'
                       : 'hover:scale-[1.02] active:scale-95 shadow-lg ' + (
                           isGodPackMode
@@ -1430,9 +1509,14 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                             : 'bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white shadow-[0_0_25px_rgba(217,70,239,0.4)]'
                         )
                   }`}
-                  title={isQuickOpen ? "Open pack instantly (skips peeling animation) [Space/Enter]" : "Tear and peel pack"}
+                  title={isCurrentSetLocked ? `Requires Selector Level ${selectedSet.requiredLevel} to open` : isQuickOpen ? "Open pack instantly (skips peeling animation) [Space/Enter]" : "Tear and peel pack"}
                 >
-                  {selectedSet.cards.length === 0 ? (
+                  {isCurrentSetLocked ? (
+                    <span className="flex items-center gap-2 text-amber-300">
+                      <Lock className="w-4 h-4 text-amber-400" />
+                      LOCKED • REQUIRES LEVEL {selectedSet.requiredLevel}
+                    </span>
+                  ) : selectedSet.cards.length === 0 ? (
                     <span>BOOSTER PACK REGISTERED (0 CARDS)</span>
                   ) : isGodPackMode ? (
                     <>
@@ -1455,8 +1539,13 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                 {isQuickOpen && selectedSet.cards.length > 0 && (
                   <button
                     onClick={() => handleQuickOpenBatch(10)}
-                    className="w-full py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-400/30 text-cyan-300 hover:text-cyan-200 transition-all active:scale-95 shadow-sm"
-                    title="Instantly roll and add 10 packs to statistics"
+                    disabled={isCurrentSetLocked}
+                    className={`w-full py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all shadow-sm ${
+                      isCurrentSetLocked
+                        ? 'bg-slate-800/40 border border-white/5 text-white/30 cursor-not-allowed'
+                        : 'bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-400/30 text-cyan-300 hover:text-cyan-200 active:scale-95'
+                    }`}
+                    title={isCurrentSetLocked ? `Requires Selector Level ${selectedSet.requiredLevel}` : "Instantly roll and add 10 packs to statistics"}
                   >
                     <FastForward className="w-3.5 h-3.5 text-cyan-400" />
                     <span>Quick Open 10 Packs (Batch Roll)</span>
@@ -1886,16 +1975,21 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
             <button
               onClick={() => handleOpenBoxOrCase(openMode === 'box' ? 'box' : 'case')}
-              disabled={isSimulating || selectedSet.cards.length === 0}
+              disabled={isSimulating || selectedSet.cards.length === 0 || isCurrentSetLocked}
               className={`px-8 py-3.5 rounded disabled:opacity-50 font-bold text-xs uppercase tracking-[0.25em] flex items-center space-x-2 shadow-lg transition-transform active:scale-95 shrink-0 ${
-                selectedSet.cards.length === 0
+                selectedSet.cards.length === 0 || isCurrentSetLocked
                   ? 'bg-slate-800 border border-white/10 text-white/40 cursor-not-allowed'
                   : isGodPackMode
                   ? 'bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black shadow-amber-900/40'
                   : 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white shadow-fuchsia-900/30'
               }`}
             >
-              {selectedSet.cards.length === 0 ? (
+              {isCurrentSetLocked ? (
+                <span className="flex items-center gap-1.5 text-amber-300">
+                  <Lock className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Locked (Requires Lv. {selectedSet.requiredLevel})</span>
+                </span>
+              ) : selectedSet.cards.length === 0 ? (
                 <span>SET PROFILE INITIALIZED (0 CARDS)</span>
               ) : isGodPackMode ? (
                 <>

@@ -245,6 +245,8 @@ export default function App() {
             globalRarityCounts={globalRarityCounts}
             totalLifetimePacks={stats.totalPacksOpened || 0}
             onOpenProbabilityTracker={() => setIsProbabilityModalOpen(true)}
+            playerLevel={account.level}
+            onOpenAccountModal={() => setIsAccountModalOpen(true)}
           />
         )}
 

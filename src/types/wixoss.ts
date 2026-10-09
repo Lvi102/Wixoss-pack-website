@@ -264,6 +264,7 @@ export interface BoosterSet {
   takaratomyPages?: { page: number; url: string }[];
   cards: WixossCard[];
   hasPack?: boolean;      // When false, indicates this card set has NO booster pack in PackOpener
+  requiredLevel?: number; // Minimum player level required to unlock opening this pack (e.g. 10 for Promotional Pack)
 }
 
 export interface CollectionItem {

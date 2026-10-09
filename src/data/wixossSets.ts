@@ -15,6 +15,7 @@ import {
   WX_PR_101_TO_474_CARDS,
   WX_PR_ALL_CARDS
 } from './pr001to474Cards';
+import { WX_PR_K_ALL_CARDS } from './prK001to085Cards';
 import { WX_SP_01_TO_39_CARDS } from './SPAllStarCard';
 
 // Official Takara Tomy Card Image Map & Resolver (100% Authentic, Zero AI Artwork)
@@ -2904,8 +2905,8 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     packPrice: 4.99,
     boxPrice: 89.99,
     cardsPerPack: 5,
-    packsPerBox: 20,
-    boxesPerCase: 18,
+    packsPerBox: 30,
+    boxesPerCase: 10,
     description: 'The complete official promotional card archive of WIXOSS spanning PR-001 through PR-474 (475 cards total)! Features official Takara Tomy database artwork, tournament participation cards, Card Gamer magazine appendices, event exclusives, and iconic Arts across all classic eras.',
     coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-001.jpg',
     themeColor: 'from-amber-500 via-rose-500 to-indigo-600',
@@ -2914,7 +2915,31 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     takaratomyPages: [
       { page: 1, url: 'https://www.takaratomy.co.jp/products/wixoss/card/card_list.php?keyword=&keyword_target=%E3%82%AB%E3%83%BC%E3%83%89No&product_no=PR' }
     ],
-    cards: WX_PR_ALL_CARDS
+    cards: WX_PR_ALL_CARDS,
+    requiredLevel: 10
+  },
+  {
+    id: 'wx-pr-k',
+    code: 'PR-K',
+    name: 'PROMOTIONAL PACK (PR-K001 - PR-K085)',
+    subName: 'Key Selection Official Promotional Cards Archive',
+    era: 'Promotional Pack',
+    releaseDate: '2018-04-26',
+    packPrice: 4.99,
+    boxPrice: 89.99,
+    cardsPerPack: 5,
+    packsPerBox: 30,
+    boxesPerCase: 10,
+    description: 'The complete official Key Selection promotional card archive of WIXOSS spanning PR-K001 through PR-K085! Featuring tournament participation awards, Card Gamer magazine appendices, WIXOSS Magazine exclusives, Corocoro Aniki cards, and commemorative Key & LRIG cards.',
+    coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-K001.jpg',
+    themeColor: 'from-blue-600 via-indigo-600 to-purple-600',
+    featuredLRIGs: ['Layla', 'Piruluk', 'Midoriko', 'Guzuko', 'Tama', 'Remember', 'Ril', 'Carnival', 'Mugen', 'Eldora', 'Yuki', 'Yuzuki', 'Yuri', 'Umr', 'Tawil', 'At'],
+    wikiUrl: 'https://wixoss.fandom.com/wiki/Promotional',
+    takaratomyPages: [
+      { page: 1, url: 'https://www.takaratomy.co.jp/products/wixoss/card/card_list.php?keyword=&keyword_target=%E3%82%AB%E3%83%BC%E3%83%89No&product_no=PR' }
+    ],
+    cards: WX_PR_K_ALL_CARDS,
+    requiredLevel: 10
   },
   {
     id: 'wx-sp',
