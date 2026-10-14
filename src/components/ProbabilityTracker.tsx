@@ -29,6 +29,7 @@ import {
 } from '../utils/probabilityAnalytics';
 import { playSound } from '../utils/audio';
 import { D3ProbabilityBarChart } from './D3ProbabilityBarChart';
+import { RechartsStackedBarChart } from './RechartsStackedBarChart';
 
 interface ProbabilityTrackerProps {
   rarityCounts: Record<string, number>;
@@ -53,8 +54,8 @@ export const ProbabilityTracker: React.FC<ProbabilityTrackerProps> = ({
   onClose,
   onNavigateToSimulator
 }) => {
-  // Chart Display Mode: 'd3-bar' (D3 Grouped Comparative Bar Chart), 'dual' (Side-by-Side Pie), 'donut' (Concentric Rings), or 'focused' (Single Donut with Switcher)
-  const [chartMode, setChartMode] = useState<'d3-bar' | 'dual' | 'concentric' | 'focused'>('d3-bar');
+  // Chart Display Mode: 'stacked-bar' (Recharts Stacked Bar Chart), 'd3-bar' (D3 Grouped Comparative Bar Chart), 'dual' (Side-by-Side Pie), 'concentric' (Concentric Rings), or 'focused' (Single Donut with Switcher)
+  const [chartMode, setChartMode] = useState<'stacked-bar' | 'd3-bar' | 'dual' | 'concentric' | 'focused'>('stacked-bar');
   // Rarity Scope: 'all' (All 12 rarities) vs 'hits' (SR+ hits only)
   const [rarityScope, setRarityScope] = useState<'hits' | 'all'>('hits');
   // Focused Chart target in 'focused' mode: 'actual' or 'official'
@@ -192,7 +193,20 @@ export const ProbabilityTracker: React.FC<ProbabilityTrackerProps> = ({
           </div>
 
           {/* CHART LAYOUT MODE */}
-          <div className="flex items-center bg-[#0A0A0E] p-1 rounded-xl border border-white/10">
+          <div className="flex flex-wrap items-center bg-[#0A0A0E] p-1 rounded-xl border border-white/10 gap-0.5">
+            <button
+              id="tracker-recharts-stacked-bar-btn"
+              onClick={() => { setChartMode('stacked-bar'); playSound.click(); }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 ${
+                chartMode === 'stacked-bar'
+                  ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-sm'
+                  : 'text-white/40 hover:text-white'
+              }`}
+              title="Recharts Stacked Bar Chart of Rarity Distribution"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>Stacked Bar</span>
+            </button>
             <button
               id="tracker-d3-bar-mode-btn"
               onClick={() => { setChartMode('d3-bar'); playSound.click(); }}
@@ -204,7 +218,7 @@ export const ProbabilityTracker: React.FC<ProbabilityTrackerProps> = ({
               title="D3.js Comparative Bar Chart (Pull Rate vs Official Rates)"
             >
               <BarChart3 className="w-3.5 h-3.5" />
-              <span>D3 Bar Chart</span>
+              <span>D3 Bar</span>
             </button>
             <button
               id="tracker-dual-pie-mode-btn"
@@ -374,6 +388,16 @@ export const ProbabilityTracker: React.FC<ProbabilityTrackerProps> = ({
               </button>
             )}
           </div>
+        ) : chartMode === 'stacked-bar' ? (
+          /* RECHARTS STACKED BAR CHART COMPONENT */
+          <RechartsStackedBarChart
+            data={activeDataset}
+            totalCards={analytics.totalCards}
+            totalPacks={analytics.totalPacksEstimated}
+            hoveredRarity={hoveredRarity}
+            onHoverRarity={setHoveredRarity}
+            scope={rarityScope}
+          />
         ) : chartMode === 'd3-bar' ? (
           /* D3.JS INTERACTIVE COMPARATIVE BAR CHART */
           <D3ProbabilityBarChart

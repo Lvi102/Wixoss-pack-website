@@ -197,8 +197,10 @@ export function getCardRarityMap(): Record<string, string> {
 
 /**
  * Returns the EXP yield for a card:
- * - High Tiers (UR, DiR, SCR, SEC, UAR): 100 EXP
- * - Standard Tiers (C to LR / PI, including C, TK, R, LC, SR, LR, PI, LRe, LRP, SRP): 10 EXP
+ * - Tier 1 (C, R, LC, TK, PR, SP, ST, P-ST): 10 EXP
+ * - Tier 2 (SR, LR, PI, FAR, LRe, SSR): 20 EXP
+ * - Tier 3 (SLR, LRP, SRP): 35 EXP
+ * - Tier 4 (UR, UAR, SCR, SEC, DiR, ???): 50 EXP
  */
 export function getCardExpValue(rarityOrId?: string): number {
   if (!rarityOrId) return 10;
@@ -209,23 +211,53 @@ export function getCardExpValue(rarityOrId?: string): number {
     rarity = map[rarityOrId];
   }
   
-  const upper = rarity.toUpperCase();
-  // UR, DiR, SCR, SEC, UAR -> 100 EXP
+  const upper = rarity.toUpperCase().trim();
+
+  // Tier 4: UR / UAR / SCR / SEC / DiR (50 EXP)
   if (
     upper === 'UR' || 
-    upper === 'DIR' || 
+    upper === 'UAR' || 
     upper === 'SCR' || 
     upper === 'SEC' || 
-    upper === 'UAR' ||
+    upper === 'DIR' ||
+    upper === '???' ||
     upper.endsWith('SCR') ||
     upper.endsWith('SEC') ||
     upper.endsWith('UR') ||
-    upper.endsWith('DIR')
+    upper.endsWith('DIR') ||
+    upper.endsWith('UAR')
   ) {
-    return 100;
+    return 50;
   }
 
-  // C to LR / PI (C, TK, R, LC, SR, LR, PI, LRe, LRP, SRP) -> 10 EXP
+  // Tier 3: SLR / LRP / SRP (35 EXP)
+  if (
+    upper === 'SLR' ||
+    upper === 'LRP' ||
+    upper === 'SRP' ||
+    upper.endsWith('SLR') ||
+    upper.endsWith('LRP') ||
+    upper.endsWith('SRP')
+  ) {
+    return 35;
+  }
+
+  // Tier 2: SR / LR / PI / FAR (and LRe, SSR) (20 EXP)
+  if (
+    upper === 'SR' ||
+    upper === 'LR' ||
+    upper === 'PI' ||
+    upper === 'FAR' ||
+    upper === 'LRE' ||
+    upper === 'SSR' ||
+    upper.endsWith('SR') ||
+    upper.endsWith('LR') ||
+    upper.endsWith('FAR')
+  ) {
+    return 20;
+  }
+
+  // Tier 1: C / R / LC / TK / PR / SP (and ST, P-ST) -> 10 EXP
   return 10;
 }
 

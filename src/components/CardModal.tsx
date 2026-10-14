@@ -94,9 +94,13 @@ export const CardModal: React.FC<CardModalProps> = ({
                   {card.rarity}
                 </span>
                 <span className={`px-2 py-1 text-xs font-mono font-bold rounded-lg border ${
-                  getCardExpValue(card.rarity) === 100
-                    ? 'bg-amber-500/15 text-amber-300 border-amber-400/30'
-                    : 'bg-fuchsia-500/10 text-fuchsia-300 border-fuchsia-400/20'
+                  getCardExpValue(card.rarity) >= 50
+                    ? 'bg-amber-500/15 text-amber-300 border-amber-400/40 shadow-sm'
+                    : getCardExpValue(card.rarity) >= 35
+                    ? 'bg-purple-500/15 text-purple-300 border-purple-400/35'
+                    : getCardExpValue(card.rarity) >= 20
+                    ? 'bg-fuchsia-500/10 text-fuchsia-300 border-fuchsia-400/25'
+                    : 'bg-white/5 text-slate-300 border-white/10'
                 }`}>
                   +{getCardExpValue(card.rarity)} XP
                 </span>
