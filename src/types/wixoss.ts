@@ -21,6 +21,7 @@ export type CardRarity =
   | 'LRP'  // LRIG Rare Parallel
   | 'SRP'  // Super Rare Parallel
   | 'PR'   // Promotional Card
+  | 'Re'   // Reprint / English Edition Re-print
   | 'SP';  // Special Promotional Card (SP Series)
 
 export type CardType = 'LRIG' | 'SIGNI' | 'SPELL' | 'ARTS' | 'PIECE' | 'COIN' | 'TOKEN' | 'RESONA' | 'KEY';

@@ -1474,9 +1474,15 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
                   {/* Pack Overlay Badge */}
                   <div className="absolute bottom-4 inset-x-4 bg-[#0A0A0E]/85 backdrop-blur-md px-4 py-3 rounded-xl border border-white/10 text-center shadow-lg">
-                    <span className={`text-[10px] font-mono font-bold block uppercase tracking-widest ${isCurrentSetLocked ? 'text-amber-300' : isGodPackMode ? 'text-amber-300' : 'text-fuchsia-400'}`}>
-                      {isCurrentSetLocked ? `🔒 LOCKED · REQUIRES LEVEL ${selectedSet.requiredLevel}` : isGodPackMode ? '★ GUARANTEED 100% HIGH RARITY ★' : 'Official WIXOSS Booster Pack (505x1007)'}
-                    </span>
+                    {isCurrentSetLocked ? (
+                      <span className="text-[10px] font-mono font-bold block uppercase tracking-widest text-amber-300">
+                        🔒 LOCKED · REQUIRES LEVEL {selectedSet.requiredLevel}
+                      </span>
+                    ) : isGodPackMode ? (
+                      <span className="text-[10px] font-mono font-bold block uppercase tracking-widest text-amber-300">
+                        ★ GUARANTEED 100% HIGH RARITY ★
+                      </span>
+                    ) : null}
                     <span className="text-xs sm:text-sm text-white/95 font-semibold mt-0.5 block">
                       {isCurrentSetLocked ? `Reach Selector Level ${selectedSet.requiredLevel} to unlock` : isGodPackMode ? `${selectedSet.cardsPerPack || 8} Ultra & Super Foils Inside` : `${selectedSet.cardsPerPack} Cards Per Pack · ${selectedSet.name}`}
                     </span>

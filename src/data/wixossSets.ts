@@ -17,6 +17,8 @@ import {
 } from './pr001to474Cards';
 import { WX_PR_K_ALL_CARDS } from './prK001to085Cards';
 import { WX_SP_01_TO_39_CARDS } from './SPAllStarCard';
+import { WXDI_P08_SPREAD_DIVA_ALL_CARDS } from './wxdiP08Cards';
+import { WX02_STIRRED_SELECTOR_ALL_CARDS } from './wx02pCards';
 
 // Official Takara Tomy Card Image Map & Resolver (100% Authentic, Zero AI Artwork)
 import officialCardImageMapRaw from './officialCardImageMap.json';
@@ -34,6 +36,7 @@ export const OFFICIAL_CARD_PLACEHOLDER = 'https://www.takaratomy.co.jp/products/
 
 // Official Booster Pack Package Images
 export const SERVED_SELECTOR_PACK_IMAGE = '/images/packs/wx-01.jpg'; // https://static.wikia.nocookie.net/selector-wixoss/images/6/68/WX-01.jpg/revision/latest?cb=20140828224944
+export const STIRRED_SELECTOR_PACK_IMAGE = '/images/packs/wx-02.jpg'; // https://static.wikia.nocookie.net/selector-wixoss/images/f/f3/WX-02.jpg/revision/latest?cb=20140828225209
 export const KLAXON_PACK_IMAGE = '/images/packs/wxk-p01.jpg'; // https://static.wikia.nocookie.net/selector-wixoss/images/f/f9/WXK-P01.jpg/revision/latest?cb=20180208105124
 export const GLOWING_DIVA_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_01.png';
 export const SPREAD_DIVA_BOX_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_08.png';
@@ -2762,6 +2765,25 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     wikiUrl: 'https://wixoss.fandom.com/wiki/WX-01_Served_Selector',
     cards: WX01_SERVED_SELECTOR_ALL_CARDS
   },
+  {
+    id: 'wx-02',
+    code: 'WX-02',
+    name: 'STIRRED SELECTOR',
+    subName: 'All Star Selector Season 2',
+    era: 'All Star',
+    releaseDate: '2014-06-26',
+    packPrice: 3.50,
+    boxPrice: 59.99,
+    cardsPerPack: 7,
+    packsPerBox: 20,
+    boxesPerCase: 18,
+    description: 'The second historic WIXOSS booster pack! Introduces the debut of Red LRIG Yuzuki and Blue LRIG Eldora, along with Level 4 LRIG evolutions for Tama and Urith, powerful Arts (White Hope, Black Desire), and parallel foil cards.',
+    coverImage: STIRRED_SELECTOR_PACK_IMAGE,
+    themeColor: 'from-blue-600 via-indigo-600 to-purple-600',
+    featuredLRIGs: ['Yuzuki', 'Eldora', 'Tama', 'Urith'],
+    wikiUrl: 'https://wixoss.fandom.com/wiki/WX-02_Stirred_Selector',
+    cards: WX02_STIRRED_SELECTOR_ALL_CARDS
+  },
 
   // 2. KEY SELECTION ERA
   {
@@ -2821,11 +2843,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     cardsPerPack: 8,
     packsPerBox: 14,
     boxesPerCase: 16,
-    description: 'Diva Selection expansion pack SPREAD DIVA! Features Mikoto, Maho, Yukino, Tamamo, Hijikata, Bang, LION, LOVIT, WOLF, Urith, and powerful Pieces!',
+    description: 'Diva Selection expansion pack SPREAD DIVA! Introduces Selector-era Spread season LRIGs Iona, Ann, and Eldora along with Yukayuka, plus Memoria SIGNI and assist LRIGs for Tama, Piruluk, and Ril!',
     coverImage: SPREAD_DIVA_BOX_IMAGE,
     themeColor: 'from-blue-600 via-indigo-600 to-cyan-500',
-    featuredLRIGs: ['Mikoto', 'Maho', 'Yukino', 'Tamamo', 'Hijikata', 'Urith'],
-    cards: fillSetPacks(SPREAD_DIVA_CARDS, 'WXDi-P08', 'Spread')
+    featuredLRIGs: ['Yukayuka', 'Eldora', 'Ann', 'Iona', 'Tama', 'Piruluk', 'Ril'],
+    cards: WXDI_P08_SPREAD_DIVA_ALL_CARDS
   },
 
   // 4. DIVA 10TH ANNIVERSARY ERA
