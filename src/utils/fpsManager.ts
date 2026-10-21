@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 
-export type FpsTarget = 60 | 120 | 200;
+export type FpsTarget = 30 | 60 | 120 | 200;
 
 export interface FpsStats {
   fps: number;
@@ -17,6 +17,7 @@ const STORAGE_KEY = 'wixoss_target_fps';
 export function getStoredFpsTarget(): FpsTarget {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === '30') return 30;
     if (saved === '60') return 60;
     if (saved === '200') return 200;
     if (saved === '120') return 120;
@@ -46,8 +47,8 @@ export function useFpsMeter(enabled: boolean = true) {
   const [stats, setStats] = useState<FpsStats>(() => ({
     fps: targetFps,
     targetFps,
-    frameTimeMs: targetFps === 200 ? 5.0 : targetFps === 120 ? 8.3 : 16.7,
-    targetFrameTimeMs: targetFps === 200 ? 5.0 : targetFps === 120 ? 8.33 : 16.67,
+    frameTimeMs: targetFps === 200 ? 5.0 : targetFps === 120 ? 8.3 : targetFps === 60 ? 16.7 : 33.3,
+    targetFrameTimeMs: targetFps === 200 ? 5.0 : targetFps === 120 ? 8.33 : targetFps === 60 ? 16.67 : 33.33,
     quality: 'optimal',
     droppedFrames: 0,
     isHighRefresh: targetFps > 60
@@ -75,7 +76,7 @@ export function useFpsMeter(enabled: boolean = true) {
 
     let isMounted = true;
     let frameCounter = 0;
-    const targetInterval = targetFps === 200 ? 5.0 : targetFps === 120 ? 8.33 : 16.67;
+    const targetInterval = targetFps === 200 ? 5.0 : targetFps === 120 ? 8.33 : targetFps === 60 ? 16.67 : 33.33;
 
     let rafId: number | null = null;
     let timerId: number | null = null;

@@ -12,7 +12,10 @@ import {
   Trophy, 
   AlertCircle,
   X,
-  CreditCard
+  CreditCard,
+  Sliders,
+  Sparkles,
+  Zap
 } from 'lucide-react';
 import { UserAccount } from '../types/account';
 import { 
@@ -30,6 +33,7 @@ import {
   formatTransferPin,
   calculateLevelAndExp
 } from '../utils/accountManager';
+import { getStoredHoloEnabled, applyHoloAnimationSpeed } from '../utils/holoAnimationManager';
 
 interface AccountModalProps {
   isOpen: boolean;
@@ -38,7 +42,7 @@ interface AccountModalProps {
   onAccountChange: (account: UserAccount) => void;
 }
 
-type AccountTab = 'profile' | 'transfer' | 'switch';
+type AccountTab = 'profile' | 'transfer' | 'switch' | 'settings';
 
 export const AccountModal: React.FC<AccountModalProps> = ({
   isOpen,
@@ -66,6 +70,19 @@ export const AccountModal: React.FC<AccountModalProps> = ({
 
   // New Account state
   const [newAccName, setNewAccName] = useState('');
+
+  // Visual Effects settings
+  const [isHoloFoilEnabled, setIsHoloFoilEnabled] = useState<boolean>(() => getStoredHoloEnabled());
+
+  const handleToggleHoloFoil = () => {
+    if (isHoloFoilEnabled) {
+      applyHoloAnimationSpeed('off');
+      setIsHoloFoilEnabled(false);
+    } else {
+      applyHoloAnimationSpeed('2min');
+      setIsHoloFoilEnabled(true);
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -221,6 +238,18 @@ export const AccountModal: React.FC<AccountModalProps> = ({
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             Profiles ({allAccountsList.length})
+          </button>
+
+          <button
+            onClick={() => setActiveTab('settings')}
+            className={`pb-3 px-3 text-xs font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-all ${
+              activeTab === 'settings'
+                ? 'border-fuchsia-500 text-fuchsia-400'
+                : 'border-transparent text-white/50 hover:text-white/80'
+            }`}
+          >
+            <Sliders className="w-3.5 h-3.5" />
+            Settings & Accessibility
           </button>
         </div>
 
@@ -621,6 +650,69 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 </div>
               </div>
 
+            </div>
+          )}
+
+          {/* ================= TAB 4: SETTINGS & ACCESSIBILITY ================= */}
+          {activeTab === 'settings' && (
+            <div className="space-y-5 animate-fade-in">
+              <div className="border-b border-white/[0.08] pb-3">
+                <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                  <Sliders className="w-4 h-4 text-fuchsia-400" />
+                  Visual Effects & Accessibility
+                </h3>
+                <p className="text-xs text-white/50 mt-1">
+                  Adjust animations and visual effects for reduced motion, sensory preferences, or maximum device performance.
+                </p>
+              </div>
+
+
+              {/* HOLOGRAPHIC FOIL SHIMMER ANIMATION */}
+              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 flex items-start justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-amber-400" />
+                    <span className="text-xs font-bold text-white uppercase tracking-wider">
+                      Holographic Foil Card Shimmer
+                    </span>
+                    <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
+                      isHoloFoilEnabled 
+                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' 
+                        : 'bg-zinc-800 text-white/40'
+                    }`}>
+                      {isHoloFoilEnabled ? 'Active' : 'Disabled'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-white/60 leading-relaxed max-w-md">
+                    Enables dynamic rainbow diffraction and prismatic glitter sweeps across Super Rare (SR), LRIG Rare (LR), and Secret cards.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={isHoloFoilEnabled}
+                  onClick={handleToggleHoloFoil}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 transition-colors duration-200 ease-in-out focus:outline-none ${
+                    isHoloFoilEnabled ? 'bg-amber-500 border-amber-400' : 'bg-zinc-800 border-white/20'
+                  }`}
+                  title="Toggle Holographic Foil Shimmer"
+                >
+                  <span
+                    className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out mt-[2px] ml-[2px] ${
+                      isHoloFoilEnabled ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {/* ACCESSIBILITY COMPLIANCE NOTE */}
+              <div className="p-3 rounded-lg bg-blue-950/20 border border-blue-500/30 text-blue-200/80 text-[11px] leading-relaxed flex items-center gap-2.5">
+                <Zap className="w-4 h-4 text-blue-400 shrink-0" />
+                <span>
+                  The simulator automatically syncs with system-level <code>prefers-reduced-motion</code> settings. Disabling 3D animations removes camera shaking, shockwaves, and rotating bursts.
+                </span>
+              </div>
             </div>
           )}
 

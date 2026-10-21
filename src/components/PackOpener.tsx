@@ -35,11 +35,12 @@ import {
   Filter,
   RotateCcw,
   ExternalLink,
-  Sliders,
   Zap,
   FastForward,
-  Lock
+  Lock,
+  Sliders
 } from 'lucide-react';
+import { getStored3DAnimationsEnabled, ANIMATIONS_CHANGED_EVENT } from '../utils/animationAccessibilityManager';
 
 export type SimulationMode = 'pack' | 'box' | 'case';
 export type { RecentPackHistoryEntry } from './RecentPackHistory';
@@ -253,6 +254,25 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
     }
   };
 
+  // --- 3D PACK OPENING & CARD REVEAL ACCESSIBILITY TOGGLE ---
+  const [is3DAnimEnabled, setIs3DAnimEnabled] = useState<boolean>(() => getStored3DAnimationsEnabled());
+
+  React.useEffect(() => {
+    const handleAnimChange = (e: Event) => {
+      const customEvent = e as CustomEvent<boolean>;
+      if (typeof customEvent.detail === 'boolean') {
+        setIs3DAnimEnabled(customEvent.detail);
+      } else {
+        setIs3DAnimEnabled(getStored3DAnimationsEnabled());
+      }
+    };
+    window.addEventListener(ANIMATIONS_CHANGED_EVENT, handleAnimChange);
+    return () => {
+      window.removeEventListener(ANIMATIONS_CHANGED_EVENT, handleAnimChange);
+    };
+  }, []);
+
+
   // --- SINGLE PACK STATE ---
   const [packState, setPackState] = useState<'sealed' | 'tearing' | 'opened'>('sealed');
   const [openedCards, setOpenedCards] = useState<WixossCard[]>([]);
@@ -365,6 +385,60 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
     }
 
     playSound.packTear();
+
+    // If 3D animations are disabled for accessibility / reduced motion, open immediately without peeling delay
+    if (!is3DAnimEnabled) {
+      setPackState('opened');
+      setFlippedCards(Array(cards.length).fill(false));
+      playSound.cardFlip();
+
+      if (isGodPackMode) {
+        playSound.godPackFanfare();
+      } else {
+        const hasUltra = cards.some(c => ['SCR', 'SEC', 'UR', 'UAR', 'LRP', 'DiR'].includes(c.rarity));
+        const hasSuper = cards.some(c => ['SR', 'LR', 'PI', 'LRe'].includes(c.rarity) || c.type === 'PIECE');
+        if (hasUltra) {
+          playSound.superRareFanfare();
+        } else if (hasSuper) {
+          playSound.rareChime();
+        }
+      }
+
+      // Record opened cards in active collection (Free opening)
+      onCardsOpened(cards, 0);
+
+      // Record in Recent Pack History (Last 10 packs)
+      const topHit = getTopHitFromCards(cards);
+      const packHistoryItem: RecentPackHistoryEntry = {
+        id: `pack-history-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        packNumber: packSequenceCount,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        set: selectedSet,
+        cards: cards,
+        isGodPack: isGodPackMode,
+        topHit: topHit
+      };
+      setPackSequenceCount(prev => prev + 1);
+      setRecentPackHistory(prev => [packHistoryItem, ...prev].slice(0, 50));
+
+      // Record in Recent Pulls Session Log
+      const packTopHits = cards.filter(c => ['SCR', 'SEC', 'SR', 'LR', 'PI', 'LRe', 'UAR', 'UR', 'DiR', 'LRP', 'SRP'].includes(c.rarity) || c.type === 'PIECE');
+      const newEntry: RecentPullEntry = {
+        id: `pull-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        mode: 'pack',
+        setName: selectedSet.name,
+        setCode: selectedSet.code,
+        setCoverImage: selectedSet.coverImage,
+        isGodPack: isGodPackMode,
+        cards: cards,
+        topHits: packTopHits,
+        totalCount: cards.length
+      };
+      setRecentPulls(prev => [newEntry, ...prev].slice(0, 40));
+      return;
+    }
+
     setPackState('tearing');
     setFlippedCards(Array(cards.length).fill(false));
 
@@ -937,16 +1011,16 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
                 <span className="text-xs font-semibold tracking-wide text-white">
-                  Quick Open Mode
+                  Quick Open
                 </span>
                 <span className={`text-[10px] font-mono tracking-wider ${isQuickOpen ? 'text-cyan-300 font-bold' : 'text-white/40'}`}>
-                  {isQuickOpen ? '· Instant' : '· Animated'}
+                  {isQuickOpen ? '· Instant' : '· Normal'}
                 </span>
               </div>
               <p className="text-[11px] text-white/50 mt-0.5 truncate">
                 {isQuickOpen
-                  ? 'Peeling animation bypassed for instant pack & statistics rolling.'
-                  : 'Realistic foil peeling animation on tear.'}
+                  ? 'Instant batch roll.'
+                  : 'Normal pack sequence.'}
               </p>
             </div>
           </div>
@@ -988,6 +1062,7 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
           </div>
         </div>
 
+
         {/* GOD PACK MODE TESTING TOGGLE BANNER */}
         <div
           id="god-pack-banner"
@@ -1018,8 +1093,8 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               </div>
               <p className="text-[11px] text-white/50 mt-0.5 truncate">
                 {isGodPackMode
-                  ? 'Guaranteed 100% High-Rarity Holo Foil hits in all slots.'
-                  : 'Simulates genuine Takara Tomy official drop rates.'}
+                  ? 'Guaranteed 100% High-Rarity hits.'
+                  : 'Official drop rates.'}
               </p>
             </div>
           </div>
@@ -1756,12 +1831,13 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                 {openedCards.map((card, idx) => (
                   <div
                     key={`${card.id}-${idx}`}
-                    className="flex flex-col items-center space-y-1.5 card-reveal-pop"
-                    style={{ animationDelay: `${idx * 75}ms` }}
+                    className={`flex flex-col items-center space-y-1.5 ${is3DAnimEnabled ? 'card-reveal-pop' : ''}`}
+                    style={is3DAnimEnabled ? { animationDelay: `${idx * 75}ms` } : undefined}
                   >
                     <HoloCard
                       card={card}
                       isFlipped={flippedCards[idx]}
+                      disableAnimations={!is3DAnimEnabled}
                       onFlip={() => handleFlipCard(idx)}
                       onClick={() => {
                         if (flippedCards[idx]) {

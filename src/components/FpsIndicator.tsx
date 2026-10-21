@@ -64,7 +64,9 @@ export const FpsIndicator: React.FC<FpsIndicatorProps> = ({ className = '' }) =>
       ? 'text-cyan-400 bg-cyan-500/10 border-cyan-500/40 shadow-[0_0_12px_rgba(6,182,212,0.25)]'
       : stats.targetFps >= 120
       ? 'text-purple-400 bg-purple-500/10 border-purple-500/40 shadow-[0_0_12px_rgba(168,85,247,0.25)]'
-      : 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30 shadow-[0_0_10px_rgba(16,185,129,0.2)]',
+      : stats.targetFps >= 60
+      ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
+      : 'text-blue-400 bg-blue-500/10 border-blue-500/30 shadow-[0_0_10px_rgba(59,130,246,0.2)]',
     good: 'text-amber-400 bg-amber-500/10 border-amber-500/30 shadow-[0_0_10px_rgba(245,158,11,0.2)]',
     dropping: 'text-rose-400 bg-rose-500/10 border-rose-500/30 shadow-[0_0_10px_rgba(244,63,94,0.2)]'
   }[stats.quality];
@@ -74,7 +76,9 @@ export const FpsIndicator: React.FC<FpsIndicatorProps> = ({ className = '' }) =>
       ? 'bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]'
       : stats.targetFps >= 120
       ? 'bg-purple-400 animate-pulse shadow-[0_0_8px_#c084fc]'
-      : 'bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]',
+      : stats.targetFps >= 60
+      ? 'bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]'
+      : 'bg-blue-400 animate-pulse shadow-[0_0_8px_#60a5fa]',
     good: 'bg-amber-400',
     dropping: 'bg-rose-400'
   }[stats.quality];
@@ -99,6 +103,10 @@ export const FpsIndicator: React.FC<FpsIndicatorProps> = ({ className = '' }) =>
           <span className="text-[9px] px-1 py-0.2 bg-purple-400/20 text-purple-300 font-extrabold rounded tracking-tighter">
             120Hz
           </span>
+        ) : stats.targetFps === 30 ? (
+          <span className="text-[9px] px-1 py-0.2 bg-blue-400/20 text-blue-300 font-extrabold rounded tracking-tighter">
+            30Hz
+          </span>
         ) : null}
         {isOpen ? <ChevronUp className="w-3 h-3 opacity-60 ml-0.5" /> : <ChevronDown className="w-3 h-3 opacity-60 ml-0.5" />}
       </button>
@@ -107,7 +115,7 @@ export const FpsIndicator: React.FC<FpsIndicatorProps> = ({ className = '' }) =>
       {isOpen && (
         <div
           id="fps-details-hud"
-          className="absolute right-0 mt-2 w-72 p-3.5 bg-[#121218] border border-white/15 rounded-xl shadow-2xl z-50 text-xs backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150"
+          className="absolute right-0 mt-2 w-80 p-3.5 bg-[#121218] border border-white/15 rounded-xl shadow-2xl z-50 text-xs backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/10">
@@ -122,7 +130,9 @@ export const FpsIndicator: React.FC<FpsIndicatorProps> = ({ className = '' }) =>
                 ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
                 : stats.targetFps === 120
                 ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
-                : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                : stats.targetFps === 60
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                : 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
             }`}>
               TARGET: {stats.targetFps} FPS
             </span>
@@ -133,59 +143,80 @@ export const FpsIndicator: React.FC<FpsIndicatorProps> = ({ className = '' }) =>
             <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5 flex items-center justify-between">
               <span>Select Frame Rate Target</span>
               <span className="text-cyan-400 font-mono">
-                {stats.targetFps === 200 ? '5.0ms / frame' : stats.targetFps === 120 ? '8.3ms / frame' : '16.7ms / frame'}
+                {stats.targetFps === 200 ? '5.0ms / frame' : stats.targetFps === 120 ? '8.3ms / frame' : stats.targetFps === 60 ? '16.7ms / frame' : '33.3ms / frame'}
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {/* 120 FPS Button */}
+            <div className="grid grid-cols-4 gap-1">
+              {/* 30 FPS Button */}
               <button
-                id="btn-fps-120"
-                onClick={() => handleSelectFps(120)}
-                className={`py-1.5 px-2 rounded-lg font-bold text-[11px] transition-all flex flex-col items-center justify-center border ${
-                  stats.targetFps === 120
-                    ? 'bg-purple-600 text-white border-purple-400 shadow-md shadow-purple-500/30 scale-102'
+                id="btn-fps-30"
+                onClick={() => handleSelectFps(30)}
+                className={`py-1.5 px-1 rounded-lg font-bold text-[10px] transition-all flex flex-col items-center justify-center border ${
+                  stats.targetFps === 30
+                    ? 'bg-blue-600 text-white border-blue-400 shadow-md shadow-blue-500/30 scale-102'
                     : 'bg-white/5 text-slate-300 hover:bg-white/10 border-white/10'
                 }`}
+                title="30 FPS Power-Saver Mode (33.3ms / frame)"
               >
                 <div className="flex items-center space-x-1">
-                  <Zap className="w-3 h-3 text-purple-300" />
-                  <span>120 FPS</span>
+                  <Gauge className="w-2.5 h-2.5 text-blue-300" />
+                  <span>30 FPS</span>
                 </div>
-                <span className="text-[9px] opacity-75 font-normal">8.3 ms</span>
-              </button>
-
-              {/* 200 FPS Button */}
-              <button
-                id="btn-fps-200"
-                onClick={() => handleSelectFps(200)}
-                className={`py-1.5 px-2 rounded-lg font-bold text-[11px] transition-all flex flex-col items-center justify-center border ${
-                  stats.targetFps === 200
-                    ? 'bg-cyan-600 text-white border-cyan-400 shadow-md shadow-cyan-500/30 scale-102'
-                    : 'bg-white/5 text-slate-300 hover:bg-white/10 border-white/10'
-                }`}
-              >
-                <div className="flex items-center space-x-1">
-                  <Flame className="w-3 h-3 text-cyan-300" />
-                  <span>200 FPS</span>
-                </div>
-                <span className="text-[9px] opacity-75 font-normal">5.0 ms</span>
+                <span className="text-[8.5px] opacity-75 font-normal">33.3 ms</span>
               </button>
 
               {/* 60 FPS Button */}
               <button
                 id="btn-fps-60"
                 onClick={() => handleSelectFps(60)}
-                className={`py-1.5 px-2 rounded-lg font-bold text-[11px] transition-all flex flex-col items-center justify-center border ${
+                className={`py-1.5 px-1 rounded-lg font-bold text-[10px] transition-all flex flex-col items-center justify-center border ${
                   stats.targetFps === 60
                     ? 'bg-emerald-600 text-white border-emerald-400 shadow-md shadow-emerald-500/30 scale-102'
                     : 'bg-white/5 text-slate-300 hover:bg-white/10 border-white/10'
                 }`}
+                title="60 FPS Standard Mode (16.7ms / frame)"
               >
                 <div className="flex items-center space-x-1">
-                  <Gauge className="w-3 h-3 text-emerald-300" />
+                  <Gauge className="w-2.5 h-2.5 text-emerald-300" />
                   <span>60 FPS</span>
                 </div>
-                <span className="text-[9px] opacity-75 font-normal">16.7 ms</span>
+                <span className="text-[8.5px] opacity-75 font-normal">16.7 ms</span>
+              </button>
+
+              {/* 120 FPS Button */}
+              <button
+                id="btn-fps-120"
+                onClick={() => handleSelectFps(120)}
+                className={`py-1.5 px-1 rounded-lg font-bold text-[10px] transition-all flex flex-col items-center justify-center border ${
+                  stats.targetFps === 120
+                    ? 'bg-purple-600 text-white border-purple-400 shadow-md shadow-purple-500/30 scale-102'
+                    : 'bg-white/5 text-slate-300 hover:bg-white/10 border-white/10'
+                }`}
+                title="120 FPS High-Refresh Mode (8.3ms / frame)"
+              >
+                <div className="flex items-center space-x-1">
+                  <Zap className="w-2.5 h-2.5 text-purple-300" />
+                  <span>120 FPS</span>
+                </div>
+                <span className="text-[8.5px] opacity-75 font-normal">8.3 ms</span>
+              </button>
+
+              {/* 200 FPS Button */}
+              <button
+                id="btn-fps-200"
+                onClick={() => handleSelectFps(200)}
+                className={`py-1.5 px-1 rounded-lg font-bold text-[10px] transition-all flex flex-col items-center justify-center border ${
+                  stats.targetFps === 200
+                    ? 'bg-cyan-600 text-white border-cyan-400 shadow-md shadow-cyan-500/30 scale-102'
+                    : 'bg-white/5 text-slate-300 hover:bg-white/10 border-white/10'
+                }`}
+                title="200 FPS Ultra-Performance Mode (5.0ms / frame)"
+              >
+                <div className="flex items-center space-x-1">
+                  <Flame className="w-2.5 h-2.5 text-cyan-300" />
+                  <span>200 FPS</span>
+                </div>
+                <span className="text-[8.5px] opacity-75 font-normal">5.0 ms</span>
               </button>
             </div>
           </div>

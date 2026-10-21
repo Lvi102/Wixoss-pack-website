@@ -4,6 +4,7 @@ import { CARD_BACK_IMAGE, getCardArtPlaceholder, getWikiCardImageUrl } from '../
 import { Sparkles, Flame, Zap } from 'lucide-react';
 import { playSound } from '../utils/audio';
 import { getStoredHoloEnabled } from '../utils/holoAnimationManager';
+import { getStored3DAnimationsEnabled, ANIMATIONS_CHANGED_EVENT } from '../utils/animationAccessibilityManager';
 
 interface HoloCardProps {
   card: WixossCard;
@@ -15,6 +16,7 @@ interface HoloCardProps {
   highlightRarity?: boolean;
   interactiveFlip?: boolean;
   showFlipHint?: boolean;
+  disableAnimations?: boolean;
 }
 
 export const HoloCard: React.FC<HoloCardProps> = ({
@@ -26,7 +28,8 @@ export const HoloCard: React.FC<HoloCardProps> = ({
   showQuantity,
   highlightRarity = false,
   interactiveFlip = false,
-  showFlipHint = false
+  showFlipHint = false,
+  disableAnimations
 }) => {
   const [internalFlipped, setInternalFlipped] = useState<boolean>(isFlipped);
   const [isHovered, setIsHovered] = useState(false);
@@ -47,6 +50,9 @@ export const HoloCard: React.FC<HoloCardProps> = ({
 
   const currentFlipped = isFlipped !== undefined ? isFlipped : internalFlipped;
   const [isHoloActive, setIsHoloActive] = useState<boolean>(() => getStoredHoloEnabled());
+  const [is3DAnimActive, setIs3DAnimActive] = useState<boolean>(() => getStored3DAnimationsEnabled());
+
+  const animationsEnabled = disableAnimations !== undefined ? !disableAnimations : is3DAnimActive;
 
   React.useEffect(() => {
     const handleHoloChange = (e: Event) => {
@@ -59,11 +65,18 @@ export const HoloCard: React.FC<HoloCardProps> = ({
         setIsHoloActive(getStoredHoloEnabled());
       }
     };
+    const handleAnimChange = (e: Event) => {
+      const customEvent = e as CustomEvent<boolean>;
+      setIs3DAnimActive(typeof customEvent.detail === 'boolean' ? customEvent.detail : getStored3DAnimationsEnabled());
+    };
+
     window.addEventListener('wixoss-holo-enabled-change', handleHoloChange);
     window.addEventListener('wixoss-holo-speed-change', handleHoloChange);
+    window.addEventListener(ANIMATIONS_CHANGED_EVENT, handleAnimChange);
     return () => {
       window.removeEventListener('wixoss-holo-enabled-change', handleHoloChange);
       window.removeEventListener('wixoss-holo-speed-change', handleHoloChange);
+      window.removeEventListener(ANIMATIONS_CHANGED_EVENT, handleAnimChange);
     };
   }, []);
 
@@ -409,17 +422,19 @@ export const HoloCard: React.FC<HoloCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative cursor-pointer select-none perspective-1200 ${sizeClasses} ${
-        showFlipHint ? 'card-hint-wiggle' : ''
+      className={`relative cursor-pointer select-none ${animationsEnabled ? 'perspective-1200' : ''} ${sizeClasses} ${
+        showFlipHint && animationsEnabled ? 'card-hint-wiggle' : ''
       }`}
     >
       {/* 3D ROTATING CONTAINER */}
       <div
         ref={cardInnerRef}
-        className="w-full h-full relative preserve-3d will-change-transform"
+        className={`w-full h-full relative ${animationsEnabled ? 'preserve-3d will-change-transform' : ''}`}
         style={{
           transform: `rotateX(0deg) rotateY(${currentFlipped ? 0 : 180}deg) translate3d(0,0,0)`,
-          transition: isHovered
+          transition: !animationsEnabled
+            ? 'none'
+            : isHovered
             ? 'none'
             : 'transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1)'
         }}
