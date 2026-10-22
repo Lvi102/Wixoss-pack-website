@@ -38,11 +38,11 @@ export const OFFICIAL_CARD_PLACEHOLDER = 'https://www.takaratomy.co.jp/products/
 export const SERVED_SELECTOR_PACK_IMAGE = '/images/packs/wx-01.jpg'; // https://static.wikia.nocookie.net/selector-wixoss/images/6/68/WX-01.jpg/revision/latest?cb=20140828224944
 export const STIRRED_SELECTOR_PACK_IMAGE = '/images/packs/wx-02.jpg'; // https://static.wikia.nocookie.net/selector-wixoss/images/f/f3/WX-02.jpg/revision/latest?cb=20140828225209
 export const KLAXON_PACK_IMAGE = '/images/packs/wxk-p01.jpg'; // https://static.wikia.nocookie.net/selector-wixoss/images/f/f9/WXK-P01.jpg/revision/latest?cb=20180208105124
-export const GLOWING_DIVA_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_01.png';
-export const SPREAD_DIVA_BOX_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_08.png';
-export const RECOLLECT_SELECTOR_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_wx24_p01.png';
-export const LOSTORAGE_BOX_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_wx26_p1.png';
-export const BLUE_ARCHIVE_SELECTOR_PACK_IMAGE = 'https://www.takaratomy.co.jp/products/wixoss/img/product/package/booster_wx25_cp1.png';
+export const GLOWING_DIVA_PACK_IMAGE = '/images/packs/wxdi-p01.jpg';
+export const SPREAD_DIVA_BOX_IMAGE = '/images/packs/wxdi-p08.jpg';
+export const RECOLLECT_SELECTOR_PACK_IMAGE = '/images/packs/wx24-p1.png';
+export const LOSTORAGE_BOX_IMAGE = '/images/packs/wx26-p1.png';
+export const BLUE_ARCHIVE_SELECTOR_PACK_IMAGE = '/images/packs/wx25-cp01.png';
 
 /**
  * High-fidelity SVG booster pack art fallback representing an authentic metallic WIXOSS foil booster pack.
@@ -2993,6 +2993,7 @@ export function getCardBoosterSet(card?: WixossCard | null): BoosterSet | undefi
   if (setDirect) return setDirect;
   const code = (card.code || '').toUpperCase();
   if (code.startsWith('WX01-') || code.startsWith('WX-01')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx-01');
+  if (code.startsWith('WX02-') || code.startsWith('WX-02')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx-02');
   if (code.startsWith('WXK-P01') || code.startsWith('WXK-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wxk-p01');
   if (code.startsWith('WXDI-P01')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wxdi-p01');
   if (code.startsWith('WXDI-P08') || code.startsWith('WXDI-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wxdi-p08');

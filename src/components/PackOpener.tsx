@@ -1474,9 +1474,14 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
                 {/* TOP SERRATED FOIL CRIMP */}
                 <div className="h-8 w-full pack-crimp-top flex items-center justify-between px-4 z-30 shrink-0 border-b border-black/40">
-                  <span className="text-[9px] font-mono tracking-widest text-white/50">
-                    {isGodPackMode ? 'WX-GOD-FOIL SEAL' : 'OFFICIAL FOIL SEAL'}
-                  </span>
+                  <div className="flex items-center space-x-2">
+                    <span className="text-[10px] font-mono font-black tracking-widest px-1.5 py-0.5 rounded bg-white/10 text-white border border-white/20 shadow-inner">
+                      {selectedSet.code}
+                    </span>
+                    <span className="text-[9px] font-mono tracking-widest text-white/50">
+                      {isGodPackMode ? 'WX-GOD-FOIL SEAL' : 'OFFICIAL FOIL SEAL'}
+                    </span>
+                  </div>
                   <div className="flex space-x-1.5 items-center">
                     <div className={`w-1.5 h-1.5 rounded-full ${isGodPackMode ? 'bg-amber-400 animate-ping' : 'bg-fuchsia-400/70'}`} />
                     <div className={`w-1.5 h-1.5 rounded-full ${isGodPackMode ? 'bg-yellow-300' : 'bg-indigo-400/70'}`} />
@@ -1566,9 +1571,14 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
 
                 {/* BOTTOM SERRATED FOIL CRIMP */}
                 <div className="h-8 w-full pack-crimp-bottom flex items-center justify-between px-4 z-30 shrink-0 border-t border-black/40">
-                  <span className="text-[9px] font-mono text-white/40">
-                    {isGodPackMode ? 'GOD TIER SIMULATION' : `${selectedSet.era.toUpperCase()} ERA`}
-                  </span>
+                  <div className="flex items-center space-x-2">
+                    <span className="text-[9px] font-mono font-bold text-white/70">
+                      {selectedSet.code}
+                    </span>
+                    <span className="text-[9px] font-mono text-white/40">
+                      • {isGodPackMode ? 'GOD TIER SIMULATION' : `${selectedSet.era.toUpperCase()} ERA`}
+                    </span>
+                  </div>
                   <span className={`text-[9px] font-mono font-medium ${isGodPackMode ? 'text-amber-400' : 'text-emerald-400'}`}>
                     {isGodPackMode ? '100% FOIL HITS' : 'AUTHENTIC SEAL'}
                   </span>
