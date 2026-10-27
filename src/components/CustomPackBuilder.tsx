@@ -10,6 +10,8 @@ import {
   getSavedCustomPresets,
   saveCustomPreset,
   deleteCustomPreset,
+  encodePackToCode,
+  decodeCodeToPack,
   ArtistInfo
 } from '../utils/customPackEngine';
 import { WIXOSS_BOOSTER_SETS, getWikiCardImageUrl, getCardArtPlaceholder } from '../data/wixossSets';
@@ -40,6 +42,11 @@ import {
   ExternalLink,
   Crown,
   BookOpen,
+  Code,
+  Copy,
+  Upload,
+  Download,
+  Terminal,
   CheckCircle2,
   Filter,
   Wand2,
@@ -154,6 +161,13 @@ export const CustomPackBuilder: React.FC<CustomPackBuilderProps> = ({
 
   // Presets state
   const [presets, setPresets] = useState<CustomPackConfig[]>(() => getSavedCustomPresets());
+  // Pack Code Share & Import modal state
+  const [isPackCodeModalOpen, setIsPackCodeModalOpen] = useState<boolean>(false);
+  const [packCodeMode, setPackCodeMode] = useState<'export' | 'import'>('export');
+  const [inputPackCode, setInputPackCode] = useState<string>('');
+  const [generatedPackCode, setGeneratedPackCode] = useState<string>('');
+  const [hasCopiedCode, setHasCopiedCode] = useState<boolean>(false);
+  const [packCodeError, setPackCodeError] = useState<string | null>(null);
   const [activePresetId, setActivePresetId] = useState<string>('preset-handpicked-divas');
 
   // Custom pack configuration form state
@@ -708,6 +722,64 @@ export const CustomPackBuilder: React.FC<CustomPackBuilderProps> = ({
         return [...prev, artistName];
       }
     });
+  };
+
+  // Handle Open Pack Code Share / Export
+  const handleOpenExportPackCode = () => {
+    try {
+      const code = encodePackToCode(currentConfig);
+      setGeneratedPackCode(code);
+      setPackCodeMode('export');
+      setPackCodeError(null);
+      setHasCopiedCode(false);
+      setIsPackCodeModalOpen(true);
+    } catch (err: any) {
+      showToast(err.message || 'Failed to generate pack code.');
+    }
+  };
+
+  // Handle Open Pack Code Import
+  const handleOpenImportPackCode = () => {
+    setInputPackCode('');
+    setPackCodeMode('import');
+    setPackCodeError(null);
+    setIsPackCodeModalOpen(true);
+  };
+
+  // Copy pack code to clipboard
+  const handleCopyPackCode = async () => {
+    if (!generatedPackCode) return;
+    try {
+      await navigator.clipboard.writeText(generatedPackCode);
+      setHasCopiedCode(true);
+      showToast('Pack code copied to clipboard!');
+      setTimeout(() => setHasCopiedCode(false), 3000);
+    } catch (err) {
+      showToast('Could not copy automatically. Please select and copy manually.');
+    }
+  };
+
+  // Execute Import of Pack Code
+  const handleExecuteImportCode = () => {
+    if (!inputPackCode.trim()) {
+      setPackCodeError('Please paste or type a valid pack code.');
+      return;
+    }
+    try {
+      const importedPack = decodeCodeToPack(inputPackCode);
+      // Save to presets
+      const updated = saveCustomPreset(importedPack);
+      setPresets(updated);
+      handleSelectPreset(importedPack);
+      setIsPackCodeModalOpen(false);
+      setInputPackCode('');
+      setPackCodeError(null);
+      playSound.rareChime();
+      confetti({ particleCount: 35, spread: 60, origin: { y: 0.6 } });
+      showToast(`Successfully imported: "${importedPack.name}"!`);
+    } catch (err: any) {
+      setPackCodeError(err.message || 'Invalid pack code format. Please check the code.');
+    }
   };
 
   // Save current configuration as preset
@@ -3168,6 +3240,196 @@ export const CustomPackBuilder: React.FC<CustomPackBuilderProps> = ({
           </div>
         </div>
       )}
-    </div>
+    
+      {/* PACK CODE SHARE & IMPORT MODAL */}
+      {isPackCodeModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+          <div className="w-full max-w-lg bg-[#131318] border border-white/10 rounded-2xl shadow-2xl p-6 relative overflow-hidden">
+            {/* Top Glow & Header */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500" />
+            
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2.5">
+                <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                  <Terminal className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-white flex items-center gap-2">
+                    <span>{packCodeMode === 'export' ? 'Share Pack Code' : 'Import Custom Pack'}</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono">
+                      WIXPACK CODE
+                    </span>
+                  </h3>
+                  <p className="text-xs text-white/50">
+                    {packCodeMode === 'export'
+                      ? 'Share your custom pack configuration with friends or save it externally'
+                      : 'Paste any WIXPACK code string to instantly load and open that pack'}
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setIsPackCodeModalOpen(false)}
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/60 hover:text-white transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Mode Switch Tabs */}
+            <div className="flex items-center gap-1 p-1 bg-black/40 rounded-xl mb-4 border border-white/5">
+              <button
+                type="button"
+                onClick={() => {
+                  setPackCodeMode('export');
+                  try {
+                    const c = encodePackToCode(currentConfig);
+                    setGeneratedPackCode(c);
+                  } catch (e) {}
+                  setPackCodeError(null);
+                }}
+                className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                  packCodeMode === 'export'
+                    ? 'bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow-sm'
+                    : 'text-white/50 hover:text-white'
+                }`}
+              >
+                <Code className="w-3.5 h-3.5" />
+                <span>Export Current Pack</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPackCodeMode('import');
+                  setPackCodeError(null);
+                }}
+                className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                  packCodeMode === 'import'
+                    ? 'bg-gradient-to-r from-cyan-600 to-indigo-600 text-white shadow-sm'
+                    : 'text-white/50 hover:text-white'
+                }`}
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span>Import from Code</span>
+              </button>
+            </div>
+
+            {/* EXPORT MODE */}
+            {packCodeMode === 'export' && (
+              <div className="space-y-4">
+                <div className="bg-black/50 border border-white/10 rounded-xl p-3.5">
+                  <div className="flex items-center justify-between text-xs text-white/70 mb-2">
+                    <span className="font-semibold text-white">{currentConfig.name}</span>
+                    <span className="font-mono text-[11px] text-cyan-300">
+                      Pool: {currentConfig.cardPoolSize || currentConfig.cardsPerPack} | Draw: {currentConfig.cardsToOpen || 8}
+                    </span>
+                  </div>
+                  <div className="relative">
+                    <textarea
+                      readOnly
+                      value={generatedPackCode}
+                      rows={4}
+                      className="w-full bg-[#09090D] border border-white/10 rounded-lg p-2.5 font-mono text-[11px] text-cyan-200 select-all resize-none focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[11px] text-white/40 flex items-center gap-1">
+                    <Sparkles className="w-3 h-3 text-amber-400" />
+                    Contains full rules, rarity overrides & chosen cards
+                  </span>
+                  <button
+                    onClick={handleCopyPackCode}
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg transition-all"
+                  >
+                    {hasCopiedCode ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
+                    <span>{hasCopiedCode ? 'Copied to Clipboard!' : 'Copy Pack Code'}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* IMPORT MODE */}
+            {packCodeMode === 'import' && (
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-white/70 mb-1.5">
+                    Paste Pack Code (e.g. WIXPACK-...):
+                  </label>
+                  <textarea
+                    value={inputPackCode}
+                    onChange={(e) => {
+                      setInputPackCode(e.target.value);
+                      if (packCodeError) setPackCodeError(null);
+                    }}
+                    placeholder="WIXPACK-eyJ2IjoxLCJuYW1lIjoiQ29kZSBQYWNrIi..."
+                    rows={4}
+                    className="w-full bg-[#09090D] border border-white/10 focus:border-cyan-500/50 rounded-lg p-2.5 font-mono text-xs text-white placeholder-white/20 resize-none focus:outline-none transition-colors"
+                  />
+                  {packCodeError && (
+                    <p className="mt-1.5 text-xs text-rose-400 font-medium">
+                      ⚠️ {packCodeError}
+                    </p>
+                  )}
+                </div>
+
+                {/* Quick Sample Pack Codes */}
+                <div className="bg-black/30 border border-white/5 rounded-xl p-3">
+                  <span className="text-[11px] font-bold text-white/50 uppercase tracking-wider block mb-2">
+                    Quick Sample Codes:
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const codePreset = DEFAULT_CUSTOM_PACK_PRESETS.find(p => p.id === 'preset-code-pack');
+                        if (codePreset) {
+                          setInputPackCode(encodePackToCode(codePreset));
+                          setPackCodeError(null);
+                        }
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/25 text-cyan-300 text-[11px] font-medium transition-colors"
+                    >
+                      💻 Load Code Pack Code
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const godPreset = DEFAULT_CUSTOM_PACK_PRESETS.find(p => p.id === 'preset-ultra-secrets');
+                        if (godPreset) {
+                          setInputPackCode(encodePackToCode(godPreset));
+                          setPackCodeError(null);
+                        }
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-amber-300 text-[11px] font-medium transition-colors"
+                    >
+                      🌟 Load God Pack Code
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsPackCodeModalOpen(false)}
+                    className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 text-xs font-bold transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExecuteImportCode}
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg transition-all"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Load & Activate Pack</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+</div>
   );
 };

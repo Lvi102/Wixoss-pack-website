@@ -3007,8 +3007,13 @@ export function getCardBoosterSet(card?: WixossCard | null): BoosterSet | undefi
 
 export function getTakaratomyCardUrl(card: WixossCard): string {
   if (card.takaratomyUrl) return card.takaratomyUrl;
+  const cleanCode = (card.code || '').trim().replace(/-(?:P|SEC)$/, '');
+  // Direct card detail endpoint
+  if (cleanCode) {
+    return `https://www.takaratomy.co.jp/products/wixoss/card/card_detail.php?card_no=${encodeURIComponent(cleanCode)}`;
+  }
   const setCode = card.code.startsWith('WX26-P1') ? 'WX26-P1' : card.code.split('-').slice(0, 2).join('-');
-  return `https://www.takaratomy.co.jp/products/wixoss/card/card_list.php?keyword=${encodeURIComponent(card.code)}&keyword_target=%E3%82%AB%E3%83%BC%E3%83%89No&product_no=${encodeURIComponent(setCode)}`;
+  return `https://www.takaratomy.co.jp/products/wixoss/card/card_list.php?keyword=${encodeURIComponent(cleanCode || card.code)}&keyword_target=%E3%82%AB%E3%83%BC%E3%83%89No&product_no=${encodeURIComponent(setCode)}`;
 }
 
 // Helper to pick random item from array with fallback

@@ -524,7 +524,32 @@ export const DEFAULT_CUSTOM_PACK_PRESETS: CustomPackConfig[] = [
     sourceSetId: 'all',
     themeColor: 'from-amber-400 via-rose-500 to-indigo-600',
     guaranteeHighRarity: true
-  }
+  },
+  {
+    id: 'preset-code-pack',
+    name: '💻 Code Protocol & Cyber Matrix Pack',
+    description: 'High-tech archetype booster featuring Code Art, Code Anti, Code Piruluk, and cyberspace electronics SIGNI & LRIGs with guaranteed climax foil.',
+    cardsPerPack: 50,
+    cardPoolSize: 50,
+    cardsToOpen: 8,
+    poolLimit: 50,
+    allowedTypes: ['LRIG', 'SIGNI', 'SPELL'],
+    allowedRarities: [],
+    allowedArtists: [],
+    sourceSetId: 'all',
+    themeColor: 'from-cyan-500 via-blue-600 to-indigo-900',
+    guaranteeHighRarity: true,
+    selectedCardIds: [
+      'WX01-005', 'WX01-015', 'WX01-016', 'WX01-017', 'WX01-031',
+      'WX01-044', 'WX01-075', 'WX01-076', 'WX01-077', 'WX01-078',
+      'WX01-079', 'WX01-081', 'WX01-082', 'WX01-110', 'WX02-035',
+      'WX02-036', 'WX02-042', 'WX02-043', 'WX02-058', 'WX02-069',
+      'WX02-071', 'WX02-072', 'WX02-073', 'WX24-P1-013S', 'WX24-D3-004S',
+      'WX24-P1-013', 'WX24-P1-WX01-005', 'WX24-P1-WX01-031', 'WX24-P1-WX03-020', 'WX24-D3-001P',
+      'WX24-D3-002P', 'WX24-D3-003P', 'WXDi-P08-070', 'WXDi-P08-084'
+    ],
+    packMode: 'hybrid'
+  },
 ];
 
 const LOCAL_STORAGE_KEY = 'wixoss_custom_pack_presets';
@@ -576,4 +601,113 @@ export function deleteCustomPreset(presetId: string): CustomPackConfig[] {
     console.error('Failed to delete custom pack preset:', e);
   }
   return updated;
+}
+
+// ==========================================
+// PACK CODE SHARING SYSTEM (EXPORT & IMPORT)
+// ==========================================
+
+export interface CompactPackCodeData {
+  v: number; // version (1)
+  name: string;
+  desc?: string;
+  pool?: number;
+  open?: number;
+  types?: CardType[];
+  rarities?: CardRarity[];
+  artists?: string[];
+  set?: string;
+  color?: string;
+  theme?: string;
+  hit?: boolean;
+  cards?: string[];
+  mode?: 'filter' | 'exact' | 'hybrid';
+}
+
+/**
+ * Generate a shareable base64 string code (e.g. WIXPACK-...) for any CustomPackConfig
+ */
+export function encodePackToCode(config: CustomPackConfig): string {
+  try {
+    const compact: CompactPackCodeData = {
+      v: 1,
+      name: config.name || 'Custom Pack',
+      desc: config.description || '',
+      pool: config.cardPoolSize || config.poolLimit || config.cardsPerPack || 50,
+      open: config.cardsToOpen || 8,
+      types: config.allowedTypes?.length ? config.allowedTypes : undefined,
+      rarities: config.allowedRarities?.length ? config.allowedRarities : undefined,
+      artists: config.allowedArtists?.length ? config.allowedArtists : undefined,
+      set: config.sourceSetId !== 'all' ? config.sourceSetId : undefined,
+      color: config.colorFilter !== 'all' ? config.colorFilter : undefined,
+      theme: config.themeColor,
+      hit: config.guaranteeHighRarity ?? true,
+      cards: config.selectedCardIds?.length ? config.selectedCardIds : undefined,
+      mode: config.packMode || (config.selectedCardIds?.length ? 'hybrid' : 'filter')
+    };
+
+    const json = JSON.stringify(compact);
+    // UTF-8 safe base64 encoding in browser
+    const base64 = btoa(encodeURIComponent(json).replace(/%([0-9A-F]{2})/g, (_, p1) => {
+      return String.fromCharCode(parseInt(p1, 16));
+    }));
+
+    return `WIXPACK-${base64}`;
+  } catch (err) {
+    console.error('Failed to encode pack code:', err);
+    throw new Error('Unable to encode custom pack to code.');
+  }
+}
+
+/**
+ * Decode a shareable base64 string code into a valid CustomPackConfig
+ */
+export function decodeCodeToPack(codeString: string): CustomPackConfig {
+  const cleanCode = codeString.trim();
+  if (!cleanCode) {
+    throw new Error('Please enter a pack code.');
+  }
+
+  const base64 = cleanCode.replace(/^WIXPACK-/, '').trim();
+
+  try {
+    const rawJson = decodeURIComponent(
+      Array.prototype.map.call(atob(base64), (c: string) => {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join('')
+    );
+
+    const data: CompactPackCodeData = JSON.parse(rawJson);
+    if (!data || !data.name) {
+      throw new Error('Invalid pack code format.');
+    }
+
+    const pool = data.pool || 50;
+    const cardsToOpen = data.open || Math.min(8, pool);
+
+    const config: CustomPackConfig = {
+      id: `custom-pack-${Date.now()}`,
+      name: data.name,
+      description: data.desc || `Imported Custom Pack (${pool} cards pool, ${cardsToOpen} draw)`,
+      cardsPerPack: pool,
+      cardPoolSize: pool,
+      cardsToOpen: cardsToOpen,
+      poolLimit: pool,
+      allowedTypes: data.types || [],
+      allowedRarities: data.rarities || [],
+      allowedArtists: data.artists || [],
+      sourceSetId: data.set || 'all',
+      colorFilter: data.color || 'all',
+      themeColor: data.theme || 'from-cyan-500 via-blue-600 to-indigo-900',
+      guaranteeHighRarity: data.hit ?? true,
+      selectedCardIds: data.cards || [],
+      packMode: data.mode || (data.cards && data.cards.length > 0 ? 'hybrid' : 'filter'),
+      createdAt: new Date().toISOString()
+    };
+
+    return config;
+  } catch (err: any) {
+    console.error('Failed to decode pack code:', err);
+    throw new Error(err.message || 'Invalid pack code. Please check that the code is complete.');
+  }
 }
