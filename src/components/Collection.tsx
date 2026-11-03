@@ -1083,9 +1083,6 @@ export const Collection: React.FC<CollectionProps> = ({
                 <h2 className="text-base sm:text-lg font-bold tracking-wide uppercase text-white truncate">
                   {currentSet.name}
                 </h2>
-                <p className="text-xs text-white/60 line-clamp-1 sm:line-clamp-none">
-                  {currentSet.subName}
-                </p>
               </div>
 
               {/* SPECS & FEATURED LRIGS */}
@@ -2735,14 +2732,7 @@ export const Collection: React.FC<CollectionProps> = ({
                   <h3 className="text-xl font-bold uppercase tracking-wide text-white">
                     {inspectedPack.name}
                   </h3>
-                  <p className="text-xs text-white/60">
-                    {inspectedPack.subName}
-                  </p>
                 </div>
-
-                <p className="text-xs text-white/80 leading-relaxed font-sans bg-[#0D0D11] p-3 rounded-xl border border-white/[0.08]">
-                  {inspectedPack.description}
-                </p>
 
                 {/* SPECIFICATIONS GRID */}
                 <div className="grid grid-cols-2 gap-2 text-xs font-mono">

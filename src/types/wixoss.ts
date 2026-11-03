@@ -249,15 +249,11 @@ export interface BoosterSet {
   id: string;
   code: string;           // e.g. "WXDi-P01"
   name: string;           // e.g. "PRISMATIC DIVA"
-  subName?: string;       // e.g. "Expand Your Stage!"
   era: BoosterEra;        // 'All Star' | 'Key' | 'Diva Base' | 'Diva 10 Anniversary'
   releaseDate: string;
-  packPrice: number;      // Price per pack ($3.99)
-  boxPrice: number;       // Price per booster box ($69.99)
   cardsPerPack: number;   // 8 cards
   packsPerBox: number;    // 20 packs
   boxesPerCase?: number;  // 18 for All Star & Key, 16 for Diva
-  description: string;
   coverImage: string;
   themeColor: string;     // e.g. "from-purple-600 to-pink-600"
   featuredLRIGs: string[];

@@ -1,5 +1,6 @@
 import { BoosterSet, WixossCard, BoosterEra } from '../types/wixoss';
 import { generateFullWx26CardSet } from './wx26p1Cards';
+import { generateFullWx26P2CardSet } from './wx26p2Cards';
 import { WXDI_P01_GLOWING_DIVA_ALL_CARDS } from './wxdiP01Cards';
 import { WX24_P1_RECOLLECT_SELECTOR_ALL_CARDS } from './wx24p1Cards';
 import {
@@ -42,6 +43,7 @@ export const GLOWING_DIVA_PACK_IMAGE = '/images/packs/wxdi-p01.jpg';
 export const SPREAD_DIVA_BOX_IMAGE = '/images/packs/wxdi-p08.jpg';
 export const RECOLLECT_SELECTOR_PACK_IMAGE = '/images/packs/wx24-p1.png';
 export const LOSTORAGE_BOX_IMAGE = '/images/packs/wx26-p1.png';
+export const CONFLICT_SELECTOR_BOX_IMAGE = '/images/packs/wx26-p2.png';
 export const BLUE_ARCHIVE_SELECTOR_PACK_IMAGE = '/images/packs/wx25-cp01.png';
 
 /**
@@ -2750,15 +2752,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     id: 'wx-01',
     code: 'WX-01',
     name: 'SERVED SELECTOR',
-    subName: 'All Star Original Debut',
     era: 'All Star',
     releaseDate: '2014-04-26',
-    packPrice: 3.50,
-    boxPrice: 59.99,
     cardsPerPack: 7,
     packsPerBox: 20,
     boxesPerCase: 18,
-    description: 'The historic first-ever WIXOSS booster pack! Introduces classic Selector LRIGs (Tama, Hanayo, Piruluk, Midoriko, Urith), iconic Arts, and original All Star battle mechanics.',
     coverImage: SERVED_SELECTOR_PACK_IMAGE,
     themeColor: 'from-amber-600 via-orange-600 to-rose-600',
     featuredLRIGs: ['Tama', 'Hanayo', 'Piruluk', 'Midoriko', 'Urith'],
@@ -2769,15 +2767,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     id: 'wx-02',
     code: 'WX-02',
     name: 'STIRRED SELECTOR',
-    subName: 'All Star Selector Season 2',
     era: 'All Star',
     releaseDate: '2014-06-26',
-    packPrice: 3.50,
-    boxPrice: 59.99,
     cardsPerPack: 7,
     packsPerBox: 20,
     boxesPerCase: 18,
-    description: 'The second historic WIXOSS booster pack! Introduces the debut of Red LRIG Yuzuki and Blue LRIG Eldora, along with Level 4 LRIG evolutions for Tama and Urith, powerful Arts (White Hope, Black Desire), and parallel foil cards.',
     coverImage: STIRRED_SELECTOR_PACK_IMAGE,
     themeColor: 'from-blue-600 via-indigo-600 to-purple-600',
     featuredLRIGs: ['Yuzuki', 'Eldora', 'Tama', 'Urith'],
@@ -2790,15 +2784,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     id: 'wxk-p01',
     code: 'WXK-P01',
     name: 'KLAXON',
-    subName: 'Key Selection Debut',
     era: 'Key',
     releaseDate: '2018-04-26',
-    packPrice: 3.75,
-    boxPrice: 64.99,
     cardsPerPack: 8,
     packsPerBox: 20,
     boxesPerCase: 18,
-    description: 'The monumental launch of Key Selection! Introduces Ride mechanics with Layla, Key cards (Lalaru, Iona), Coin Bet mechanics, and the Lostorage conflated battle system.',
     coverImage: KLAXON_PACK_IMAGE,
     themeColor: 'from-emerald-600 via-teal-600 to-cyan-600',
     featuredLRIGs: ['Layla', 'Piruluk', 'Midoriko', 'Guzuko', 'Lalaru', 'Iona'],
@@ -2811,15 +2801,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     id: 'wxdi-p01',
     code: 'WXDi-P01',
     name: 'GLOWING DIVA',
-    subName: 'Debut Diva Selection',
     era: 'Diva Base',
     releaseDate: '2021-01-16',
-    packPrice: 3.99,
-    boxPrice: 69.99,
     cardsPerPack: 8,
     packsPerBox: 14,
     boxesPerCase: 16,
-    description: 'The iconic debut Diva Selection booster pack! Features No Limit (Hirana, Rei, Akino), Card Jockey (LION, DJ LOVIT, VJ WOLF), UCHU NO HAJIMARI (Tamago, Nova, Bang), and DIAGRAM (Muzica, Sanga, Madoka), plus ultra rare SEC & DiR prismatic foil cards.',
     coverImage: GLOWING_DIVA_PACK_IMAGE,
     themeColor: 'from-purple-600 to-indigo-600',
     featuredLRIGs: ['Hirana', 'Akino', 'Rei', 'LION', 'DJ LOVIT', 'VJ WOLF', 'Tamago', 'Nova', 'Bang', 'Muzica', 'Sanga', 'Madoka'],
@@ -2835,15 +2821,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     id: 'wxdi-p08',
     code: 'WXDi-P08',
     name: 'SPREAD DIVA',
-    subName: 'Spread Diva Selection',
     era: 'Diva Base',
     releaseDate: '2022-02-26',
-    packPrice: 4.25,
-    boxPrice: 74.99,
     cardsPerPack: 8,
     packsPerBox: 14,
     boxesPerCase: 16,
-    description: 'Diva Selection expansion pack SPREAD DIVA! Introduces Selector-era Spread season LRIGs Iona, Ann, and Eldora along with Yukayuka, plus Memoria SIGNI and assist LRIGs for Tama, Piruluk, and Ril!',
     coverImage: SPREAD_DIVA_BOX_IMAGE,
     themeColor: 'from-blue-600 via-indigo-600 to-cyan-500',
     featuredLRIGs: ['Yukayuka', 'Eldora', 'Ann', 'Iona', 'Tama', 'Piruluk', 'Ril'],
@@ -2855,15 +2837,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     id: 'wx24-p1',
     code: 'WX24-P1',
     name: 'RECOLLECT SELECTOR',
-    subName: '10th Anniversary Recollect Edition',
     era: 'Diva 10 Anniversary',
     releaseDate: '2024-04-27',
-    packPrice: 5.99,
-    boxPrice: 99.99,
     cardsPerPack: 8,
     packsPerBox: 14,
     boxesPerCase: 16,
-    description: '10th Anniversary memorial expansion pack RECOLLECT SELECTOR! Features iconic Selector LRIGs (Tama, Piruluk, Yuzuki, Midoriko, Iona, Urith), 10th Gold Ultra Rares (UR), serial numbered cards, and legendary foils!',
     coverImage: RECOLLECT_SELECTOR_PACK_IMAGE,
     themeColor: 'from-amber-500 to-yellow-600',
     featuredLRIGs: ['Tama', 'Piruluk', 'Yuzuki', 'Midoriko', 'Iona', 'Urith', 'Hanayo', 'Eldora'],
@@ -2874,15 +2852,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     id: 'wx26-p1',
     code: 'WX26-P1',
     name: 'LOSTORAGE SELECTOR',
-    subName: '10th Anniversary Lostorage Edition',
     era: 'Diva 10 Anniversary',
     releaseDate: '2026-07-25',
-    packPrice: 4.99,
-    boxPrice: 89.99,
     cardsPerPack: 8,
     packsPerBox: 14,
     boxesPerCase: 16,
-    description: '10th Anniversary special pack celebrating Lostorage incited WIXOSS! Features Ril, Layla, Mel, Nanashi, Dona, Aya, Virus tokens, Vehicle SIGNIs, and Serialized UR foils.',
     coverImage: LOSTORAGE_BOX_IMAGE,
     themeColor: 'from-fuchsia-900 via-indigo-950 to-slate-950',
     featuredLRIGs: ['Ril', 'Layla', 'Nanashi', 'Mel', 'Dona', 'Aya', 'Guzuko'],
@@ -2894,18 +2868,29 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     cards: generateFullWx26CardSet()
   },
   {
-    id: 'wx25-cp01',
-    code: 'WX25-CP01',
-    name: 'BLUE ARCHIVE SELECTOR',
-    subName: 'Blue Archive Collaboration 2',
+    id: 'wx26-p2',
+    code: 'WX26-P2',
+    name: 'CONFLICT SELECTOR',
     era: 'Diva 10 Anniversary',
-    releaseDate: '2025-04-26',
-    packPrice: 4.99,
-    boxPrice: 79.99,
+    releaseDate: '2026-10-31',
     cardsPerPack: 8,
     packsPerBox: 14,
     boxesPerCase: 16,
-    description: 'Special collaboration booster pack with Blue Archive! Features Saori, Miyako, Yukari, Shun, Arius Branch School, SRT Special Academy, Memorial Lobby Tokens, Bond abilities, and Arts mechanics.',
+    coverImage: CONFLICT_SELECTOR_BOX_IMAGE,
+    themeColor: 'from-violet-900 via-purple-950 to-indigo-950',
+    featuredLRIGs: ['Yukime', 'Carnival', 'Piruluk', 'Mama', 'Guzuko', 'Liwat'],
+    wikiUrl: 'https://wixoss.fandom.com/wiki/WX26-P2_CONFLICT_SELECTOR',
+    cards: generateFullWx26P2CardSet()
+  },
+  {
+    id: 'wx25-cp01',
+    code: 'WX25-CP01',
+    name: 'BLUE ARCHIVE SELECTOR',
+    era: 'Diva 10 Anniversary',
+    releaseDate: '2025-04-26',
+    cardsPerPack: 8,
+    packsPerBox: 14,
+    boxesPerCase: 16,
     coverImage: BLUE_ARCHIVE_SELECTOR_PACK_IMAGE,
     themeColor: 'from-sky-500 via-blue-600 to-indigo-700',
     featuredLRIGs: ['Saori', 'Miyako', 'Yukari', 'Shun'],
@@ -2921,15 +2906,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     id: 'wx-pr',
     code: 'PR',
     name: 'PROMOTIONAL PACK (PR-001 - PR-474)',
-    subName: 'Complete Official Promotional Cards Archive',
     era: 'Promotional Pack',
     releaseDate: '2014-04-26',
-    packPrice: 4.99,
-    boxPrice: 89.99,
     cardsPerPack: 5,
     packsPerBox: 30,
     boxesPerCase: 10,
-    description: 'The complete official promotional card archive of WIXOSS spanning PR-001 through PR-474 (475 cards total)! Features official Takara Tomy database artwork, tournament participation cards, Card Gamer magazine appendices, event exclusives, and iconic Arts across all classic eras.',
     coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-001.jpg',
     themeColor: 'from-amber-500 via-rose-500 to-indigo-600',
     featuredLRIGs: ['Tama', 'Piruluk', 'Hanayo', 'Midoriko', 'Urith', 'Remember', 'Suteko', 'Ril', 'Mel', 'Carnival', 'Layla', 'Tawil', 'Umr'],
@@ -2944,15 +2925,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     id: 'wx-pr-k',
     code: 'PR-K',
     name: 'PROMOTIONAL PACK (PR-K001 - PR-K085)',
-    subName: 'Key Selection Official Promotional Cards Archive',
     era: 'Promotional Pack',
     releaseDate: '2018-04-26',
-    packPrice: 4.99,
-    boxPrice: 89.99,
     cardsPerPack: 5,
     packsPerBox: 30,
     boxesPerCase: 10,
-    description: 'The complete official Key Selection promotional card archive of WIXOSS spanning PR-K001 through PR-K085! Featuring tournament participation awards, Card Gamer magazine appendices, WIXOSS Magazine exclusives, Corocoro Aniki cards, and commemorative Key & LRIG cards.',
     coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/PR/PR-K001.jpg',
     themeColor: 'from-blue-600 via-indigo-600 to-purple-600',
     featuredLRIGs: ['Layla', 'Piruluk', 'Midoriko', 'Guzuko', 'Tama', 'Remember', 'Ril', 'Carnival', 'Mugen', 'Eldora', 'Yuki', 'Yuzuki', 'Yuri', 'Umr', 'Tawil', 'At'],
@@ -2967,15 +2944,11 @@ export const WIXOSS_BOOSTER_SETS: BoosterSet[] = [
     id: 'wx-sp',
     code: 'SP',
     name: 'WIXOSS Special Promo Archive (SP01 ~ SP38)',
-    subName: 'Special Promo Series (Without Pack)',
     era: 'Promotional Pack',
     releaseDate: '2014-08-27',
-    packPrice: 0,
-    boxPrice: 0,
     cardsPerPack: 1,
     packsPerBox: 1,
     boxesPerCase: 1,
-    description: 'The complete official WIXOSS Special Promotional series spanning SP01 through SP38 (SP-01 ~ SP-38)! Featuring spec selectors (Rūko, Hitoe, Iona, Akira, Fumio, Suzuko, Chinatsu), Blu-ray/DVD appendices, movie bonuses, Congratulation Packs, and 10th Anniversary commemorative cards without standard booster packs.',
     coverImage: 'https://www.takaratomy.co.jp/products/wixoss/img/card/SP01/SP01-001.jpg',
     themeColor: 'from-amber-500 via-purple-600 to-cyan-500',
     featuredLRIGs: ['Tama', 'Yuzuki', 'Urith', 'Piruluk', 'Anne', 'Midoriko', 'Suzuko', 'Chinatsu', 'Ril', 'Mel', 'Carnival', 'Nanashi', 'Guzuko', 'Layla', 'Donna', 'Mayu'],
@@ -2998,6 +2971,7 @@ export function getCardBoosterSet(card?: WixossCard | null): BoosterSet | undefi
   if (code.startsWith('WXDI-P01')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wxdi-p01');
   if (code.startsWith('WXDI-P08') || code.startsWith('WXDI-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wxdi-p08');
   if (code.startsWith('WX24-P1') || code.startsWith('WX24-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx24-p1');
+  if (code.startsWith('WX26-P2') || code.startsWith('WX26-P02')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx26-p2');
   if (code.startsWith('WX26-P1') || code.startsWith('WX26-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx26-p1');
   if (code.startsWith('WX25-CP01') || code.startsWith('WX25-CP1') || code.startsWith('WX25-')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx25-cp01');
   if (code.startsWith('PR-') || code.startsWith('PR')) return WIXOSS_BOOSTER_SETS.find(s => s.id === 'wx-pr');
@@ -3012,7 +2986,7 @@ export function getTakaratomyCardUrl(card: WixossCard): string {
   if (cleanCode) {
     return `https://www.takaratomy.co.jp/products/wixoss/card/card_detail.php?card_no=${encodeURIComponent(cleanCode)}`;
   }
-  const setCode = card.code.startsWith('WX26-P1') ? 'WX26-P1' : card.code.split('-').slice(0, 2).join('-');
+  const setCode = card.code.startsWith('WX26-P2') ? 'WX26-P2' : card.code.startsWith('WX26-P1') ? 'WX26-P1' : card.code.split('-').slice(0, 2).join('-');
   return `https://www.takaratomy.co.jp/products/wixoss/card/card_list.php?keyword=${encodeURIComponent(cleanCode || card.code)}&keyword_target=%E3%82%AB%E3%83%BC%E3%83%89No&product_no=${encodeURIComponent(setCode)}`;
 }
 

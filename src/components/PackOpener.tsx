@@ -145,7 +145,6 @@ export const checkSetMatchesSearch = (set: BoosterSet, query: string): boolean =
   const q = query.toLowerCase().trim();
   if (set.code.toLowerCase().includes(q)) return true;
   if (set.name.toLowerCase().includes(q)) return true;
-  if (set.subName.toLowerCase().includes(q)) return true;
   if (set.era.toLowerCase().includes(q)) return true;
   if (set.featuredLRIGs?.some(lrig => lrig.toLowerCase().includes(q))) return true;
   if (set.cards.some(card => 
@@ -828,8 +827,6 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
               {selectedSet.name}
             </h2>
             <div className="flex items-center gap-2 text-xs text-white/50 mt-0.5">
-              <span className="truncate max-w-[240px] sm:max-w-xs">{selectedSet.subName}</span>
-              <span className="text-white/20" aria-hidden="true">/</span>
               <span className="font-mono text-white/60 shrink-0">{selectedSet.cards.length} Cards in Set</span>
             </div>
           </div>
@@ -1392,9 +1389,6 @@ export const PackOpener: React.FC<PackOpenerProps> = ({
                                       <h4 className="text-sm font-bold text-white truncate group-hover:text-fuchsia-300 transition-colors">
                                         {set.name}
                                       </h4>
-                                      <p className="text-[11px] text-white/50 truncate mt-0.5">
-                                        {set.subName}
-                                      </p>
 
                                       {/* KEY RARITIES BADGES */}
                                       <div className="flex flex-wrap items-center gap-1 mt-1.5">
